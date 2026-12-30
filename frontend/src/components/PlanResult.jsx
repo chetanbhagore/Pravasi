@@ -310,47 +310,83 @@ export default function PlanResult({ result, onMakeCard, makingCard, cardError }
           )}
         </div>
 
-        {/* Honest illustrative range summary + official app handoff */}
-        <div className="provider-handoff" aria-label="Illustrative fare range and ride apps">
-          <div className="provider-handoff-title">
-            Illustrative mode estimate (NOT a live Uber / Rapido quote)
+        {/* Clean Compare & Hand-off Card (clearly marked SAMPLE / ESTIMATE — real booking happens on official app) */}
+        <div className="compare-book-card" aria-label="Compare options and open booking apps">
+          <div className="compare-book-head">
+            <span>Compare &amp; Book Options</span>
+            <span className="label-pill">SAMPLE ESTIMATE</span>
           </div>
-          <div className="est-compare-row tabular">
-            <span>Bus: <strong>₹{result.main?.mode === 'BUS' ? result.main.fareRs : 20}</strong></span>
-            <span>Auto: <strong>₹{directAutoRefFare}</strong></span>
-            <span>Cab (sample range): <strong>₹{cabLowEst}–₹{cabHighEst}</strong></span>
+
+          <div className="compare-book-row">
+            <div>
+              <strong>City Bus + Walk</strong>
+              <span className="compare-book-sub">{result.main?.mode === 'BUS' ? `${totalMainMinutes} min · Cheapest` : 'Not selected'}</span>
+            </div>
+            <div className="compare-book-right">
+              <strong className="tabular">₹{result.main?.mode === 'BUS' ? result.main.fareRs : 20}</strong>
+              <button
+                type="button"
+                className="compare-act-btn"
+                onClick={() => setSelectedMode('main')}
+              >
+                Select
+              </button>
+            </div>
           </div>
-          <div className="map-links-row" style={{ marginTop: 6 }}>
-            <a
-              href={
-                result.map?.coords?.destination
-                  ? `https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff[latitude]=${result.map.coords.destination.lat}&dropoff[longitude]=${result.map.coords.destination.lng}`
-                  : 'https://m.uber.com/ul/'
-              }
-              target="_blank"
-              rel="noopener noreferrer"
-              className="map-ext-link"
-            >
-              Check live fare in Uber
-            </a>
-            <a
-              href="https://m.rapido.bike/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="map-ext-link"
-            >
-              Check live fare in Rapido
-            </a>
+
+          <div className="compare-book-row">
+            <div>
+              <strong>Auto (Rapido / Local)</strong>
+              <span className="compare-book-sub">
+                ~{result.backup ? result.backup.findMin + result.backup.rideMin : totalMainMinutes} min · Direct
+              </span>
+            </div>
+            <div className="compare-book-right">
+              <strong className="tabular">₹{directAutoRefFare}</strong>
+              <a
+                href="https://m.rapido.bike/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="compare-act-btn compare-act-amber"
+              >
+                Open Rapido
+              </a>
+            </div>
+          </div>
+
+          <div className="compare-book-row">
+            <div>
+              <strong>Cab (Uber — sample range)</strong>
+              <span className="compare-book-sub">Check actual current fare inside Uber app</span>
+            </div>
+            <div className="compare-book-right">
+              <strong className="tabular">₹{cabLowEst}–₹{cabHighEst}</strong>
+              <a
+                href={
+                  result.map?.coords?.destination
+                    ? `https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff[latitude]=${result.map.coords.destination.lat}&dropoff[longitude]=${result.map.coords.destination.lng}`
+                    : 'https://m.uber.com/ul/'
+                }
+                target="_blank"
+                rel="noopener noreferrer"
+                className="compare-act-btn compare-act-dark"
+              >
+                Open Uber
+              </a>
+            </div>
+          </div>
+
+          <div className="compare-book-foot">
+            <span>Demo uses sample estimates (no live Uber/Rapido API, no in-app checkout).</span>
             <button
               type="button"
-              className="map-ext-link"
-              style={{ cursor: 'pointer' }}
+              className="compare-copy-link"
               onClick={() => {
                 const tripText = `${result.from?.en || ''} to ${result.to?.en || ''}, Chhatrapati Sambhajinagar`;
                 navigator.clipboard?.writeText(tripText).catch(() => {});
               }}
             >
-              Copy trip for Rapido
+              Copy route text
             </button>
           </div>
         </div>

@@ -2642,3 +2642,105 @@ html.a11y-high-contrast {
   font-size: 13px;
   color: var(--ink-primary);
 }
+
+/* Clean Compare & Book handoff table */
+.compare-book-card {
+  margin-bottom: 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: #FFFFFF;
+  overflow: hidden;
+}
+
+.compare-book-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  background: var(--bg-canvas);
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink-primary);
+}
+
+.compare-book-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.compare-book-row strong {
+  display: block;
+  font-size: 14px;
+  color: var(--ink-primary);
+}
+
+.compare-book-sub {
+  display: block;
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.compare-book-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.compare-act-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: #FFFFFF;
+  color: var(--ink-primary);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.compare-act-amber {
+  background: #FFC400;
+  border-color: #0F172A;
+  color: #0F172A;
+}
+
+.compare-act-dark {
+  background: #0F172A;
+  border-color: #0F172A;
+  color: #FFFFFF;
+}
+
+.compare-book-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  background: var(--bg-canvas);
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.compare-copy-link {
+  border: 0;
+  background: transparent;
+  color: #0B6E4F;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 0;
+}
