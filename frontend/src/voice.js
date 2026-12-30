@@ -155,40 +155,51 @@ export function buildSpokenPlanSummary(plan, lang = 'mr-IN') {
   const steps = plan.main?.steps || [];
   const totalMin = steps.reduce((sum, s) => sum + (s.minutes || 0), 0);
   const mainFare = plan.main?.fareRs;
+  const backupFare = plan.backup?.fareRs;
+  const backupMin = plan.backup ? (plan.backup.findMin || 0) + (plan.backup.rideMin || 0) : null;
+  const refFare = backupFare || mainFare || 0;
+  const cabLow = Math.round((refFare * 1.25) / 10) * 10;
+  const cabHigh = Math.round((refFare * 1.55) / 10) * 10;
 
   if (lang === 'en-IN') {
-    const header = `Going from ${fromEn} to ${toEn}, to reach by ${plan.arriveBy}. `;
+    const header = `Going from ${fromEn} to ${toEn}, target arrival ${plan.arriveBy}. `;
     if (plan.status === 'TOO_LATE') {
-      return `${header}Too late by bus for ${plan.arriveBy}. Fastest option is Direct Auto, estimated fare ${plan.backup?.fareRs || mainFare} rupees, earliest arrival ${plan.earliestArrival}.`;
+      return `${header}You should choose Direct Auto because the bus will be too late for ${plan.arriveBy}. Direct Auto costs about ${refFare} rupees and reaches earliest by ${plan.earliestArrival}. Cab sample range is ${cabLow} to ${cabHigh} rupees.`;
     }
     if (plan.status === 'OK') {
       const how = steps.map((s) => `${s.title?.en || s.type} (${s.minutes} min)`).join(', then ');
-      const priceTime = `Total time ${totalMin} minutes. Fare ${mainFare} rupees. Leave by ${plan.leaveBy}.`;
-      const switchPart =
-        plan.switchAt && plan.backup
-          ? ` Stop waiting for the bus at ${plan.switchAt} and switch to an auto for estimated ${plan.backup.fareRs} rupees.`
-          : '';
-      return `${header}${priceTime} Plan: ${how}.${switchPart}`;
+      const choice = `What you should choose: Walk plus Bus is cheapest at ${mainFare} rupees taking ${totalMin} minutes. `;
+      const alts = backupFare
+        ? `If you want faster travel, Direct Auto is ${backupFare} rupees in ${backupMin} minutes, and Cab sample range is ${cabLow} to ${cabHigh} rupees. `
+        : '';
+      const cutoff =
+        plan.switchAt && backupFare
+          ? `Leave by ${plan.leaveBy}. Stop waiting for the bus at ${plan.switchAt} and switch to an auto. `
+          : `Leave by ${plan.leaveBy}. `;
+      return `${header}${choice}${alts}${cutoff}Step-by-step plan: ${how}.`;
     }
-    return `${header}Take a direct auto now. Total time ${totalMin || 25} minutes, estimated fare ${mainFare} rupees.`;
+    return `${header}You should choose Direct Auto now. Estimated fare is ${mainFare} rupees taking ${totalMin || 25} minutes, and Cab sample range is ${cabLow} to ${cabHigh} rupees.`;
   }
 
   const headerMr = `${fromMr} पासून ${toMr} पर्यंत, ${plan.arriveBy} वाजेपर्यंत पोहोचायचे आहे. `;
   if (plan.status === 'TOO_LATE') {
-    return `${headerMr}बसने वेळेत पोहोचणे शक्य नाही. थेट रिक्षा घ्या — अंदाजे भाडे ${plan.backup?.fareRs || mainFare} रुपये, सर्वात लवकर ${plan.earliestArrival} वाजता पोहोचाल.`;
+    return `${headerMr}तुम्ही थेट रिक्षा निवडा कारण बसने वेळेत पोहोचणे शक्य नाही. रिक्षाचे अंदाजे भाडे ${refFare} रुपये, सर्वात लवकर ${plan.earliestArrival} वाजता पोहोचाल. कॅबचा नमुना अंदाज ${cabLow} ते ${cabHigh} रुपये.`;
   }
   if (plan.status === 'OK') {
     const howMr = steps
       .map((s) => `${s.title?.mr || s.title?.en || s.type} (${s.minutes} मिनिटे)`)
       .join(', नंतर ');
-    const priceTimeMr = `एकूण वेळ ${totalMin} मिनिटे, भाडे ${mainFare} रुपये. ${plan.leaveBy} वाजता निघा.`;
-    const switchMr =
-      plan.switchAt && plan.backup
-        ? ` ${plan.switchAt} पर्यंत बस आली नाही, तर रिक्षा घ्या — अंदाजे भाडे ${plan.backup.fareRs} रुपये.`
-        : '';
-    return `${headerMr}${priceTimeMr} मार्ग: ${howMr}.${switchMr}`;
+    const choiceMr = `तुम्ही काय निवडावे: चालणे आणि बस सर्वात स्वस्त पर्याय आहे — भाडे ${mainFare} रुपये आणि एकूण वेळ ${totalMin} मिनिटे. `;
+    const altsMr = backupFare
+      ? `जलद पोहोचायचे असल्यास थेट रिक्षा ${backupFare} रुपये (${backupMin} मिनिटे), आणि कॅबचा नमुना अंदाज ${cabLow} ते ${cabHigh} रुपये आहे. `
+      : '';
+    const cutoffMr =
+      plan.switchAt && backupFare
+        ? `${plan.leaveBy} वाजता निघा. ${plan.switchAt} पर्यंत बस आली नाही तर रिक्षा घ्या. `
+        : `${plan.leaveBy} वाजता निघा. `;
+    return `${headerMr}${choiceMr}${altsMr}${cutoffMr}मार्ग: ${howMr}.`;
   }
-  return `${headerMr}आत्ताच थेट रिक्षा घ्या. एकूण वेळ ${totalMin || 25} मिनिटे, अंदाजे भाडे ${mainFare} रुपये.`;
+  return `${headerMr}तुम्ही आत्ता थेट रिक्षा निवडा — अंदाजे भाडे ${mainFare} रुपये, एकूण वेळ ${totalMin || 25} मिनिटे. कॅब अंदाज ${cabLow} ते ${cabHigh} रुपये.`;
 }
 
 export function buildSpokenCardSummary(card) {

@@ -137,6 +137,7 @@ function MobileFirstApp() {
   const [pendingErrand, setPendingErrand] = useState(null);
   const [planStopNeed, setPlanStopNeed] = useState('');
   const [planStopArea, setPlanStopArea] = useState('');
+  const fromVoiceRef = useRef(false);
   const [voiceGuideOpen, setVoiceGuideOpen] = useState(false);
   const [interimTranscript, setInterimTranscript] = useState('');
   const recognizerRef = useRef(null);
@@ -362,9 +363,15 @@ function MobileFirstApp() {
             ? `Route ready: stop waiting at ${res.switchAt}`
             : `Route ready: ${res.status}`
         );
-        if (a11yPrefs.visualAssistance || a11yPrefs.voiceGuidance) {
-          setSpeaking(true);
-          speakText(buildSpokenPlanSummary(res, voiceLang), voiceLang, () => setSpeaking(false));
+        if (a11yPrefs.visualAssistance || a11yPrefs.voiceGuidance || fromVoiceRef.current) {
+          fromVoiceRef.current = false;
+          const useLang = hasVoiceForLang(voiceLang) ? voiceLang : 'en-IN';
+          const summary = buildSpokenPlanSummary(res, useLang);
+          if (summary) {
+            setVoiceStatus(summary);
+            setSpeaking(true);
+            speakText(summary, useLang, () => setSpeaking(false));
+          }
         }
       } catch (err) {
         setPlanError(err.message || 'Could not calculate route.');
@@ -454,6 +461,7 @@ function MobileFirstApp() {
         setMissingFields(missing);
 
         if (autoPlan && nextForm.from && nextForm.to && nextForm.arriveBy) {
+          fromVoiceRef.current = Boolean(fromVoice);
           await runPlan(nextForm);
           if (fromVoice) {
             setVoiceStatus(`Planned ${nextForm.from} → ${nextForm.to}`);
@@ -1107,6 +1115,33 @@ function MobileFirstApp() {
                 </button>
               </div>
 
+              {/* Tourist Heritage & Gateways */}
+              <div className="section-mini-head" style={{ marginTop: 18 }}>
+                Tourist &amp; Heritage Routes · पर्यटन (₹80 Day Pass)
+              </div>
+              <div className="tourist-strip" aria-label="Popular tourist routes">
+                {[
+                  ['station', 'bibi', 'Station → Bibi Ka Maqbara', 'Route 36 · Mini Taj'],
+                  ['airport', 'cidco', 'Airport → CIDCO', 'Route 43 · City Entry'],
+                  ['cbs', 'bibi', 'CBS → Bibi Ka Maqbara', 'Heritage Circuit'],
+                  ['station', 'prozone', 'Station → Prozone Mall', 'Shopping & Food'],
+                ].map(([fId, tId, title, sub]) => (
+                  <button
+                    key={`${fId}-${tId}`}
+                    type="button"
+                    className="tourist-chip"
+                    onClick={() => {
+                      const next = { ...form, from: fId, to: tId };
+                      setForm(next);
+                      runPlan(next);
+                    }}
+                  >
+                    <strong>{title}</strong>
+                    <span>{sub}</span>
+                  </button>
+                ))}
+              </div>
+
               {/* Popular Places quick list */}
               <div className="section-mini-head" style={{ marginTop: 18 }}>
                 Popular in Chhatrapati Sambhajinagar
@@ -1216,6 +1251,7 @@ function MobileFirstApp() {
               <PlanResult
                 result={planResult}
                 initialErrand={pendingErrand}
+                onListenPlan={handleReadAloud}
                 onMakeCard={() => handleMakeCard()}
                 makingCard={makingCard}
                 cardError={cardError}

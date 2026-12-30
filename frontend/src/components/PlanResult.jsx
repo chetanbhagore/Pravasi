@@ -12,9 +12,11 @@ import {
   Route,
   Search,
   Share2,
+  Volume2,
   X,
 } from 'lucide-react';
 import { FALLBACK_COORDS, searchAlongRoute } from '../nominatim.js';
+import { speakText } from '../voice.js';
 import RouteMap from './RouteMap.jsx';
 import AskTimetable from './AskTimetable.jsx';
 
@@ -79,7 +81,30 @@ function getStatusMessage(result) {
   }
 }
 
-export default function PlanResult({ result, initialErrand, onMakeCard, makingCard, cardError }) {
+const TOURIST_SPOTS = {
+  bibi: {
+    name: 'Bibi Ka Maqbara (Mini Taj)',
+    tip: 'Built in 1660, known as the Mini Taj of the Deccan. Smart City Bus Route 36 runs Railway Station ↔ Bibi Ka Maqbara (~every 38 min, PDF 15/08/2022). Tip: ₹80 Day Pass covers unlimited Smart City Bus rides (verify at stop).',
+  },
+  bamu: {
+    name: 'BAMU & Aurangabad Caves Area',
+    tip: 'Gateway near the historic Aurangabad Caves & university campus. Served by Smart City Bus Route 17 & Route 36 (~every 38–55 min).',
+  },
+  airport: {
+    name: 'Chhatrapati Sambhajinagar Airport',
+    tip: 'Connected by Smart City Bus Route 43 (CBS/CIDCO ↔ Chikalthana Airport). Keep an Auto backup if carrying luggage or arriving after 20:00.',
+  },
+  paithan_gate: {
+    name: 'Paithan Gate & Old City Market',
+    tip: 'Famous for Paithani sarees, Himroo shawls, and old city food streets. Narrow market lanes — Auto or short walk is easiest near the gate.',
+  },
+  prozone: {
+    name: 'Prozone Mall (Chikalthana)',
+    tip: 'Major shopping & food hub in CIDCO/Chikalthana. Direct buses along Jalna Road plus easy Auto connectivity.',
+  },
+};
+
+export default function PlanResult({ result, initialErrand, onListenPlan, onMakeCard, makingCard, cardError }) {
   const [viewMode, setViewMode] = useState('both');
   const [selectedMode, setSelectedMode] = useState('main'); // 'main' | 'auto_bus' | 'backup'
   const routeKey = `${result?.from?.id || ''}->${result?.to?.id || ''}`;
@@ -361,6 +386,17 @@ export default function PlanResult({ result, initialErrand, onMakeCard, makingCa
           )}
         </div>
 
+        {onListenPlan && (
+          <button
+            type="button"
+            className="listen-full-btn"
+            onClick={onListenPlan}
+          >
+            <Volume2 size={16} />
+            <span>Listen: What to choose, prices &amp; full plan · संपूर्ण माहिती ऐका</span>
+          </button>
+        )}
+
         {/* Clean Compare & Hand-off Card (clearly marked SAMPLE / ESTIMATE — real booking/payment happens on official app or on-board) */}
         <div className="compare-book-card" aria-label="Compare options and payment modes">
           <div className="compare-book-head">
@@ -486,6 +522,27 @@ export default function PlanResult({ result, initialErrand, onMakeCard, makingCa
         {(viewMode === 'both' || viewMode === 'map') && (
           <RouteMap result={effectiveMapResult} stopPin={pinnedStop} />
         )}
+
+        {(TOURIST_SPOTS[result.to?.id] || TOURIST_SPOTS[result.from?.id]) && (() => {
+          const spot = TOURIST_SPOTS[result.to?.id] || TOURIST_SPOTS[result.from?.id];
+          return (
+            <div className="tourist-guide-card" role="note">
+              <div className="tourist-guide-head">
+                <strong>Tourist Tip · {spot.name}</strong>
+                <button
+                  type="button"
+                  className="compare-act-btn"
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}
+                  onClick={() => speakText(`${spot.name}. ${spot.tip}`, 'en-IN')}
+                >
+                  <Volume2 size={12} />
+                  Hear tip
+                </button>
+              </div>
+              <p className="tourist-guide-body">{spot.tip}</p>
+            </div>
+          );
+        })()}
 
         {/* Add a stop / shop along the route (real OpenStreetMap places) */}
         <div className="stop-along-card" aria-label="Find a shop or stop along your route">
