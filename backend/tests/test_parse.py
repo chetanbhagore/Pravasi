@@ -136,7 +136,8 @@ def test_parse_input_limit_and_empty_rejected():
     assert resp_long.json()["error"]["code"] == "INVALID_INPUT"
 
 
-def test_api_parse_works_without_key():
+def test_api_parse_works_without_key(monkeypatch):
+    monkeypatch.setattr(config, "GEMINI_API_KEY", "")
     client = TestClient(app)
     resp = client.post(
         "/api/parse",

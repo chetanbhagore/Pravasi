@@ -130,7 +130,8 @@ def test_auto_modes_backup_only_tight_and_too_late():
             assert "१०:१०" in joined
 
 
-def test_api_card_endpoint_works_without_key():
+def test_api_card_endpoint_works_without_key(monkeypatch):
+    monkeypatch.setattr(config, "GEMINI_API_KEY", "")
     client = TestClient(app)
     resp = client.post(
         "/api/card",
