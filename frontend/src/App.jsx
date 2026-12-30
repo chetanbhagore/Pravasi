@@ -107,6 +107,7 @@ function MobileFirstApp() {
   const [speaking, setSpeaking] = useState(false);
   const [voiceStatus, setVoiceStatus] = useState('');
   const [voiceError, setVoiceError] = useState(false);
+  const [parseSource, setParseSource] = useState('');
   const recognizerRef = useRef(null);
 
   const sttSupported = isSpeechRecognitionSupported();
@@ -250,6 +251,7 @@ function MobileFirstApp() {
       setParseError('');
       try {
         const parsed = await parse(query);
+        setParseSource(parsed.source || 'fallback');
         const nextForm = {
           ...form,
           from: parsed.from || form.from,
@@ -814,7 +816,42 @@ function MobileFirstApp() {
         onChange={setActiveTab}
         hasRoute={Boolean(planResult)}
         hasCard={Boolean(cardData)}
+        listening={listening}
+        onMicClick={handleToggleVoice}
       />
+
+      {/* Floating voice status pill above the big center mic button */}
+      {(listening || parsing || voiceStatus) && (
+        <div
+          className={`voice-float-pill no-print ${listening ? 'is-listening' : ''} ${voiceError ? 'is-error' : ''}`}
+          role="status"
+          aria-live="polite"
+        >
+          <div className="voice-float-text">
+            {parsing
+              ? `Finding route (${parseSource === 'gemini' ? 'Gemini AI' : 'parser'})…`
+              : voiceStatus}
+            {parseSource && !listening && !parsing && (
+              <span className="voice-source-tag">
+                {parseSource === 'gemini' ? 'Gemini AI' : 'Fallback parser'}
+              </span>
+            )}
+          </div>
+          {!listening && !parsing && (
+            <button
+              type="button"
+              className="voice-float-close"
+              aria-label="Dismiss voice banner"
+              onClick={() => {
+                setVoiceStatus('');
+                setVoiceError(false);
+              }}
+            >
+              <X size={14} />
+            </button>
+          )}
+        </div>
+      )}
     </div>
   );
 }

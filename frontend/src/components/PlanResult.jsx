@@ -163,13 +163,24 @@ export default function PlanResult({ result, onMakeCard, makingCard, cardError }
               Check price in Uber
             </a>
             <a
-              href="https://www.rapido.bike/"
+              href="https://m.rapido.bike/"
               target="_blank"
               rel="noopener noreferrer"
               className="map-ext-link"
             >
               Check price in Rapido
             </a>
+            <button
+              type="button"
+              className="map-ext-link"
+              style={{ cursor: 'pointer' }}
+              onClick={() => {
+                const tripText = `${result.from?.en || ''} to ${result.to?.en || ''}, Chhatrapati Sambhajinagar`;
+                navigator.clipboard?.writeText(tripText).catch(() => {});
+              }}
+            >
+              Copy trip for Rapido
+            </button>
           </div>
           <p className="gps-note" style={{ margin: '6px 0 0' }}>
             Uber API terms prohibit competing price comparisons; Rapido bike-taxi permits are unsettled in Maharashtra (deadline 31 Jan 2027). Open each app above for actual fares.
