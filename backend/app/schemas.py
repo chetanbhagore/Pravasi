@@ -53,6 +53,8 @@ class ParseResponse(BaseModel):
     fewerTransfers: bool = False
     visualAssistance: bool = False
     hearingAssistance: bool = False
+    stopNeed: str | None = None
+    stopArea: str | None = None
 
     model_config = {"populate_by_name": True}
 
@@ -69,6 +71,8 @@ class PlanRequest(BaseModel):
     fewerTransfers: bool = False
     visualAssistance: bool = False
     hearingAssistance: bool = False
+    stopNeed: str | None = None
+    stopArea: str | None = None
 
     model_config = {"populate_by_name": True}
 

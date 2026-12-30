@@ -30,7 +30,22 @@ def test_fallback_marathi_contract_example():
         "fewerTransfers": False,
         "visualAssistance": False,
         "hearingAssistance": False,
+        "stopNeed": None,
+        "stopArea": None,
     }
+
+
+def test_fallback_extracts_midway_errand_and_area():
+    res = parse_trip_text(
+        "CIDCO to Railway Station by 18:30, buy food near Kranti Chowk",
+        _repo(),
+        gemini_fn=lambda **_: None,
+    )
+    assert res.from_id == "cidco"
+    assert res.to_id == "station"
+    assert res.arriveBy == "18:30"
+    assert res.stopNeed == "food"
+    assert res.stopArea == "kranti"
 
 
 def test_fallback_english_with_budget_and_hhmm():

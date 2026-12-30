@@ -14,7 +14,7 @@ import {
   Share2,
   X,
 } from 'lucide-react';
-import { searchAlongRoute } from '../nominatim.js';
+import { FALLBACK_COORDS, searchAlongRoute } from '../nominatim.js';
 import RouteMap from './RouteMap.jsx';
 import AskTimetable from './AskTimetable.jsx';
 
@@ -79,7 +79,7 @@ function getStatusMessage(result) {
   }
 }
 
-export default function PlanResult({ result, onMakeCard, makingCard, cardError }) {
+export default function PlanResult({ result, initialErrand, onMakeCard, makingCard, cardError }) {
   const [viewMode, setViewMode] = useState('both');
   const [selectedMode, setSelectedMode] = useState('main'); // 'main' | 'auto_bus' | 'backup'
   const routeKey = `${result?.from?.id || ''}->${result?.to?.id || ''}`;
@@ -103,7 +103,7 @@ export default function PlanResult({ result, onMakeCard, makingCard, cardError }
     setPinnedStop(null);
   }, [result?.from?.id, result?.to?.id, result?.status, result?.arriveBy, routeKey]);
 
-  const handleFindErrand = async (qOverride) => {
+  const handleFindErrand = async (qOverride, areaOverride = null) => {
     const q = (qOverride ?? errandQuery).trim();
     if (!q || !result?.map?.coords) return;
     setErrandQuery(q);
@@ -112,14 +112,24 @@ export default function PlanResult({ result, onMakeCard, makingCard, cardError }
     try {
       const originPt = [result.map.coords.origin.lat, result.map.coords.origin.lng];
       const destPt = [result.map.coords.destination.lat, result.map.coords.destination.lng];
-      const hits = await searchAlongRoute(q, originPt, destPt);
+      const focusPt = areaOverride && FALLBACK_COORDS[areaOverride] ? FALLBACK_COORDS[areaOverride] : null;
+      const hits = await searchAlongRoute(q, originPt, destPt, undefined, focusPt);
       setErrandResults(hits);
+      if (areaOverride && hits.length > 0) {
+        setPinnedStop(hits[0]);
+      }
     } catch {
       setErrandResults([]);
     } finally {
       setErrandLoading(false);
     }
   };
+
+  useEffect(() => {
+    if (!initialErrand?.need || !result?.map?.coords) return;
+    handleFindErrand(initialErrand.need, initialErrand.area);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialErrand?.ts, result?.from?.id, result?.to?.id]);
 
   const reportedFields = new Set(reports.map((r) => r.field));
   const effectiveOverallBarrier =

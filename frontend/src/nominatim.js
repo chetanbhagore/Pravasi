@@ -30,32 +30,33 @@ export async function searchLivePlaces(query, signal) {
   }));
 }
 
+export const FALLBACK_COORDS = {
+  home: [19.8679, 75.3274],
+  station: [19.8598, 75.3114],
+  cbs: [19.8809, 75.3168],
+  cidco: [19.8747, 75.3669],
+  kranti: [19.8732, 75.3286],
+  mit: [19.8507, 75.3232],
+  airport: [19.8628, 75.3981],
+  prozone: [19.8767, 75.3722],
+  bibi: [19.9013, 75.3202],
+  bamu: [19.905, 75.3121],
+  mgm: [19.8778, 75.3519],
+  ghati: [19.889, 75.322],
+  paithan_gate: [19.8808, 75.3292],
+  waluj: [19.8317, 75.2186],
+  seven_hills: [19.8753, 75.3519],
+  tv_center: [19.9028, 75.3522],
+  gulmandi: [19.885, 75.3317],
+  nirala_bazar: [19.8784, 75.3262],
+  mondha_naka: [19.8796, 75.3377],
+  sutgirni: [19.859, 75.3462],
+  chikalthana: [19.884, 75.3806],
+  osmanpura: [19.8679, 75.3274],
+};
+
 export function findNearestPlaceId(lat, lng, placesWithCoords) {
   // Known coordinates for our 22 hub stops (used when a user picks any custom live OSM pin)
-  const FALLBACK_COORDS = {
-    home: [19.8679, 75.3274],
-    station: [19.8598, 75.3114],
-    cbs: [19.8809, 75.3168],
-    cidco: [19.8747, 75.3669],
-    kranti: [19.8732, 75.3286],
-    mit: [19.8507, 75.3232],
-    airport: [19.8628, 75.3981],
-    prozone: [19.8767, 75.3722],
-    bibi: [19.9013, 75.3202],
-    bamu: [19.905, 75.3121],
-    mgm: [19.8778, 75.3519],
-    ghati: [19.889, 75.322],
-    paithan_gate: [19.8808, 75.3292],
-    waluj: [19.8317, 75.2186],
-    seven_hills: [19.8753, 75.3519],
-    tv_center: [19.9028, 75.3522],
-    gulmandi: [19.885, 75.3317],
-    nirala_bazar: [19.8784, 75.3262],
-    mondha_naka: [19.8796, 75.3377],
-    sutgirni: [19.859, 75.3462],
-    chikalthana: [19.884, 75.3806],
-    osmanpura: [19.8679, 75.3274],
-  };
 
   let bestId = 'kranti';
   let bestDist = Infinity;
@@ -77,6 +78,15 @@ const ERRAND_SYNONYMS = {
   केक: ['bakery', 'pastry'],
   bakery: ['bakery', 'pastry'],
   pastry: ['bakery', 'pastry'],
+  food: ['restaurant', 'cafe', 'fast_food'],
+  eat: ['restaurant', 'cafe', 'fast_food'],
+  lunch: ['restaurant', 'fast_food'],
+  dinner: ['restaurant', 'fast_food'],
+  breakfast: ['cafe', 'restaurant'],
+  snacks: ['cafe', 'fast_food'],
+  restaurant: ['restaurant'],
+  जेवण: ['restaurant', 'fast_food'],
+  नाश्ता: ['cafe', 'restaurant'],
   sweet: ['bakery', 'confectionery'],
   mithai: ['bakery', 'confectionery'],
   medicine: ['pharmacy'],
@@ -135,17 +145,19 @@ async function fetchNominatim(query, box, signal, limit = 6) {
  * Search real shops / POIs along the route corridor using free OpenStreetMap Nominatim.
  * Works for generic needs ("cake", "pharmacy", "ATM") or specific shop names ("Monginis").
  */
-export async function searchAlongRoute(needText, originPt, destPt, signal) {
+export async function searchAlongRoute(needText, originPt, destPt, signal, focusAreaPt = null) {
   const raw = (needText || '').trim();
   if (raw.length < 2) return [];
 
   const terms = resolveErrandTerms(raw);
 
-  const pad = 0.015;
-  const minLat = Math.min(originPt[0], destPt[0]) - pad;
-  const maxLat = Math.max(originPt[0], destPt[0]) + pad;
-  const minLng = Math.min(originPt[1], destPt[1]) - pad;
-  const maxLng = Math.max(originPt[1], destPt[1]) + pad;
+  const pad = focusAreaPt ? 0.012 : 0.015;
+  const anchorA = focusAreaPt || originPt;
+  const anchorB = focusAreaPt || destPt;
+  const minLat = Math.min(anchorA[0], anchorB[0]) - pad;
+  const maxLat = Math.max(anchorA[0], anchorB[0]) + pad;
+  const minLng = Math.min(anchorA[1], anchorB[1]) - pad;
+  const maxLng = Math.max(anchorA[1], anchorB[1]) + pad;
   const box = `${minLng.toFixed(4)},${maxLat.toFixed(4)},${maxLng.toFixed(4)},${minLat.toFixed(4)}`;
 
   const seen = new Set();
@@ -169,8 +181,8 @@ export async function searchAlongRoute(needText, originPt, destPt, signal) {
     }
   }
 
-  const midLat = (originPt[0] + destPt[0]) / 2;
-  const midLng = (originPt[1] + destPt[1]) / 2;
+  const midLat = focusAreaPt ? focusAreaPt[0] : (originPt[0] + destPt[0]) / 2;
+  const midLng = focusAreaPt ? focusAreaPt[1] : (originPt[1] + destPt[1]) / 2;
 
   return collected
     .map((item) => {

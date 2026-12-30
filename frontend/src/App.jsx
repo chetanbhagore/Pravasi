@@ -134,6 +134,7 @@ function MobileFirstApp() {
   const [voiceStatus, setVoiceStatus] = useState('');
   const [voiceError, setVoiceError] = useState(false);
   const [parseSource, setParseSource] = useState('');
+  const [pendingErrand, setPendingErrand] = useState(null);
   const [voiceGuideOpen, setVoiceGuideOpen] = useState(false);
   const [interimTranscript, setInterimTranscript] = useState('');
   const recognizerRef = useRef(null);
@@ -403,6 +404,15 @@ function MobileFirstApp() {
       try {
         const parsed = await parse(query);
         setParseSource(parsed.source || 'fallback');
+        if (parsed.stopNeed) {
+          setPendingErrand({
+            need: parsed.stopNeed,
+            area: parsed.stopArea || null,
+            ts: Date.now(),
+          });
+        } else {
+          setPendingErrand(null);
+        }
         const nextForm = {
           ...form,
           from: parsed.from || form.from,
@@ -1127,6 +1137,7 @@ function MobileFirstApp() {
               </div>
               <PlanResult
                 result={planResult}
+                initialErrand={pendingErrand}
                 onMakeCard={() => handleMakeCard()}
                 makingCard={makingCard}
                 cardError={cardError}
