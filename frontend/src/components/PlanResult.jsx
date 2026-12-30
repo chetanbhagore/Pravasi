@@ -64,7 +64,17 @@ export default function PlanResult({ result, onMakeCard, makingCard, cardError }
         {result.sample && (
           <div className="notice notice-sample" role="note">
             <Info size={16} style={{ flexShrink: 0, marginTop: '2px' }} />
-            <span>Sample data: verify local stop times and fares before travelling.</span>
+            <span>
+              Sample data: verify local stop times and fares before travelling.
+              {result.scheduledDate ? ` · Scheduled for ${result.scheduledDate}.` : ''}
+            </span>
+          </div>
+        )}
+
+        {result.customDestNote && (
+          <div className="notice notice-warning" role="note" style={{ marginBottom: 10 }}>
+            <Info size={16} style={{ flexShrink: 0, marginTop: '2px' }} />
+            <span>{result.customDestNote}</span>
           </div>
         )}
 

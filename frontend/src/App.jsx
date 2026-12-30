@@ -20,6 +20,7 @@ import {
   X,
 } from 'lucide-react';
 import { getPlaces, parse, plan, card } from './api.js';
+import { findNearestPlaceId, searchLivePlaces } from './nominatim.js';
 import {
   applyVisualPrefsToDom,
   clearSavedPrefs,
@@ -80,7 +81,14 @@ function MobileFirstApp() {
   const [placesLoading, setPlacesLoading] = useState(true);
   const [placesError, setPlacesError] = useState('');
 
+  const todayIso = new Date().toISOString().slice(0, 10);
   const [searchText, setSearchText] = useState('');
+  const [liveResults, setLiveResults] = useState([]);
+  const [liveSearching, setLiveSearching] = useState(false);
+  const [customDestLabel, setCustomDestLabel] = useState('');
+  const [customDestCoords, setCustomDestCoords] = useState(null);
+  const [tripMode, setTripMode] = useState('now'); // 'now' | 'schedule'
+  const [tripDate, setTripDate] = useState(todayIso);
   const [parsing, setParsing] = useState(false);
   const [parseError, setParseError] = useState('');
 
@@ -125,6 +133,31 @@ function MobileFirstApp() {
       setPlacesLoading(false);
     }
   };
+
+  useEffect(() => {
+    const q = searchText.trim();
+    if (q.length < 3) {
+      setLiveResults([]);
+      setLiveSearching(false);
+      return undefined;
+    }
+    const controller = new AbortController();
+    const timer = setTimeout(async () => {
+      setLiveSearching(true);
+      try {
+        const hits = await searchLivePlaces(q, controller.signal);
+        setLiveResults(hits);
+      } catch {
+        // Ignore abort / offline gracefully
+      } finally {
+        setLiveSearching(false);
+      }
+    }, 350);
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [searchText]);
 
   useEffect(() => {
     applyVisualPrefsToDom(a11yPrefs);
@@ -177,12 +210,19 @@ function MobileFirstApp() {
         ...a11yPayload,
         lessWalking: Boolean(overrideForm.lessWalking || a11yPayload.lessWalking),
       };
-      if (overrideForm.now && overrideForm.now.trim() !== '') {
+      if (tripMode === 'schedule' && tripDate > todayIso) {
+        // Future date: plan against 2 hours before chosen arrival so cutoff window is computed honestly
+        const [ah, am] = (overrideForm.arriveBy || '10:00').split(':').map(Number);
+        const startMin = Math.max(0, (ah * 60 + am) - 120);
+        const sh = String(Math.floor(startMin / 60)).padStart(2, '0');
+        const sm = String(startMin % 60).padStart(2, '0');
+        payload.now = `${sh}:${sm}`;
+      } else if (overrideForm.now && overrideForm.now.trim() !== '') {
         payload.now = overrideForm.now.trim();
       }
       return payload;
     },
-    [a11yPrefs, form]
+    [a11yPrefs, form, todayIso, tripDate, tripMode]
   );
 
   const runPlan = useCallback(
@@ -205,7 +245,22 @@ function MobileFirstApp() {
       setCardError('');
       try {
         const res = await plan(buildPlanPayload(target));
-        setPlanResult(res);
+        const enriched = {
+          ...res,
+          scheduledDate: tripMode === 'schedule' ? tripDate : null,
+          customDestNote: customDestLabel
+            ? `Live search "${customDestLabel}" matched to nearest hub "${res.to?.en}" (estimate).`
+            : null,
+          map: customDestCoords && res.map
+            ? {
+                ...res.map,
+                coords: res.map.coords
+                  ? { ...res.map.coords, destination: customDestCoords }
+                  : null,
+              }
+            : res.map,
+        };
+        setPlanResult(enriched);
         setActiveTab('route');
         notifyHearing(
           res.switchAt
@@ -222,7 +277,18 @@ function MobileFirstApp() {
         setPlanning(false);
       }
     },
-    [a11yPrefs.visualAssistance, a11yPrefs.voiceGuidance, buildPlanPayload, form, notifyHearing, voiceLang]
+    [
+      a11yPrefs.visualAssistance,
+      a11yPrefs.voiceGuidance,
+      buildPlanPayload,
+      customDestCoords,
+      customDestLabel,
+      form,
+      notifyHearing,
+      tripDate,
+      tripMode,
+      voiceLang,
+    ]
   );
 
   const handleMakeCard = useCallback(
@@ -426,6 +492,8 @@ function MobileFirstApp() {
   }, [handleVoiceUtterance, listening, sttSupported, voiceLang]);
 
   const handleQuickDestination = (destId) => {
+    setCustomDestLabel('');
+    setCustomDestCoords(null);
     const nextFrom = form.from === destId ? (destId === 'home' ? 'mit' : 'home') : form.from || 'home';
     const nextForm = { ...form, from: nextFrom, to: destId };
     setForm(nextForm);
@@ -542,6 +610,40 @@ function MobileFirstApp() {
                 </p>
               )}
 
+              {/* Live OpenStreetMap Nominatim autocomplete dropdown */}
+              {(liveSearching || liveResults.length > 0) && (
+                <div className="live-search-box" role="listbox" aria-label="Live place suggestions">
+                  {liveSearching && (
+                    <div className="live-search-meta">Searching OpenStreetMap live…</div>
+                  )}
+                  {liveResults.map((hit) => (
+                    <button
+                      key={hit.id}
+                      type="button"
+                      className="live-search-item"
+                      onClick={() => {
+                        const nearestId = findNearestPlaceId(hit.lat, hit.lng, places);
+                        const nextFrom = form.from === nearestId ? 'home' : form.from || 'home';
+                        const nextForm = { ...form, from: nextFrom, to: nearestId };
+                        setCustomDestLabel(hit.name);
+                        setCustomDestCoords({ lat: hit.lat, lng: hit.lng });
+                        setSearchText(hit.name);
+                        setLiveResults([]);
+                        setForm(nextForm);
+                        runPlan(nextForm);
+                      }}
+                    >
+                      <MapPin size={15} color="#0B6E4F" />
+                      <span className="live-search-text">
+                        <strong>{hit.name}</strong>
+                        <span>{hit.subtitle}</span>
+                      </span>
+                      <span className="label-pill">OSM MAP</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+
               {/* Prominent Inclusive Mobility trigger */}
               <button
                 type="button"
@@ -616,26 +718,68 @@ function MobileFirstApp() {
                   </div>
                 </div>
 
-                <div className="pd-footer">
-                  <label className="pd-time-chip">
-                    <Clock size={14} />
-                    <span>Arrive by</span>
-                    <input
-                      type="time"
-                      className="pd-time-input tabular"
-                      value={form.arriveBy}
-                      onChange={(e) => handleFormChange('arriveBy', e.target.value)}
-                    />
-                  </label>
-                  <button
-                    type="button"
-                    className="btn-go-plan"
-                    onClick={() => runPlan()}
-                    disabled={planning}
-                  >
-                    {planning ? 'Checking…' : 'Show plan'}
-                    <ArrowRight size={15} />
-                  </button>
+                <div className="pd-footer" style={{ flexDirection: 'column', alignItems: 'stretch' }}>
+                  <div className="segmented-control" style={{ marginBottom: 4 }} role="group" aria-label="Trip timing">
+                    <button
+                      type="button"
+                      className={`seg-btn ${tripMode === 'now' ? 'active' : ''}`}
+                      onClick={() => {
+                        setTripMode('now');
+                        setForm((prev) => ({ ...prev, now: '' }));
+                      }}
+                    >
+                      Leave now (next)
+                    </button>
+                    <button
+                      type="button"
+                      className={`seg-btn ${tripMode === 'schedule' ? 'active' : ''}`}
+                      onClick={() => {
+                        setTripMode('schedule');
+                        if (!form.now) setForm((prev) => ({ ...prev, now: '08:00' }));
+                      }}
+                    >
+                      Schedule (date &amp; time)
+                    </button>
+                  </div>
+
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
+                    {tripMode === 'schedule' && (
+                      <label className="pd-time-chip">
+                        <input
+                          type="date"
+                          min={todayIso}
+                          aria-label="Trip date"
+                          className="pd-time-input tabular"
+                          value={tripDate}
+                          onChange={(e) => setTripDate(e.target.value)}
+                        />
+                      </label>
+                    )}
+                    <label className="pd-time-chip">
+                      <Clock size={14} />
+                      <span>Arrive by</span>
+                      <input
+                        type="time"
+                        aria-label="Arrive by time"
+                        className="pd-time-input tabular"
+                        value={form.arriveBy}
+                        onChange={(e) => handleFormChange('arriveBy', e.target.value)}
+                      />
+                    </label>
+                    <button
+                      type="button"
+                      className="btn-go-plan"
+                      onClick={() => {
+                        setCustomDestLabel('');
+                        setCustomDestCoords(null);
+                        runPlan();
+                      }}
+                      disabled={planning}
+                    >
+                      {planning ? 'Checking…' : 'Show plan'}
+                      <ArrowRight size={15} />
+                    </button>
+                  </div>
                 </div>
               </section>
 
