@@ -16,7 +16,7 @@ import {
   X,
 } from 'lucide-react';
 import { FALLBACK_COORDS, searchAlongRoute } from '../nominatim.js';
-import { speakText } from '../voice.js';
+import { hasVoiceForLang, speakText } from '../voice.js';
 import RouteMap from './RouteMap.jsx';
 import AskTimetable from './AskTimetable.jsx';
 
@@ -104,7 +104,7 @@ const TOURIST_SPOTS = {
   },
 };
 
-export default function PlanResult({ result, initialErrand, onListenPlan, onMakeCard, makingCard, cardError }) {
+export default function PlanResult({ result, initialErrand, voiceLang = 'mr-IN', onListenPlan, onMakeCard, makingCard, cardError }) {
   const [viewMode, setViewMode] = useState('both');
   const [selectedMode, setSelectedMode] = useState('main'); // 'main' | 'auto_bus' | 'backup'
   const routeKey = `${result?.from?.id || ''}->${result?.to?.id || ''}`;
@@ -533,7 +533,12 @@ export default function PlanResult({ result, initialErrand, onListenPlan, onMake
                   type="button"
                   className="compare-act-btn"
                   style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}
-                  onClick={() => speakText(`${spot.name}. ${spot.tip}`, 'en-IN')}
+                  onClick={() =>
+                    speakText(
+                      `${spot.name}. ${spot.tip}`,
+                      hasVoiceForLang(voiceLang) ? voiceLang : 'en-IN'
+                    )
+                  }
                 >
                   <Volume2 size={12} />
                   Hear tip
@@ -796,7 +801,7 @@ export default function PlanResult({ result, initialErrand, onListenPlan, onMake
           </div>
         )}
 
-        <AskTimetable planResult={result} />
+        <AskTimetable planResult={result} voiceLang={voiceLang} />
 
         <button
           type="button"

@@ -204,10 +204,47 @@ export function buildSpokenPlanSummary(plan, lang = 'mr-IN') {
 
 export function matchWakeWord(rawText) {
   const cleaned = (rawText || '').trim();
-  const wakeRe = /(?:hey|hi|ok|hello|हे|ओके)?\s*(?:chalak|chaalak|चालक|चालाक)\b[,.:!]?\s*(.*)$/i;
+  const wakeRe = /(?:hey|hi|ok|hello|a|हे|ओके)?\s*(?:chalak|chaalak|charlie|chalk|चालक|चालाक)\b[,.:!]?\s*(.*)$/i;
   const match = cleaned.match(wakeRe);
   if (!match) return { matched: false, remainder: '' };
   return { matched: true, remainder: (match[1] || '').trim() };
+}
+
+export function isScreenQuestion(rawText) {
+  const t = (rawText || '').trim().toLowerCase();
+  if (!t) return false;
+  if (t.includes('?')) return true;
+  return [
+    'what ',
+    'which ',
+    'when ',
+    'how ',
+    'price',
+    'fare',
+    'cost',
+    'bus',
+    'route',
+    'screen',
+    'explain',
+    'tell me',
+    'should i',
+    'wheelchair',
+    'auto',
+    'switch',
+    'stop waiting',
+    'काय',
+    'कोणती',
+    'किती',
+    'कधी',
+    'सांगा',
+    'समजावून',
+    'भाडे',
+    'बस',
+    'कौन',
+    'कब',
+    'कितना',
+    'बताओ',
+  ].some((kw) => t.includes(kw));
 }
 
 export function buildSpokenCardSummary(card) {

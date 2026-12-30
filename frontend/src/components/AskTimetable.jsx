@@ -1,7 +1,12 @@
 import React, { useState } from 'react';
-import { Bus, Send, Sparkles, Volume2 } from 'lucide-react';
+import { Bus, Mic, Send, Sparkles, Volume2 } from 'lucide-react';
 import { ask } from '../api.js';
-import { speakText } from '../voice.js';
+import {
+  createRecognizer,
+  hasVoiceForLang,
+  isSpeechRecognitionSupported,
+  speakText,
+} from '../voice.js';
 
 const SUGGESTIONS_PLAN = [
   'Which bus goes to Waluj after 6 PM?',
@@ -16,9 +21,10 @@ const SUGGESTIONS_ROUTE = [
   'What is the last bus time on this route?',
 ];
 
-export default function AskTimetable({ planResult = null, onSelectRoute = null }) {
+export default function AskTimetable({ planResult = null, voiceLang = 'mr-IN', onSelectRoute = null }) {
   const [question, setQuestion] = useState('');
   const [loading, setLoading] = useState(false);
+  const [listeningAsk, setListeningAsk] = useState(false);
   const [error, setError] = useState('');
   const [reply, setReply] = useState(null);
 
@@ -82,6 +88,42 @@ export default function AskTimetable({ planResult = null, onSelectRoute = null }
           placeholder="Ask in Marathi, Hindi, or English…"
           aria-label="Ask about Chhatrapati Sambhajinagar city bus routes"
         />
+        {isSpeechRecognitionSupported() && (
+          <button
+            type="button"
+            className="compare-act-btn"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              padding: '0 10px',
+              background: listeningAsk ? '#FFC400' : undefined,
+              color: listeningAsk ? '#0F172A' : undefined,
+            }}
+            aria-label="Ask by voice"
+            onClick={() => {
+              if (listeningAsk) return;
+              const rec = createRecognizer({
+                lang: voiceLang,
+                onResult: ({ finalText, interimText }) => {
+                  if (interimText) setQuestion(interimText);
+                  if (finalText) {
+                    setListeningAsk(false);
+                    handleAsk(finalText);
+                  }
+                },
+                onError: () => setListeningAsk(false),
+                onEnd: () => setListeningAsk(false),
+              });
+              if (rec) {
+                setListeningAsk(true);
+                rec.start();
+              }
+            }}
+          >
+            <Mic size={14} />
+          </button>
+        )}
         <button type="submit" className="ask-ai-btn" disabled={loading || !question.trim()}>
           <Send size={14} />
           {loading ? '…' : 'Ask'}
@@ -119,7 +161,7 @@ export default function AskTimetable({ planResult = null, onSelectRoute = null }
               type="button"
               className="compare-act-btn"
               style={{ marginLeft: 'auto', display: 'inline-flex', alignItems: 'center', gap: 4 }}
-              onClick={() => speakText(reply.answer, 'en-IN')}
+              onClick={() => speakText(reply.answer, hasVoiceForLang(voiceLang) ? voiceLang : 'en-IN')}
             >
               <Volume2 size={12} />
               Listen

@@ -19,7 +19,7 @@ import {
   VolumeX,
   X,
 } from 'lucide-react';
-import { getPlaces, getSmartCityRoutes, parse, plan, card } from './api.js';
+import { ask, getPlaces, getSmartCityRoutes, parse, plan, card } from './api.js';
 import { findNearestPlaceId, searchLivePlaces } from './nominatim.js';
 import {
   applyVisualPrefsToDom,
@@ -46,6 +46,7 @@ import {
   classifyVoiceUtterance,
   createRecognizer,
   hasVoiceForLang,
+  isScreenQuestion,
   isSpeechRecognitionSupported,
   isSpeechSynthesisSupported,
   matchWakeWord,
@@ -565,14 +566,46 @@ function MobileFirstApp() {
         }
       }
 
+      if (isScreenQuestion(spoken) && (planResult || activeTab !== 'plan' || !spoken.toLowerCase().includes(' to '))) {
+        setVoiceStatus(`Chalak checking screen: "${spoken}"`);
+        const ctx = planResult
+          ? {
+              activeTab,
+              from: planResult.from?.en,
+              to: planResult.to?.en,
+              status: planResult.status,
+              leaveBy: planResult.leaveBy,
+              switchAt: planResult.switchAt,
+              arriveBy: planResult.arriveBy,
+              mainMode: planResult.main?.mode,
+              mainFareRs: planResult.main?.fareRs,
+              backupFareRs: planResult.backup?.fareRs ?? null,
+              busStep: planResult.main?.steps?.find((s) => s.type === 'BUS')?.title?.en ?? null,
+              a11y: a11yPrefs,
+            }
+          : { activeTab, origin: form.from, destination: form.to, arriveBy: form.arriveBy };
+        ask(spoken, ctx)
+          .then((ans) => {
+            const replyText = ans?.answer || 'No answer available.';
+            setVoiceStatus(replyText);
+            const useLang = hasVoiceForLang(voiceLang) ? voiceLang : 'en-IN';
+            setSpeaking(true);
+            speakText(replyText, useLang, () => setSpeaking(false));
+          })
+          .catch(() => {
+            setVoiceStatus('Could not answer screen question right now.');
+          });
+        return;
+      }
+
       const clipped = (res.text || spoken).slice(0, 300);
       skipNextNominatimRef.current = true;
       setSearchText(clipped);
       setInterimTranscript('');
       setVoiceStatus(`ऐकलं: "${clipped}"`);
-      handleSearchParse(clipped, { fromVoice: false, autoPlan: true });
+      handleSearchParse(clipped, { fromVoice: true, autoPlan: true });
     },
-    [cardData, handleMakeCard, handleReadAloud, handleSearchParse, planResult, runPlan]
+    [a11yPrefs, activeTab, cardData, form.arriveBy, form.from, form.to, handleMakeCard, handleReadAloud, handleSearchParse, planResult, runPlan, voiceLang]
   );
 
   const handleToggleVoice = useCallback(() => {
@@ -637,8 +670,9 @@ function MobileFirstApp() {
     }
 
     let cancelled = false;
+    let restartTimer = null;
     const rec = createRecognizer({
-      lang: 'en-IN',
+      lang: voiceLang || 'en-IN',
       continuous: true,
       onResult: ({ finalText, interimText }) => {
         const heard = finalText || interimText;
@@ -647,6 +681,7 @@ function MobileFirstApp() {
         if (!matched) return;
 
         cancelled = true;
+        clearTimeout(restartTimer);
         try {
           rec.stop();
         } catch {
@@ -656,7 +691,7 @@ function MobileFirstApp() {
 
         if (remainder && remainder.length >= 4) {
           setVoiceStatus(`Chalak heard: "${remainder}"`);
-          handleVoiceUtterance(remainder);
+          setTimeout(() => handleVoiceUtterance(remainder), 150);
           return;
         }
 
@@ -670,7 +705,7 @@ function MobileFirstApp() {
         speakText(greetText, greetLang, () => {
           setSpeaking(false);
           if (heyChalakOn) {
-            handleToggleVoice();
+            setTimeout(() => handleToggleVoice(), 200);
           }
         });
       },
@@ -684,11 +719,15 @@ function MobileFirstApp() {
       },
       onEnd: () => {
         if (!cancelled && heyChalakOn && !listening && !speaking) {
-          try {
-            rec.start();
-          } catch {
-            // Chrome may throttle rapid restarts
-          }
+          restartTimer = setTimeout(() => {
+            if (!cancelled && heyChalakOn && !listening && !speaking) {
+              try {
+                rec.start();
+              } catch {
+                // ignore rapid restart guard
+              }
+            }
+          }, 350);
         }
       },
     });
@@ -704,6 +743,7 @@ function MobileFirstApp() {
 
     return () => {
       cancelled = true;
+      clearTimeout(restartTimer);
       try {
         rec?.stop();
       } catch {
@@ -1361,6 +1401,7 @@ function MobileFirstApp() {
               <PlanResult
                 result={planResult}
                 initialErrand={pendingErrand}
+                voiceLang={voiceLang}
                 onListenPlan={handleReadAloud}
                 onMakeCard={() => handleMakeCard()}
                 makingCard={makingCard}
