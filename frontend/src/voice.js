@@ -140,22 +140,45 @@ export function classifyVoiceUtterance(rawText) {
 
 export function buildSpokenPlanSummary(plan, lang = 'mr-IN') {
   if (!plan) return '';
+  const fromEn = plan.from?.en || 'origin';
+  const toEn = plan.to?.en || 'destination';
+  const fromMr = plan.from?.mr || fromEn;
+  const toMr = plan.to?.mr || toEn;
+  const steps = plan.main?.steps || [];
+
   if (lang === 'en-IN') {
-    if (plan.status === 'OK') {
-      return `Leave by ${plan.leaveBy}. Take bus plan to ${plan.to.en}. If the bus has not arrived by ${plan.switchAt}, stop waiting and take an auto for estimated rupees ${plan.backup?.fareRs}. ${plan.sample ? 'This is sample data.' : ''}`;
-    }
+    const header = `Trip from ${fromEn} to ${toEn}, to reach by ${plan.arriveBy}. `;
     if (plan.status === 'TOO_LATE') {
-      return `Too late to reach ${plan.to.en} by ${plan.arriveBy}. Earliest estimated arrival by auto is ${plan.earliestArrival}.`;
+      return `${header}Too late to reach by ${plan.arriveBy}. Earliest estimated arrival by auto is ${plan.earliestArrival}.`;
     }
-    return `Take an auto now to ${plan.to.en}. Estimated fare is rupees ${plan.main.fareRs}.`;
+    if (plan.status === 'OK') {
+      const stepSummary = steps
+        .map((s, i) => `Step ${i + 1}: ${s.title?.en || s.type} (${s.minutes} min)`)
+        .join('. ');
+      const switchPart =
+        plan.switchAt && plan.backup
+          ? ` Stop waiting for the bus at ${plan.switchAt} and take an auto for estimated rupees ${plan.backup.fareRs}.`
+          : '';
+      return `${header}Leave by ${plan.leaveBy}. ${stepSummary}.${switchPart}${plan.sample ? ' This is sample data.' : ''}`;
+    }
+    return `${header}Take an auto now. Estimated fare is rupees ${plan.main?.fareRs}.`;
+  }
+
+  const headerMr = `${fromMr} पासून ${toMr} पर्यंत, ${plan.arriveBy} वाजेपर्यंत पोहोचण्याचा प्रवास प्लॅन. `;
+  if (plan.status === 'TOO_LATE') {
+    return `${headerMr}दिलेल्या वेळेत पोहोचणे शक्य नाही. रिक्षाने सर्वात लवकर ${plan.earliestArrival} वाजता पोहोचाल.`;
   }
   if (plan.status === 'OK') {
-    return `${plan.leaveBy} वाजता घरून निघा. बसची वाट ${plan.switchAt} पर्यंत पाहा. बस आली नाही, तर रिक्षा घ्या. अंदाजे भाडे ${plan.backup?.fareRs} रुपये. ${plan.sample ? 'ही नमुना माहिती आहे.' : ''}`;
+    const stepSummaryMr = steps
+      .map((s, i) => `टप्पा ${i + 1}: ${s.title?.mr || s.title?.en || s.type} (${s.minutes} मिनिटे)`)
+      .join('. ');
+    const switchMr =
+      plan.switchAt && plan.backup
+        ? ` ${plan.switchAt} पर्यंत बस आली नाही, तर रिक्षा घ्या — अंदाजे भाडे ${plan.backup.fareRs} रुपये.`
+        : '';
+    return `${headerMr}${plan.leaveBy} वाजता निघा. ${stepSummaryMr}.${switchMr}${plan.sample ? ' ही नमुना माहिती आहे.' : ''}`;
   }
-  if (plan.status === 'TOO_LATE') {
-    return `दिलेल्या वेळेत पोहोचणे शक्य नाही. रिक्षाने सर्वात लवकर ${plan.earliestArrival} वाजता पोहोचाल.`;
-  }
-  return `आत्ताच रिक्षा घ्या आणि ${plan.to.mr}ला जा. अंदाजे भाडे ${plan.main.fareRs} रुपये.`;
+  return `${headerMr}आत्ताच रिक्षा घ्या. अंदाजे भाडे ${plan.main?.fareRs} रुपये.`;
 }
 
 export function buildSpokenCardSummary(card) {

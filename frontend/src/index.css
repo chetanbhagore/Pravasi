@@ -2905,3 +2905,15 @@ html.a11y-high-contrast {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+.bus-pay-info-box {
+  background: #F0FDF4;
+  border: 1px solid #BBF7D0;
+  border-radius: 10px;
+  padding: 9px 11px;
+  font-size: 12px;
+  color: #14532D;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}

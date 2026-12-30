@@ -92,6 +92,7 @@ export default function PlanResult({ result, onMakeCard, makingCard, cardError }
   const [errandResults, setErrandResults] = useState([]);
   const [errandSearched, setErrandSearched] = useState(false);
   const [pinnedStop, setPinnedStop] = useState(null);
+  const [showBusPayInfo, setShowBusPayInfo] = useState(false);
 
   useEffect(() => {
     setSelectedMode('main');
@@ -350,35 +351,51 @@ export default function PlanResult({ result, onMakeCard, makingCard, cardError }
           )}
         </div>
 
-        {/* Clean Compare & Hand-off Card (clearly marked SAMPLE / ESTIMATE — real booking happens on official app) */}
-        <div className="compare-book-card" aria-label="Compare options and open booking apps">
+        {/* Clean Compare & Hand-off Card (clearly marked SAMPLE / ESTIMATE — real booking/payment happens on official app or on-board) */}
+        <div className="compare-book-card" aria-label="Compare options and payment modes">
           <div className="compare-book-head">
-            <span>Compare &amp; Book Options</span>
+            <span>Compare &amp; Payment Modes</span>
             <span className="label-pill">SAMPLE ESTIMATE</span>
           </div>
 
           <div className="compare-book-row">
             <div>
               <strong>City Bus + Walk</strong>
-              <span className="compare-book-sub">{result.main?.mode === 'BUS' ? `${totalMainMinutes} min · Cheapest` : 'Not selected'}</span>
+              <span className="compare-book-sub">
+                {result.main?.mode === 'BUS' ? `${totalMainMinutes} min · Cheapest · ` : ''}
+                Pay on-board: Cash · UPI · ₹80 Day Pass
+              </span>
             </div>
             <div className="compare-book-right">
               <strong className="tabular">₹{result.main?.mode === 'BUS' ? result.main.fareRs : 20}</strong>
               <button
                 type="button"
                 className="compare-act-btn"
-                onClick={() => setSelectedMode('main')}
+                onClick={() => {
+                  setSelectedMode('main');
+                  setShowBusPayInfo((prev) => !prev);
+                }}
               >
-                Select
+                {showBusPayInfo ? 'Hide info' : 'Bus pay info'}
               </button>
             </div>
           </div>
+
+          {showBusPayInfo && (
+            <div className="bus-pay-info-box">
+              <strong>Majhi Smart Bus — Payment &amp; Boarding Guide:</strong>
+              <span>
+                No online ticket checkout here. Pay conductor on boarding via <strong>Cash</strong>,{' '}
+                <strong>UPI QR</strong>, or <strong>₹80 Day Pass</strong> (verify availability at stop; Official PDF 15/08/2022).
+              </span>
+            </div>
+          )}
 
           <div className="compare-book-row">
             <div>
               <strong>Auto (Rapido / Local)</strong>
               <span className="compare-book-sub">
-                ~{result.backup ? result.backup.findMin + result.backup.rideMin : totalMainMinutes} min · Direct
+                ~{result.backup ? result.backup.findMin + result.backup.rideMin : totalMainMinutes} min · Pay: Cash · UPI · Rapido App
               </span>
             </div>
             <div className="compare-book-right">
@@ -397,7 +414,7 @@ export default function PlanResult({ result, onMakeCard, makingCard, cardError }
           <div className="compare-book-row">
             <div>
               <strong>Cab (Uber — sample range)</strong>
-              <span className="compare-book-sub">Check actual current fare inside Uber app</span>
+              <span className="compare-book-sub">Pay in Uber App: UPI · Card · Cash</span>
             </div>
             <div className="compare-book-right">
               <strong className="tabular">₹{cabLowEst}–₹{cabHighEst}</strong>
@@ -417,7 +434,7 @@ export default function PlanResult({ result, onMakeCard, makingCard, cardError }
           </div>
 
           <div className="compare-book-foot">
-            <span>Demo uses sample estimates (no live Uber/Rapido API, no in-app checkout).</span>
+            <span>No in-app checkout or live fare scraping — pay on-board or inside official apps.</span>
             <button
               type="button"
               className="compare-copy-link"
