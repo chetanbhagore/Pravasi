@@ -314,15 +314,6 @@ export default function PlanResult({ result, onMakeCard, makingCard, cardError }
           </div>
         )}
 
-        {result.main?.mode === 'BUS' && (
-          <div className="smart-pass-strip" role="note">
-            <span>
-              <strong>Majhi Smart Bus</strong> · Day pass ₹80 · Official PDF (15/08/2022) — verify at stop
-            </span>
-            <span className="tabular">WhatsApp: 7507953828</span>
-          </div>
-        )}
-
         {result.accessibility && (
           <details className="a11y-report-box" aria-label="Walking and physical barrier details">
             <summary className="a11y-report-summary">
