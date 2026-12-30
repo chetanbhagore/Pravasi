@@ -49,13 +49,25 @@ import {
   stopSpeaking,
 } from './voice.js';
 
+function currentHHMM() {
+  const d = new Date();
+  return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+}
+
+function addMinutesHHMM(offsetMin) {
+  const d = new Date(Date.now() + offsetMin * 60000);
+  const rounded = Math.ceil(d.getMinutes() / 5) * 5;
+  d.setMinutes(rounded);
+  return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+}
+
 const INITIAL_FORM = {
   from: 'home',
   to: 'station',
-  arriveBy: '10:00',
+  arriveBy: addMinutesHHMM(60),
   lessWalking: false,
   maxFare: '',
-  now: '08:00',
+  now: '',
 };
 
 const QUICK_DESTINATIONS = [
@@ -89,6 +101,8 @@ function MobileFirstApp() {
   const [customDestCoords, setCustomDestCoords] = useState(null);
   const [tripMode, setTripMode] = useState('now'); // 'now' | 'schedule'
   const [tripDate, setTripDate] = useState(todayIso);
+  const [quickEta, setQuickEta] = useState(null);
+  const [quickEtaLoading, setQuickEtaLoading] = useState(false);
   const [parsing, setParsing] = useState(false);
   const [parseError, setParseError] = useState('');
 
@@ -162,6 +176,48 @@ function MobileFirstApp() {
   useEffect(() => {
     applyVisualPrefsToDom(a11yPrefs);
   }, [a11yPrefs]);
+
+  // Fetch instant approx travel-time preview from backend whenever From/To changes (zero math in React)
+  useEffect(() => {
+    if (!form.from || !form.to || form.from === form.to) {
+      setQuickEta(null);
+      return undefined;
+    }
+    let cancelled = false;
+    const timer = setTimeout(async () => {
+      setQuickEtaLoading(true);
+      try {
+        const preview = await plan({
+          from: form.from,
+          to: form.to,
+          arriveBy: '23:59',
+          now: '08:00',
+          lessWalking: false,
+          maxFare: null,
+        });
+        if (!cancelled) {
+          const busMin = (preview.main?.steps || []).reduce((sum, s) => sum + (s.minutes || 0), 0);
+          const autoMin = preview.backup
+            ? preview.backup.findMin + preview.backup.rideMin
+            : busMin;
+          setQuickEta({
+            busMin: preview.main?.mode === 'BUS' ? busMin : null,
+            busFare: preview.main?.mode === 'BUS' ? preview.main.fareRs : null,
+            autoMin,
+            autoFare: preview.backup ? preview.backup.fareRs : preview.main?.fareRs,
+          });
+        }
+      } catch {
+        if (!cancelled) setQuickEta(null);
+      } finally {
+        if (!cancelled) setQuickEtaLoading(false);
+      }
+    }, 180);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [form.from, form.to]);
 
   useEffect(() => {
     loadPlaces();
@@ -719,27 +775,64 @@ function MobileFirstApp() {
                 </div>
 
                 <div className="pd-footer" style={{ flexDirection: 'column', alignItems: 'stretch' }}>
+                  {/* Live approx travel time preview for selected From -> To */}
+                  {(quickEtaLoading || quickEta) && (
+                    <div className="quick-eta-strip tabular" role="status" aria-live="polite">
+                      {quickEtaLoading && !quickEta ? (
+                        <span>Estimating travel time…</span>
+                      ) : quickEta ? (
+                        <>
+                          <span>
+                            <strong>Avg time:</strong>{' '}
+                            {quickEta.busMin != null ? `Bus ~${quickEta.busMin} min (₹${quickEta.busFare}) · ` : ''}
+                            Auto ~{quickEta.autoMin} min (₹{quickEta.autoFare})
+                          </span>
+                          <span className="label-pill">ESTIMATE</span>
+                        </>
+                      ) : null}
+                    </div>
+                  )}
+
                   <div className="segmented-control" style={{ marginBottom: 4 }} role="group" aria-label="Trip timing">
                     <button
                       type="button"
                       className={`seg-btn ${tripMode === 'now' ? 'active' : ''}`}
                       onClick={() => {
                         setTripMode('now');
-                        setForm((prev) => ({ ...prev, now: '' }));
+                        setForm((prev) => ({ ...prev, now: '', arriveBy: addMinutesHHMM(60) }));
                       }}
                     >
-                      Leave now (next)
+                      Leave now
                     </button>
                     <button
                       type="button"
                       className={`seg-btn ${tripMode === 'schedule' ? 'active' : ''}`}
                       onClick={() => {
                         setTripMode('schedule');
-                        if (!form.now) setForm((prev) => ({ ...prev, now: '08:00' }));
+                        if (!form.now) setForm((prev) => ({ ...prev, now: currentHHMM() }));
                       }}
                     >
-                      Schedule (date &amp; time)
+                      Schedule
                     </button>
+                  </div>
+
+                  {/* Quick arrival time offset chips */}
+                  <div className="eta-chips-row" role="group" aria-label="Quick arrival time">
+                    {[
+                      ['+30 min', 30],
+                      ['+1 hr', 60],
+                      ['+2 hr', 120],
+                    ].map(([label, mins]) => (
+                      <button
+                        key={label}
+                        type="button"
+                        className="eta-chip-btn"
+                        onClick={() => handleFormChange('arriveBy', addMinutesHHMM(mins))}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                    <span className="eta-now-label tabular">Now: {currentHHMM()}</span>
                   </div>
 
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
@@ -755,9 +848,9 @@ function MobileFirstApp() {
                         />
                       </label>
                     )}
-                    <label className="pd-time-chip">
+                    <label className="pd-time-chip pd-time-chip-edit">
                       <Clock size={14} />
-                      <span>Arrive by</span>
+                      <span>Arrive</span>
                       <input
                         type="time"
                         aria-label="Arrive by time"
