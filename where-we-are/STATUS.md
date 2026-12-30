@@ -29,6 +29,11 @@
   - `src/api.js` (relative `/api/*` + `VITE_USE_MOCKS`), `src/copy.js` (plain-language statuses, warnings, labels, safe UTF-8 WhatsApp/URL helpers without `btoa`), `src/voice.js` (Web Speech API STT+TTS + zero-AI `mr`/`hi`/`en` command router).
   - `VoiceBar.jsx`, `ResultView.jsx` (yellow `switchAt` panel, vertical BUS→AUTO fork timeline, Google Maps deep-links, honest labels + `checkedAt`), `CardView.jsx` (22px+ Marathi Saathi card, WhatsApp share, `"पोहोचल्याचं कळवा"`, print button).
   - Verified: `vite build` clean (1.96 s), voice/card unit checks passed, static hygiene clean (0 hits), live Vite proxy (`:5173`) → FastAPI (`:8080`) passed all 4 endpoints.
+- [x] Pulled Aditya's UI commit (`e32e22a`, `Pravasi · नक्की पोहोचा` with `PlanForm`, `PlanResult`, `RouteMap`, `CardPreview`, `CardPage`) and merged cleanly:
+  - Upgraded `RouteMap.jsx`: **A→B red** (`#B3261E`, walk/wait till stop), **B→C green** (`#0B6E4F`, bus leg), **yellow auto backup fork** (`#FFC400`), real browser **Show my GPS location** button (`navigator.geolocation` — no fake vehicle dot), and backend **Google Maps deep-links**.
+  - Removed hardcoded `12`/`08:45` ETA fallback in `PlanResult.jsx` (shows only when backend returns them).
+  - Re-wired zero-AI **Voice Mode** (`VoiceBar.jsx` + `voice.js`) into Aditya's `App.jsx` & `CardPage.jsx`.
+  - Verified: `vite build` clean (`2270 modules`), `pytest` **37/37 passed**, live `:5173` → `:8080` healthy.
 
 ### Pending / Next Steps
 - [ ] **GitHub Push:** Create empty GitHub repo (or share URL) and push `main` so Aditya can clone/pull immediately.

@@ -89,13 +89,13 @@ export default function PlanResult({ result, onMakeCard, makingCard, cardError }
           </div>
         )}
 
-        {/* Next Bus Arrival Bar */}
-        {result.main?.mode === 'BUS' && (
+        {/* Next Bus Arrival Bar (only when backend explicitly provides ETA fields) */}
+        {result.main?.mode === 'BUS' && result.busEtaMin != null && result.nextBusAt && (
           <div className="arrival-bar-box">
             <div className="arrival-bar-head">
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontWeight: 600 }}>
                 <Bus size={15} color="#0B6E4F" />
-                Next Bus (SAMPLE) in ~{result.busEtaMin || 12} min ({result.nextBusAt || '08:45'})
+                Next Bus in ~{result.busEtaMin} min ({result.nextBusAt})
               </span>
               <span className="label-pill">TIMETABLE</span>
             </div>
@@ -103,7 +103,7 @@ export default function PlanResult({ result, onMakeCard, makingCard, cardError }
               <div className="progress-fill" />
             </div>
             <div className="arrival-bar-foot tabular">
-              <span>Stop: Sample Chowk</span>
+              <span>Stop: {result.main?.steps?.[0]?.title?.en?.replace(/^Walk to\s+/i, '') || 'Boarding Stop'}</span>
               <span>Cutoff: {result.switchAt || result.arriveBy}</span>
             </div>
           </div>

@@ -915,3 +915,208 @@ body {
     stroke-dashoffset: 0;
   }
 }
+
+/* Voice Mode bar (merged onto Aditya's Pravasi theme) */
+.voice-bar {
+  background: var(--bg-surface);
+  border: 1.5px solid var(--ink-primary);
+  border-radius: var(--radius-lg);
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-xs);
+}
+
+.voice-bar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.voice-title {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--ink-primary);
+}
+
+.lang-group {
+  display: inline-flex;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.lang-btn {
+  padding: 4px 10px;
+  min-height: 34px;
+  border: 0;
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lang-btn + .lang-btn {
+  border-left: 1px solid var(--border-subtle);
+}
+
+.lang-btn.active {
+  background: var(--ink-primary);
+  color: #FFFFFF;
+}
+
+.voice-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-voice {
+  flex: 1 1 200px;
+  min-height: 46px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--ink-primary);
+  background: var(--ink-primary);
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 8px 14px;
+}
+
+.btn-voice.listening {
+  background: var(--danger-red);
+  border-color: var(--danger-red);
+}
+
+.btn-listen {
+  min-height: 46px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--ink-primary);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 8px 14px;
+}
+
+.voice-status {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+
+.voice-status.active {
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+.voice-status.error {
+  color: var(--danger-red);
+  font-weight: 600;
+}
+
+.voice-help {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.voice-help summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.voice-help ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+}
+
+/* RouteMap A->B red, B->C green legend, GPS & Google Maps links */
+.map-seg-label {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.map-seg-red {
+  fill: #B3261E;
+}
+
+.map-seg-green {
+  fill: #0B6E4F;
+}
+
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  padding: 8px 12px;
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
+  font-size: 12px;
+  color: var(--ink-secondary);
+  font-weight: 500;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-swatch {
+  width: 16px;
+  height: 4px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.legend-dashed {
+  height: 0;
+  border-top: 3px dashed #FFC400;
+}
+
+.gps-row {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.gps-note {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.map-links-row {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.map-ext-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  background: var(--bg-muted);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+}
+
+.map-ext-link:hover {
+  background: #E2E8F0;
+}
