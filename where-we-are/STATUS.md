@@ -6,7 +6,7 @@
 
 ---
 
-## Current Phase: Backend B1–B6 Complete ✅ — Ready for Frontend Join (F4)
+## Current Phase: Full-Stack MVP Complete (Backend + Frontend + Voice Mode) ✅ — Ready for Real-Phone & Browser Demo QA
 
 ### Completed Till Now
 - [x] Reviewed all 3 product/research documents (`Final Plan`, `Improved Idea Document`, `Complete Solution Blueprint`).
@@ -25,6 +25,10 @@
 - [x] Completed **B5 Card** (`backend/app/card.py`, `POST /api/card`, `tests/test_card.py`): placeholder checks (rejects ASCII & Devanagari digits, unknown placeholders), fixed Marathi template, Devanagari conversion, `TOO_LATE` explicit late notice, `shareText`.
 - [x] Completed **B6 Harden**: grep audit clean (no `print`/logging, no `guaranteed`/`live`/`accessible`), 300-char limit enforced, all errors match contract shape, **36/36 pytest passing (1.15 s)**, and live 4-endpoint smoke test verified with **no `GEMINI_API_KEY`**.
 - [x] Added **Option A: Google Maps deep-links (`map`)** in `POST /api/plan` (v1.1, optional & backward-compatible): `googleMapsUrl`, `walkToStopUrl`, `backupMapsUrl` (uses real `lat,lng` automatically when added to `corridor.json`, zero billing/key, no fake live bus GPS). Updated `docs/API_CONTRACT.md` & `frontend/ADITYA_CONTEXT.md`.
+- [x] Built complete **Frontend (`frontend/`)** per Master Build Brief (Phases 1–4: F1–F7 + **Voice Mode**):
+  - `src/api.js` (relative `/api/*` + `VITE_USE_MOCKS`), `src/copy.js` (plain-language statuses, warnings, labels, safe UTF-8 WhatsApp/URL helpers without `btoa`), `src/voice.js` (Web Speech API STT+TTS + zero-AI `mr`/`hi`/`en` command router).
+  - `VoiceBar.jsx`, `ResultView.jsx` (yellow `switchAt` panel, vertical BUS→AUTO fork timeline, Google Maps deep-links, honest labels + `checkedAt`), `CardView.jsx` (22px+ Marathi Saathi card, WhatsApp share, `"पोहोचल्याचं कळवा"`, print button).
+  - Verified: `vite build` clean (1.96 s), voice/card unit checks passed, static hygiene clean (0 hits), live Vite proxy (`:5173`) → FastAPI (`:8080`) passed all 4 endpoints.
 
 ### Pending / Next Steps
 - [ ] **GitHub Push:** Create empty GitHub repo (or share URL) and push `main` so Aditya can clone/pull immediately.
@@ -46,14 +50,14 @@
 | Backend | B4 Parse (`/api/parse` + keyword fallback) | Chetan | Done | Works with Gemini key or zero-AI fallback |
 | Backend | B5 Card (`/api/card` + template + digit check) | Chetan | Done | Rejects raw digits; Devanagari `shareText` verified |
 | Backend | B6 Harden (key safety, 300-char limit, error shape) | Chetan | Done | 36/36 pytest; 4-endpoint live check clean (no key) |
-| Frontend | F1 Setup (Vite React + proxy + `src/api.js` + mocks) | Aditya | Pending | Context file ready |
-| Frontend | F2 Plan screen (text box + editable form) | Aditya | Pending | 360 px mobile-first |
-| Frontend | F3 Result view (switch time + yellow fork + labels) | Aditya | Pending | Test `plan-ok` & `plan-too-late` |
-| Frontend | F4 Join backend (`VITE_USE_MOCKS=false`) | Both | Pending | Target: Hour 3 |
-| Frontend | F5 Card page (`/card` hash decode + I reached) | Aditya | Pending | Never use `btoa` |
-| Frontend | F6 WhatsApp share (preview + `wa.me`) | Aditya | Pending | Test on real phone via `--host` |
-| Frontend | F7 Polish (360 px, focus, contrast, errors) | Aditya | Pending | Post-freeze |
-| Stretch | Browser Web Speech API voice input (no AI model) | Aditya | Optional | Only if ahead at Hour 5 |
+| Frontend | F1 Setup (Vite React + proxy + `src/api.js` + mocks) | Built | Done | `vite build` clean (1.96 s) |
+| Frontend | F2 Plan screen (text box + editable form) | Built | Done | 360 px mobile-first + sample chips |
+| Frontend | F3 Result view (switch time + yellow fork + labels) | Built | Done | All 4 statuses + Google Maps deep links |
+| Frontend | F4 Join backend (`VITE_USE_MOCKS=false`) | Verified | Done | Live `:5173` → `:8080` all 4 endpoints `200` |
+| Frontend | F5 Card page (`/card` hash decode + I reached) | Built | Done | Safe UTF-8 decode, no `btoa` |
+| Frontend | F6 WhatsApp share (preview + `wa.me`) | Built | Done | Full text + card URL; test on phone hotspot next |
+| Frontend | F7 Polish (360 px, focus, contrast, errors) | Built | Done | Visual check in Chrome/phone still recommended |
+| Stretch | Browser Web Speech API Voice Mode (`mr`/`hi`/`en`) | Built | Done | Hands-free commands + trip parsing + read aloud |
 | Data | Field-verify 1 local corridor (stops, fare, date) | Team | Pending | Replace `sample: true` only when verified |
 
 ---
