@@ -1,0 +1,204 @@
+{
+  "source": "Aurangabad Smart City Bus Division (Majhi Smart Bus) Official Timetable PDF",
+  "checkedAt": "2022-08-15",
+  "disclaimerMr": "सदर वेळापत्रकात आवश्यकतेनुसार बदल करण्यात येऊ शकतो. प्रवासापूर्वी थांब्यावर खात्री करा.",
+  "helplineWhatsApp": "7507953828",
+  "passes": [
+    { "type": "Day pass (एक दिवसीय प्रवास)", "fareRs": 80, "validity": "1 day" },
+    { "type": "Weekly pass (साप्ताहिक पास)", "fareRs": null, "note": "5 days' fare for 7 days" },
+    { "type": "Monthly pass (मासिक पास)", "fareRs": null, "note": "20 days' fare for 30 days" },
+    { "type": "Quarterly pass (त्रैमासिक पास)", "fareRs": null, "note": "60 days' fare for 90 days" }
+  ],
+  "routes": [
+    {
+      "routeNo": "3",
+      "from": "Railway Station",
+      "to": "Harsul T-Point",
+      "headwayMin": 50,
+      "firstBus": "06:50",
+      "lastBus": "20:40",
+      "stops": ["शासकीय तंत्रनिकेतन", "दर्गा", "सुतगिरणी चौक", "छत्रपती शिवाजी नगर", "संत गाडगेबाबा चौक", "कामगार चौक", "सिडको", "आंबेडकर चौक", "सौभाग्य चौक"],
+      "placeIds": ["station", "sutgirni", "cidco"]
+    },
+    {
+      "routeNo": "4",
+      "from": "CIDCO",
+      "to": "Railway Station",
+      "headwayMin": 46,
+      "firstBus": "06:39",
+      "lastBus": "20:20",
+      "stops": ["आंबेडकर चौक", "टी.व्ही. सेंटर", "जिल्हाधिकारी कार्यालय", "आमखास मैदान", "पोलीस आयुक्त कार्यालय", "सी.बी.एस.", "महावीर चौक"],
+      "placeIds": ["cidco", "tv_center", "cbs", "station"]
+    },
+    {
+      "routeNo": "5",
+      "from": "Ranjangaon",
+      "to": "CBS",
+      "headwayMin": 25,
+      "firstBus": "07:15",
+      "lastBus": "20:02",
+      "stops": ["कास्मो फिल्म", "मोरे चौक", "पंढरपूर चौक", "नगर नाका", "महावीर चौक", "सी.बी.एस.", "औरंगपूरा", "सावरकर चौक", "वरद गणेश मंदिर"],
+      "placeIds": ["cbs", "nirala_bazar"]
+    },
+    {
+      "routeNo": "6",
+      "from": "Aurangpura",
+      "to": "Bajaj Nagar",
+      "headwayMin": 48,
+      "firstBus": "06:30",
+      "lastBus": "20:24",
+      "stops": ["जिल्हा परिषद", "मिल कॉर्नर", "सी.बी.एस.", "महावीर चौक", "नगर नाका", "ए.एस. क्लब", "पंढरपूर चौक", "मोरे चौक", "मोहटा देवी मंदिर", "खंडोबा मंदिर", "महादेव मंदिर"],
+      "placeIds": ["cbs"]
+    },
+    {
+      "routeNo": "7",
+      "from": "Aurangpura",
+      "to": "Hindustan Awas",
+      "headwayMin": 100,
+      "firstBus": "05:30",
+      "lastBus": "18:31",
+      "stops": ["जिल्हा परिषद", "सी.बी.एस.", "महावीर चौक", "रेल्वे स्टेशन", "इटखेडा", "कांचनवाडी", "वाल्मी नाका", "कांचन नगर", "आनंद आश्रम"],
+      "placeIds": ["cbs", "station"]
+    },
+    {
+      "routeNo": "8",
+      "from": "Aurangpura",
+      "to": "Waluj",
+      "headwayMin": 52,
+      "firstBus": "05:23",
+      "lastBus": "19:25",
+      "stops": ["औरंगपूरा", "जिल्हा परिषद", "मिल कॉर्नर", "सी.बी.एस.", "महावीर चौक", "नगर नाका", "ए.एस. क्लब", "पंढरपूर", "कामगार चौक", "बजाज नगर", "गरवारे", "वाळूज"],
+      "placeIds": ["cbs", "waluj"]
+    },
+    {
+      "routeNo": "10",
+      "from": "Aurangpura",
+      "to": "Chhatrapati Shivaji Nagar",
+      "headwayMin": 55,
+      "firstBus": "05:33",
+      "lastBus": "19:35",
+      "stops": ["सी.बी.एस.", "महावीर चौक", "क्रांती चौक", "सेव्हन हिल्स", "सुतगिरणी चौक", "देवळाई चौक", "छत्रपती शिवाजी नगर", "नाईक नगर"],
+      "placeIds": ["cbs", "kranti", "seven_hills", "sutgirni"]
+    },
+    {
+      "routeNo": "12",
+      "from": "CIDCO",
+      "to": "Ghanegaon",
+      "headwayMin": 75,
+      "firstBus": "05:49",
+      "lastBus": "20:35",
+      "stops": ["क्रांती चौक", "महावीर चौक", "नगर नाका", "मोरे चौक", "रांजणगाव", "मायलन", "ग्रँड मास्टर"],
+      "placeIds": ["cidco", "kranti"]
+    },
+    {
+      "routeNo": "15",
+      "from": "CIDCO",
+      "to": "Ranjangaon",
+      "headwayMin": 140,
+      "firstBus": "06:49",
+      "lastBus": "20:40",
+      "stops": ["जयस्वाल हॉल", "टी.व्ही. सेंटर", "हडको कॉर्नर", "दिल्ली गेट", "सी.बी.एस.", "महावीर चौक", "पंढरपूर चौक"],
+      "placeIds": ["cidco", "tv_center", "cbs"]
+    },
+    {
+      "routeNo": "16",
+      "from": "CIDCO",
+      "to": "Maliwada",
+      "headwayMin": 60,
+      "firstBus": "06:05",
+      "lastBus": "19:35",
+      "stops": ["क्रांती चौक", "महावीर चौक", "नगर नाका", "पडेगाव", "मिटमिटा", "श्री शक्तीधाम", "दौलताबाद टी पॉईंट"],
+      "placeIds": ["cidco", "kranti"]
+    },
+    {
+      "routeNo": "17",
+      "from": "CIDCO",
+      "to": "BAMU University",
+      "headwayMin": 45,
+      "firstBus": "06:35",
+      "lastBus": "19:10",
+      "stops": ["क्रांती चौक", "सावरकर चौक", "औरंगपूरा", "जिल्हा परिषद", "मिल कॉर्नर", "लक्ष्मी कॉलनी", "विद्यापीठ गेट", "सोनेरी महल", "लेणी"],
+      "placeIds": ["cidco", "kranti", "bamu"]
+    },
+    {
+      "routeNo": "19",
+      "from": "Chikalthana / CIDCO",
+      "to": "Ranjangaon",
+      "headwayMin": 26,
+      "firstBus": "06:53",
+      "lastBus": "22:10",
+      "stops": ["क्रांती चौक", "महावीर चौक", "नगर नाका", "साऊथ सिटी", "पंढरपूर चौक", "मोरे चौक", "कास्मो फिल्म"],
+      "placeIds": ["chikalthana", "cidco", "kranti"]
+    },
+    {
+      "routeNo": "22",
+      "from": "CIDCO",
+      "to": "Ranjangaon",
+      "headwayMin": 140,
+      "firstBus": "05:45",
+      "lastBus": "19:30",
+      "stops": ["बजरंग चौक", "एम २", "टी.व्ही. सेंटर", "जिल्हाधिकारी कार्यालय", "महावीर चौक", "पंढरपूर चौक", "मोरे चौक"],
+      "placeIds": ["cidco", "tv_center"]
+    },
+    {
+      "routeNo": "25",
+      "from": "Harsul T-Point",
+      "to": "Marathwada Auto Cluster",
+      "headwayMin": 70,
+      "firstBus": "06:10",
+      "lastBus": "21:15",
+      "stops": ["जिल्हाधिकारी कार्यालय", "सी.बी.एस.", "महावीर चौक", "पंढरपूर चौक", "मोरे चौक", "रांजणगाव", "रमाई चौक"],
+      "placeIds": ["cbs"]
+    },
+    {
+      "routeNo": "36",
+      "from": "Railway Station",
+      "to": "Aurangabad Caves",
+      "headwayMin": 38,
+      "firstBus": "06:37",
+      "lastBus": "19:12",
+      "stops": ["महावीर चौक", "सी.बी.एस.", "लक्ष्मी कॉलनी", "विद्यापीठ गेट", "बीबी का मकबरा", "पार्वती नगर", "हनुमान टेकडी"],
+      "placeIds": ["station", "cbs", "bamu", "bibi"]
+    },
+    {
+      "routeNo": "38",
+      "from": "Harsul T-Point",
+      "to": "Chhatrapati Shivaji Nagar",
+      "headwayMin": 44,
+      "firstBus": "07:04",
+      "lastBus": "22:16",
+      "stops": ["माउली चौक", "देवळाई चौक", "सुतगिरणी चौक", "सेंट्रल नाका", "आझाद चौक", "टी.व्ही. सेंटर", "जयस्वाल हॉल"],
+      "placeIds": ["sutgirni", "tv_center"]
+    },
+    {
+      "routeNo": "41",
+      "from": "Bidkin",
+      "to": "Phulambri / CBS / CIDCO",
+      "headwayMin": 40,
+      "firstBus": "06:40",
+      "lastBus": "20:40",
+      "stops": ["फारोळा", "चितेगाव", "गेवराई", "नक्षत्रवाडी", "वाल्मी नाका", "कांचनवाडी", "रेल्वे स्टेशन", "सी.बी.एस.", "हर्सूल टी पॉईंट", "सावंगी"],
+      "placeIds": ["station", "cbs", "cidco"]
+    },
+    {
+      "routeNo": "43",
+      "from": "CBS",
+      "to": "Karmad",
+      "headwayMin": 35,
+      "firstBus": "06:00",
+      "lastBus": "20:00",
+      "stops": ["महावीर चौक", "सिडको", "विमानतळ", "चिकलठाणा", "शेंद्रा", "लाडगाव", "हिवरा फाटा"],
+      "placeIds": ["cbs", "cidco", "airport", "chikalthana"]
+    },
+    {
+      "routeNo": "44",
+      "from": "CIDCO",
+      "to": "Aurangpura",
+      "headwayMin": 46,
+      "firstBus": "07:02",
+      "lastBus": "19:47",
+      "stops": ["आंबेडकर चौक", "एम २", "टी.व्ही. सेंटर", "जिल्हाधिकारी कार्यालय", "सी.बी.एस.", "वरद गणेश मंदिर", "सावरकर चौक"],
+      "placeIds": ["cidco", "tv_center", "cbs"]
+    }
+  ]
+}

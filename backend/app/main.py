@@ -116,6 +116,14 @@ def get_places(corridor: CorridorRepository = Depends(get_corridor)) -> list[Pla
     return [PlaceDto(id=p.id, en=p.en, mr=p.mr) for p in corridor.list_places()]
 
 
+@app.get("/api/smart-city-routes")
+def get_smart_city_routes():
+    import json
+    from pathlib import Path
+    pdf_path = Path(config.BASE_DIR) / "data" / "smart_city_routes_2022.json"
+    return json.loads(pdf_path.read_text(encoding="utf-8"))
+
+
 @app.post("/api/parse", response_model=ParseResponse)
 def post_parse(
     req: ParseRequest,

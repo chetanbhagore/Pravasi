@@ -272,39 +272,50 @@ export default function PlanResult({ result, onMakeCard, makingCard, cardError }
           </div>
         )}
 
+        {result.main?.mode === 'BUS' && (
+          <div className="smart-pass-strip" role="note">
+            <span>
+              <strong>Majhi Smart Bus</strong> · Day pass ₹80 · Official PDF (15/08/2022) — verify at stop
+            </span>
+            <span className="tabular">WhatsApp: 7507953828</span>
+          </div>
+        )}
+
         {result.accessibility && (
-          <div className="a11y-report-box" aria-label="Walking and physical barrier details">
-            <div className="a11y-report-head">
-              <strong>Barrier &amp; Walking Check</strong>
+          <details className="a11y-report-box" aria-label="Walking and physical barrier details">
+            <summary className="a11y-report-summary">
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                <strong>Barrier &amp; Walking Check</strong>
+                <span className="tabular" style={{ fontSize: 12, color: 'var(--ink-secondary)' }}>
+                  Walk {result.totalWalkMinutes ?? 0} min · Transfers {result.transfers ?? 0}
+                </span>
+              </span>
               <span className={`barrier-pill ${result.accessibility.overallStatus}`}>
                 {result.accessibility.overallStatus}
               </span>
+            </summary>
+            <div style={{ marginTop: 10 }}>
+              <div className="barrier-grid">
+                {[
+                  ['Step-free', result.accessibility.stepFree],
+                  ['Stairs', result.accessibility.stairs],
+                  ['Ramp', result.accessibility.ramp],
+                  ['Slope', result.accessibility.slope],
+                  ['Boarding', result.accessibility.boarding],
+                  ['Crossings', result.accessibility.crossing],
+                  ['Surface', result.accessibility.surface],
+                ].map(([label, val]) => (
+                  <div key={label} className="barrier-item">
+                    <span>{label}</span>
+                    <span className={`barrier-pill ${val}`}>{val}</span>
+                  </div>
+                ))}
+              </div>
+              <p className="gps-note" style={{ margin: '8px 0 0' }}>
+                {result.accessibility.note}
+              </p>
             </div>
-            <div className="a11y-metrics-row tabular">
-              <span>Total walk: <strong>{result.totalWalkMinutes ?? 0} min</strong></span>
-              <span>Transfers: <strong>{result.transfers ?? 0}</strong></span>
-              <span>Checked: <strong>{result.checkedAt}</strong></span>
-            </div>
-            <div className="barrier-grid">
-              {[
-                ['Step-free', result.accessibility.stepFree],
-                ['Stairs', result.accessibility.stairs],
-                ['Ramp', result.accessibility.ramp],
-                ['Slope', result.accessibility.slope],
-                ['Boarding', result.accessibility.boarding],
-                ['Crossings', result.accessibility.crossing],
-                ['Surface', result.accessibility.surface],
-              ].map(([label, val]) => (
-                <div key={label} className="barrier-item">
-                  <span>{label}</span>
-                  <span className={`barrier-pill ${val}`}>{val}</span>
-                </div>
-              ))}
-            </div>
-            <p className="gps-note" style={{ margin: '8px 0 0' }}>
-              {result.accessibility.note}
-            </p>
-          </div>
+          </details>
         )}
 
         {result.warnings && result.warnings.length > 0 && (

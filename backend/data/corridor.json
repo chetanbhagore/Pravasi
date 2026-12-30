@@ -955,8 +955,8 @@
       "from": "station",
       "to": "cbs",
       "bus": {
-        "routeNo": "SAMPLE-EST",
-        "headwayMin": 25,
+        "routeNo": "Route 36",
+        "headwayMin": 38,
         "walkToStopMin": 6,
         "rideMin": 14,
         "walkFromStopMin": 5,
@@ -966,14 +966,14 @@
           "mr": "रेल्वे स्टेशन थांबा"
         },
         "landmark": {
-          "en": "Not verified yet",
-          "mr": "माहिती अजून तपासलेली नाही"
+          "en": "Official PDF timetable 15/08/2022 (first 06:37, last 19:12) — verify at stop",
+          "mr": "वेळापत्रक 15/08/2022 (पहिले 06:37, शेवटचे 19:12) — थांब्यावर खात्री करा"
         },
         "alightStop": {
           "en": "Central Bus Stand (CBS) stop (sample)",
           "mr": "मध्यवर्ती बस स्थानक थांबा"
         },
-        "label": "ESTIMATE"
+        "label": "TIMETABLE"
       },
       "auto": {
         "findMin": 5,
@@ -986,8 +986,8 @@
       "from": "station",
       "to": "cidco",
       "bus": {
-        "routeNo": "SAMPLE-EST",
-        "headwayMin": 25,
+        "routeNo": "Route 41",
+        "headwayMin": 40,
         "walkToStopMin": 6,
         "rideMin": 35,
         "walkFromStopMin": 5,
@@ -997,14 +997,14 @@
           "mr": "रेल्वे स्टेशन थांबा"
         },
         "landmark": {
-          "en": "Not verified yet",
-          "mr": "माहिती अजून तपासलेली नाही"
+          "en": "Official PDF timetable 15/08/2022 (first 06:40, last 20:40) — verify at stop",
+          "mr": "वेळापत्रक 15/08/2022 (पहिले 06:40, शेवटचे 20:40) — थांब्यावर खात्री करा"
         },
         "alightStop": {
           "en": "CIDCO Bus Stand stop (sample)",
           "mr": "सिडको बस स्थानक थांबा"
         },
-        "label": "ESTIMATE"
+        "label": "TIMETABLE"
       },
       "auto": {
         "findMin": 5,
@@ -1141,8 +1141,8 @@
       "from": "station",
       "to": "bibi",
       "bus": {
-        "routeNo": "SAMPLE-EST",
-        "headwayMin": 25,
+        "routeNo": "Route 36",
+        "headwayMin": 38,
         "walkToStopMin": 6,
         "rideMin": 28,
         "walkFromStopMin": 5,
@@ -1152,14 +1152,14 @@
           "mr": "रेल्वे स्टेशन थांबा"
         },
         "landmark": {
-          "en": "Not verified yet",
-          "mr": "माहिती अजून तपासलेली नाही"
+          "en": "Official PDF timetable 15/08/2022 (first 06:37, last 19:12) — verify at stop",
+          "mr": "वेळापत्रक 15/08/2022 (पहिले 06:37, शेवटचे 19:12) — थांब्यावर खात्री करा"
         },
         "alightStop": {
           "en": "Bibi Ka Maqbara stop (sample)",
           "mr": "बीबी का मकबरा थांबा"
         },
-        "label": "ESTIMATE"
+        "label": "TIMETABLE"
       },
       "auto": {
         "findMin": 5,
@@ -1172,8 +1172,8 @@
       "from": "station",
       "to": "bamu",
       "bus": {
-        "routeNo": "SAMPLE-EST",
-        "headwayMin": 25,
+        "routeNo": "Route 36",
+        "headwayMin": 38,
         "walkToStopMin": 6,
         "rideMin": 29,
         "walkFromStopMin": 5,
@@ -1183,14 +1183,14 @@
           "mr": "रेल्वे स्टेशन थांबा"
         },
         "landmark": {
-          "en": "Not verified yet",
-          "mr": "माहिती अजून तपासलेली नाही"
+          "en": "Official PDF timetable 15/08/2022 (first 06:37, last 19:12) — verify at stop",
+          "mr": "वेळापत्रक 15/08/2022 (पहिले 06:37, शेवटचे 19:12) — थांब्यावर खात्री करा"
         },
         "alightStop": {
           "en": "BAMU University stop (sample)",
           "mr": "बामू विद्यापीठ थांबा"
         },
-        "label": "ESTIMATE"
+        "label": "TIMETABLE"
       },
       "auto": {
         "findMin": 5,
@@ -1358,8 +1358,8 @@
       "from": "station",
       "to": "tv_center",
       "bus": {
-        "routeNo": "SAMPLE-EST",
-        "headwayMin": 25,
+        "routeNo": "Route 4",
+        "headwayMin": 46,
         "walkToStopMin": 6,
         "rideMin": 37,
         "walkFromStopMin": 5,
@@ -1369,14 +1369,14 @@
           "mr": "रेल्वे स्टेशन थांबा"
         },
         "landmark": {
-          "en": "Not verified yet",
-          "mr": "माहिती अजून तपासलेली नाही"
+          "en": "Official PDF timetable 15/08/2022 (first 06:39, last 20:20) — verify at stop",
+          "mr": "वेळापत्रक 15/08/2022 (पहिले 06:39, शेवटचे 20:20) — थांब्यावर खात्री करा"
         },
         "alightStop": {
           "en": "TV Center stop (sample)",
           "mr": "टीव्ही सेंटर थांबा"
         },
-        "label": "ESTIMATE"
+        "label": "TIMETABLE"
       },
       "auto": {
         "findMin": 5,
@@ -1482,8 +1482,8 @@
       "from": "station",
       "to": "sutgirni",
       "bus": {
-        "routeNo": "SAMPLE-EST",
-        "headwayMin": 25,
+        "routeNo": "Route 3",
+        "headwayMin": 50,
         "walkToStopMin": 6,
         "rideMin": 21,
         "walkFromStopMin": 5,
@@ -1493,14 +1493,14 @@
           "mr": "रेल्वे स्टेशन थांबा"
         },
         "landmark": {
-          "en": "Not verified yet",
-          "mr": "माहिती अजून तपासलेली नाही"
+          "en": "Official PDF timetable 15/08/2022 (first 06:50, last 20:40) — verify at stop",
+          "mr": "वेळापत्रक 15/08/2022 (पहिले 06:50, शेवटचे 20:40) — थांब्यावर खात्री करा"
         },
         "alightStop": {
           "en": "Sutgirni Chowk stop (sample)",
           "mr": "सुतगिरणी चौक थांबा"
         },
-        "label": "ESTIMATE"
+        "label": "TIMETABLE"
       },
       "auto": {
         "findMin": 5,
@@ -1606,8 +1606,8 @@
       "from": "cbs",
       "to": "station",
       "bus": {
-        "routeNo": "SAMPLE-EST",
-        "headwayMin": 25,
+        "routeNo": "Route 36",
+        "headwayMin": 38,
         "walkToStopMin": 6,
         "rideMin": 14,
         "walkFromStopMin": 5,
@@ -1617,14 +1617,14 @@
           "mr": "मध्यवर्ती बस स्थानक थांबा"
         },
         "landmark": {
-          "en": "Not verified yet",
-          "mr": "माहिती अजून तपासलेली नाही"
+          "en": "Official PDF timetable 15/08/2022 (first 06:37, last 19:12) — verify at stop",
+          "mr": "वेळापत्रक 15/08/2022 (पहिले 06:37, शेवटचे 19:12) — थांब्यावर खात्री करा"
         },
         "alightStop": {
           "en": "Railway Station stop (sample)",
           "mr": "रेल्वे स्टेशन थांबा"
         },
-        "label": "ESTIMATE"
+        "label": "TIMETABLE"
       },
       "auto": {
         "findMin": 5,
@@ -1637,8 +1637,8 @@
       "from": "cbs",
       "to": "cidco",
       "bus": {
-        "routeNo": "SAMPLE-EST",
-        "headwayMin": 25,
+        "routeNo": "Route 43",
+        "headwayMin": 35,
         "walkToStopMin": 6,
         "rideMin": 31,
         "walkFromStopMin": 5,
@@ -1648,14 +1648,14 @@
           "mr": "मध्यवर्ती बस स्थानक थांबा"
         },
         "landmark": {
-          "en": "Not verified yet",
-          "mr": "माहिती अजून तपासलेली नाही"
+          "en": "Official PDF timetable 15/08/2022 (first 06:00, last 20:00) — verify at stop",
+          "mr": "वेळापत्रक 15/08/2022 (पहिले 06:00, शेवटचे 20:00) — थांब्यावर खात्री करा"
         },
         "alightStop": {
           "en": "CIDCO Bus Stand stop (sample)",
           "mr": "सिडको बस स्थानक थांबा"
         },
-        "label": "ESTIMATE"
+        "label": "TIMETABLE"
       },
       "auto": {
         "findMin": 5,
@@ -1668,8 +1668,8 @@
       "from": "cbs",
       "to": "kranti",
       "bus": {
-        "routeNo": "SAMPLE-EST",
-        "headwayMin": 25,
+        "routeNo": "Route 10",
+        "headwayMin": 55,
         "walkToStopMin": 6,
         "rideMin": 9,
         "walkFromStopMin": 5,
@@ -1679,14 +1679,14 @@
           "mr": "मध्यवर्ती बस स्थानक थांबा"
         },
         "landmark": {
-          "en": "Not verified yet",
-          "mr": "माहिती अजून तपासलेली नाही"
+          "en": "Official PDF timetable 15/08/2022 (first 05:33, last 19:35) — verify at stop",
+          "mr": "वेळापत्रक 15/08/2022 (पहिले 05:33, शेवटचे 19:35) — थांब्यावर खात्री करा"
         },
         "alightStop": {
           "en": "Kranti Chowk stop (sample)",
           "mr": "क्रांती चौक थांबा"
         },
-        "label": "ESTIMATE"
+        "label": "TIMETABLE"
       },
       "auto": {
         "findMin": 5,
@@ -1730,8 +1730,8 @@
       "from": "cbs",
       "to": "airport",
       "bus": {
-        "routeNo": "SAMPLE-EST",
-        "headwayMin": 25,
+        "routeNo": "Route 43",
+        "headwayMin": 35,
         "walkToStopMin": 6,
         "rideMin": 51,
         "walkFromStopMin": 5,
@@ -1741,14 +1741,14 @@
           "mr": "मध्यवर्ती बस स्थानक थांबा"
         },
         "landmark": {
-          "en": "Not verified yet",
-          "mr": "माहिती अजून तपासलेली नाही"
+          "en": "Official PDF timetable 15/08/2022 (first 06:00, last 20:00) — verify at stop",
+          "mr": "वेळापत्रक 15/08/2022 (पहिले 06:00, शेवटचे 20:00) — थांब्यावर खात्री करा"
         },
         "alightStop": {
           "en": "Airport (IXU) stop (sample)",
           "mr": "विमानतळ थांबा"
         },
-        "label": "ESTIMATE"
+        "label": "TIMETABLE"
       },
       "auto": {
         "findMin": 5,
@@ -1792,8 +1792,8 @@
       "from": "cbs",
       "to": "bibi",
       "bus": {
-        "routeNo": "SAMPLE-EST",
-        "headwayMin": 25,
+        "routeNo": "Route 36",
+        "headwayMin": 38,
         "walkToStopMin": 6,
         "rideMin": 13,
         "walkFromStopMin": 5,
@@ -1803,14 +1803,14 @@
           "mr": "मध्यवर्ती बस स्थानक थांबा"
         },
         "landmark": {
-          "en": "Not verified yet",
-          "mr": "माहिती अजून तपासलेली नाही"
+          "en": "Official PDF timetable 15/08/2022 (first 06:37, last 19:12) — verify at stop",
+          "mr": "वेळापत्रक 15/08/2022 (पहिले 06:37, शेवटचे 19:12) — थांब्यावर खात्री करा"
         },
         "alightStop": {
           "en": "Bibi Ka Maqbara stop (sample)",
           "mr": "बीबी का मकबरा थांबा"
         },
-        "label": "ESTIMATE"
+        "label": "TIMETABLE"
       },
       "auto": {
         "findMin": 5,
@@ -1823,8 +1823,8 @@
       "from": "cbs",
       "to": "bamu",
       "bus": {
-        "routeNo": "SAMPLE-EST",
-        "headwayMin": 25,
+        "routeNo": "Route 36",
+        "headwayMin": 38,
         "walkToStopMin": 6,
         "rideMin": 16,
         "walkFromStopMin": 5,
@@ -1834,14 +1834,14 @@
           "mr": "मध्यवर्ती बस स्थानक थांबा"
         },
         "landmark": {
-          "en": "Not verified yet",
-          "mr": "माहिती अजून तपासलेली नाही"
+          "en": "Official PDF timetable 15/08/2022 (first 06:37, last 19:12) — verify at stop",
+          "mr": "वेळापत्रक 15/08/2022 (पहिले 06:37, शेवटचे 19:12) — थांब्यावर खात्री करा"
         },
         "alightStop": {
           "en": "BAMU University stop (sample)",
           "mr": "बामू विद्यापीठ थांबा"
         },
-        "label": "ESTIMATE"
+        "label": "TIMETABLE"
       },
       "auto": {
         "findMin": 5,
@@ -1947,8 +1947,8 @@
       "from": "cbs",
       "to": "waluj",
       "bus": {
-        "routeNo": "SAMPLE-EST",
-        "headwayMin": 25,
+        "routeNo": "Route 8",
+        "headwayMin": 52,
         "walkToStopMin": 6,
         "rideMin": 68,
         "walkFromStopMin": 5,
@@ -1958,14 +1958,14 @@
           "mr": "मध्यवर्ती बस स्थानक थांबा"
         },
         "landmark": {
-          "en": "Not verified yet",
-          "mr": "माहिती अजून तपासलेली नाही"
+          "en": "Official PDF timetable 15/08/2022 (first 05:23, last 19:25) — verify at stop",
+          "mr": "वेळापत्रक 15/08/2022 (पहिले 05:23, शेवटचे 19:25) — थांब्यावर खात्री करा"
         },
         "alightStop": {
           "en": "Waluj MIDC stop (sample)",
           "mr": "वाळूज एमआयडीसी थांबा"
         },
-        "label": "ESTIMATE"
+        "label": "TIMETABLE"
       },
       "auto": {
         "findMin": 5,
@@ -1978,8 +1978,8 @@
       "from": "cbs",
       "to": "seven_hills",
       "bus": {
-        "routeNo": "SAMPLE-EST",
-        "headwayMin": 25,
+        "routeNo": "Route 10",
+        "headwayMin": 55,
         "walkToStopMin": 6,
         "rideMin": 22,
         "walkFromStopMin": 5,
@@ -1989,14 +1989,14 @@
           "mr": "मध्यवर्ती बस स्थानक थांबा"
         },
         "landmark": {
-          "en": "Not verified yet",
-          "mr": "माहिती अजून तपासलेली नाही"
+          "en": "Official PDF timetable 15/08/2022 (first 05:33, last 19:35) — verify at stop",
+          "mr": "वेळापत्रक 15/08/2022 (पहिले 05:33, शेवटचे 19:35) — थांब्यावर खात्री करा"
         },
         "alightStop": {
           "en": "Seven Hills stop (sample)",
           "mr": "सेव्हन हिल्स थांबा"
         },
-        "label": "ESTIMATE"
+        "label": "TIMETABLE"
       },
       "auto": {
         "findMin": 5,
@@ -2009,8 +2009,8 @@
       "from": "cbs",
       "to": "tv_center",
       "bus": {
-        "routeNo": "SAMPLE-EST",
-        "headwayMin": 25,
+        "routeNo": "Route 4",
+        "headwayMin": 46,
         "walkToStopMin": 6,
         "rideMin": 26,
         "walkFromStopMin": 5,
@@ -2020,14 +2020,14 @@
           "mr": "मध्यवर्ती बस स्थानक थांबा"
         },
         "landmark": {
-          "en": "Not verified yet",
-          "mr": "माहिती अजून तपासलेली नाही"
+          "en": "Official PDF timetable 15/08/2022 (first 06:39, last 20:20) — verify at stop",
+          "mr": "वेळापत्रक 15/08/2022 (पहिले 06:39, शेवटचे 20:20) — थांब्यावर खात्री करा"
         },
         "alightStop": {
           "en": "TV Center stop (sample)",
           "mr": "टीव्ही सेंटर थांबा"
         },
-        "label": "ESTIMATE"
+        "label": "TIMETABLE"
       },
       "auto": {
         "findMin": 5,
@@ -2071,7 +2071,7 @@
       "from": "cbs",
       "to": "nirala_bazar",
       "bus": {
-        "routeNo": "SAMPLE-EST",
+        "routeNo": "Route 5",
         "headwayMin": 25,
         "walkToStopMin": 6,
         "rideMin": 8,
@@ -2082,14 +2082,14 @@
           "mr": "मध्यवर्ती बस स्थानक थांबा"
         },
         "landmark": {
-          "en": "Not verified yet",
-          "mr": "माहिती अजून तपासलेली नाही"
+          "en": "Official PDF timetable 15/08/2022 (first 07:15, last 20:02) — verify at stop",
+          "mr": "वेळापत्रक 15/08/2022 (पहिले 07:15, शेवटचे 20:02) — थांब्यावर खात्री करा"
         },
         "alightStop": {
           "en": "Nirala Bazar stop (sample)",
           "mr": "निराला बाजार थांबा"
         },
-        "label": "ESTIMATE"
+        "label": "TIMETABLE"
       },
       "auto": {
         "findMin": 5,
@@ -2133,8 +2133,8 @@
       "from": "cbs",
       "to": "sutgirni",
       "bus": {
-        "routeNo": "SAMPLE-EST",
-        "headwayMin": 25,
+        "routeNo": "Route 10",
+        "headwayMin": 55,
         "walkToStopMin": 6,
         "rideMin": 23,
         "walkFromStopMin": 5,
@@ -2144,14 +2144,14 @@
           "mr": "मध्यवर्ती बस स्थानक थांबा"
         },
         "landmark": {
-          "en": "Not verified yet",
-          "mr": "माहिती अजून तपासलेली नाही"
+          "en": "Official PDF timetable 15/08/2022 (first 05:33, last 19:35) — verify at stop",
+          "mr": "वेळापत्रक 15/08/2022 (पहिले 05:33, शेवटचे 19:35) — थांब्यावर खात्री करा"
         },
         "alightStop": {
           "en": "Sutgirni Chowk stop (sample)",
           "mr": "सुतगिरणी चौक थांबा"
         },
-        "label": "ESTIMATE"
+        "label": "TIMETABLE"
       },
       "auto": {
         "findMin": 5,
@@ -2164,8 +2164,8 @@
       "from": "cbs",
       "to": "chikalthana",
       "bus": {
-        "routeNo": "SAMPLE-EST",
-        "headwayMin": 25,
+        "routeNo": "Route 43",
+        "headwayMin": 35,
         "walkToStopMin": 6,
         "rideMin": 39,
         "walkFromStopMin": 5,
@@ -2175,14 +2175,14 @@
           "mr": "मध्यवर्ती बस स्थानक थांबा"
         },
         "landmark": {
-          "en": "Not verified yet",
-          "mr": "माहिती अजून तपासलेली नाही"
+          "en": "Official PDF timetable 15/08/2022 (first 06:00, last 20:00) — verify at stop",
+          "mr": "वेळापत्रक 15/08/2022 (पहिले 06:00, शेवटचे 20:00) — थांब्यावर खात्री करा"
         },
         "alightStop": {
           "en": "Chikalthana MIDC stop (sample)",
           "mr": "चिकलठाणा एमआयडीसी थांबा"
         },
-        "label": "ESTIMATE"
+        "label": "TIMETABLE"
       },
       "auto": {
         "findMin": 5,
@@ -2257,8 +2257,8 @@
       "from": "cidco",
       "to": "station",
       "bus": {
-        "routeNo": "SAMPLE-EST",
-        "headwayMin": 25,
+        "routeNo": "Route 41",
+        "headwayMin": 40,
         "walkToStopMin": 6,
         "rideMin": 35,
         "walkFromStopMin": 5,
@@ -2268,14 +2268,14 @@
           "mr": "सिडको बस स्थानक थांबा"
         },
         "landmark": {
-          "en": "Not verified yet",
-          "mr": "माहिती अजून तपासलेली नाही"
+          "en": "Official PDF timetable 15/08/2022 (first 06:40, last 20:40) — verify at stop",
+          "mr": "वेळापत्रक 15/08/2022 (पहिले 06:40, शेवटचे 20:40) — थांब्यावर खात्री करा"
         },
         "alightStop": {
           "en": "Railway Station stop (sample)",
           "mr": "रेल्वे स्टेशन थांबा"
         },
-        "label": "ESTIMATE"
+        "label": "TIMETABLE"
       },
       "auto": {
         "findMin": 5,
@@ -2288,8 +2288,8 @@
       "from": "cidco",
       "to": "cbs",
       "bus": {
-        "routeNo": "SAMPLE-EST",
-        "headwayMin": 25,
+        "routeNo": "Route 43",
+        "headwayMin": 35,
         "walkToStopMin": 6,
         "rideMin": 31,
         "walkFromStopMin": 5,
@@ -2299,14 +2299,14 @@
           "mr": "सिडको बस स्थानक थांबा"
         },
         "landmark": {
-          "en": "Not verified yet",
-          "mr": "माहिती अजून तपासलेली नाही"
+          "en": "Official PDF timetable 15/08/2022 (first 06:00, last 20:00) — verify at stop",
+          "mr": "वेळापत्रक 15/08/2022 (पहिले 06:00, शेवटचे 20:00) — थांब्यावर खात्री करा"
         },
         "alightStop": {
           "en": "Central Bus Stand (CBS) stop (sample)",
           "mr": "मध्यवर्ती बस स्थानक थांबा"
         },
-        "label": "ESTIMATE"
+        "label": "TIMETABLE"
       },
       "auto": {
         "findMin": 5,
@@ -2319,8 +2319,8 @@
       "from": "cidco",
       "to": "kranti",
       "bus": {
-        "routeNo": "SAMPLE-EST",
-        "headwayMin": 25,
+        "routeNo": "Route 19",
+        "headwayMin": 26,
         "walkToStopMin": 6,
         "rideMin": 23,
         "walkFromStopMin": 5,
@@ -2330,14 +2330,14 @@
           "mr": "सिडको बस स्थानक थांबा"
         },
         "landmark": {
-          "en": "Not verified yet",
-          "mr": "माहिती अजून तपासलेली नाही"
+          "en": "Official PDF timetable 15/08/2022 (first 06:53, last 22:10) — verify at stop",
+          "mr": "वेळापत्रक 15/08/2022 (पहिले 06:53, शेवटचे 22:10) — थांब्यावर खात्री करा"
         },
         "alightStop": {
           "en": "Kranti Chowk stop (sample)",
           "mr": "क्रांती चौक थांबा"
         },
-        "label": "ESTIMATE"
+        "label": "TIMETABLE"
       },
       "auto": {
         "findMin": 5,
@@ -2381,8 +2381,8 @@
       "from": "cidco",
       "to": "airport",
       "bus": {
-        "routeNo": "SAMPLE-EST",
-        "headwayMin": 25,
+        "routeNo": "Route 43",
+        "headwayMin": 35,
         "walkToStopMin": 6,
         "rideMin": 21,
         "walkFromStopMin": 5,
@@ -2392,14 +2392,14 @@
           "mr": "सिडको बस स्थानक थांबा"
         },
         "landmark": {
-          "en": "Not verified yet",
-          "mr": "माहिती अजून तपासलेली नाही"
+          "en": "Official PDF timetable 15/08/2022 (first 06:00, last 20:00) — verify at stop",
+          "mr": "वेळापत्रक 15/08/2022 (पहिले 06:00, शेवटचे 20:00) — थांब्यावर खात्री करा"
         },
         "alightStop": {
           "en": "Airport (IXU) stop (sample)",
           "mr": "विमानतळ थांबा"
         },
-        "label": "ESTIMATE"
+        "label": "TIMETABLE"
       },
       "auto": {
         "findMin": 5,
@@ -2474,8 +2474,8 @@
       "from": "cidco",
       "to": "bamu",
       "bus": {
-        "routeNo": "SAMPLE-EST",
-        "headwayMin": 25,
+        "routeNo": "Route 17",
+        "headwayMin": 45,
         "walkToStopMin": 6,
         "rideMin": 39,
         "walkFromStopMin": 5,
@@ -2485,14 +2485,14 @@
           "mr": "सिडको बस स्थानक थांबा"
         },
         "landmark": {
-          "en": "Not verified yet",
-          "mr": "माहिती अजून तपासलेली नाही"
+          "en": "Official PDF timetable 15/08/2022 (first 06:35, last 19:10) — verify at stop",
+          "mr": "वेळापत्रक 15/08/2022 (पहिले 06:35, शेवटचे 19:10) — थांब्यावर खात्री करा"
         },
         "alightStop": {
           "en": "BAMU University stop (sample)",
           "mr": "बामू विद्यापीठ थांबा"
         },
-        "label": "ESTIMATE"
+        "label": "TIMETABLE"
       },
       "auto": {
         "findMin": 5,
@@ -2660,8 +2660,8 @@
       "from": "cidco",
       "to": "tv_center",
       "bus": {
-        "routeNo": "SAMPLE-EST",
-        "headwayMin": 25,
+        "routeNo": "Route 4",
+        "headwayMin": 46,
         "walkToStopMin": 6,
         "rideMin": 20,
         "walkFromStopMin": 5,
@@ -2671,14 +2671,14 @@
           "mr": "सिडको बस स्थानक थांबा"
         },
         "landmark": {
-          "en": "Not verified yet",
-          "mr": "माहिती अजून तपासलेली नाही"
+          "en": "Official PDF timetable 15/08/2022 (first 06:39, last 20:20) — verify at stop",
+          "mr": "वेळापत्रक 15/08/2022 (पहिले 06:39, शेवटचे 20:20) — थांब्यावर खात्री करा"
         },
         "alightStop": {
           "en": "TV Center stop (sample)",
           "mr": "टीव्ही सेंटर थांबा"
         },
-        "label": "ESTIMATE"
+        "label": "TIMETABLE"
       },
       "auto": {
         "findMin": 5,
@@ -2784,8 +2784,8 @@
       "from": "cidco",
       "to": "sutgirni",
       "bus": {
-        "routeNo": "SAMPLE-EST",
-        "headwayMin": 25,
+        "routeNo": "Route 3",
+        "headwayMin": 50,
         "walkToStopMin": 6,
         "rideMin": 16,
         "walkFromStopMin": 5,
@@ -2795,14 +2795,14 @@
           "mr": "सिडको बस स्थानक थांबा"
         },
         "landmark": {
-          "en": "Not verified yet",
-          "mr": "माहिती अजून तपासलेली नाही"
+          "en": "Official PDF timetable 15/08/2022 (first 06:50, last 20:40) — verify at stop",
+          "mr": "वेळापत्रक 15/08/2022 (पहिले 06:50, शेवटचे 20:40) — थांब्यावर खात्री करा"
         },
         "alightStop": {
           "en": "Sutgirni Chowk stop (sample)",
           "mr": "सुतगिरणी चौक थांबा"
         },
-        "label": "ESTIMATE"
+        "label": "TIMETABLE"
       },
       "auto": {
         "findMin": 5,
@@ -2815,8 +2815,8 @@
       "from": "cidco",
       "to": "chikalthana",
       "bus": {
-        "routeNo": "SAMPLE-EST",
-        "headwayMin": 25,
+        "routeNo": "Route 19",
+        "headwayMin": 26,
         "walkToStopMin": 6,
         "rideMin": 10,
         "walkFromStopMin": 5,
@@ -2826,14 +2826,14 @@
           "mr": "सिडको बस स्थानक थांबा"
         },
         "landmark": {
-          "en": "Not verified yet",
-          "mr": "माहिती अजून तपासलेली नाही"
+          "en": "Official PDF timetable 15/08/2022 (first 06:53, last 22:10) — verify at stop",
+          "mr": "वेळापत्रक 15/08/2022 (पहिले 06:53, शेवटचे 22:10) — थांब्यावर खात्री करा"
         },
         "alightStop": {
           "en": "Chikalthana MIDC stop (sample)",
           "mr": "चिकलठाणा एमआयडीसी थांबा"
         },
-        "label": "ESTIMATE"
+        "label": "TIMETABLE"
       },
       "auto": {
         "findMin": 5,
@@ -2939,8 +2939,8 @@
       "from": "kranti",
       "to": "cbs",
       "bus": {
-        "routeNo": "SAMPLE-EST",
-        "headwayMin": 25,
+        "routeNo": "Route 10",
+        "headwayMin": 55,
         "walkToStopMin": 6,
         "rideMin": 9,
         "walkFromStopMin": 5,
@@ -2950,14 +2950,14 @@
           "mr": "क्रांती चौक थांबा"
         },
         "landmark": {
-          "en": "Not verified yet",
-          "mr": "माहिती अजून तपासलेली नाही"
+          "en": "Official PDF timetable 15/08/2022 (first 05:33, last 19:35) — verify at stop",
+          "mr": "वेळापत्रक 15/08/2022 (पहिले 05:33, शेवटचे 19:35) — थांब्यावर खात्री करा"
         },
         "alightStop": {
           "en": "Central Bus Stand (CBS) stop (sample)",
           "mr": "मध्यवर्ती बस स्थानक थांबा"
         },
-        "label": "ESTIMATE"
+        "label": "TIMETABLE"
       },
       "auto": {
         "findMin": 5,
@@ -2970,8 +2970,8 @@
       "from": "kranti",
       "to": "cidco",
       "bus": {
-        "routeNo": "SAMPLE-EST",
-        "headwayMin": 25,
+        "routeNo": "Route 19",
+        "headwayMin": 26,
         "walkToStopMin": 6,
         "rideMin": 23,
         "walkFromStopMin": 5,
@@ -2981,14 +2981,14 @@
           "mr": "क्रांती चौक थांबा"
         },
         "landmark": {
-          "en": "Not verified yet",
-          "mr": "माहिती अजून तपासलेली नाही"
+          "en": "Official PDF timetable 15/08/2022 (first 06:53, last 22:10) — verify at stop",
+          "mr": "वेळापत्रक 15/08/2022 (पहिले 06:53, शेवटचे 22:10) — थांब्यावर खात्री करा"
         },
         "alightStop": {
           "en": "CIDCO Bus Stand stop (sample)",
           "mr": "सिडको बस स्थानक थांबा"
         },
-        "label": "ESTIMATE"
+        "label": "TIMETABLE"
       },
       "auto": {
         "findMin": 5,
@@ -3125,8 +3125,8 @@
       "from": "kranti",
       "to": "bamu",
       "bus": {
-        "routeNo": "SAMPLE-EST",
-        "headwayMin": 25,
+        "routeNo": "Route 17",
+        "headwayMin": 45,
         "walkToStopMin": 6,
         "rideMin": 23,
         "walkFromStopMin": 5,
@@ -3136,14 +3136,14 @@
           "mr": "क्रांती चौक थांबा"
         },
         "landmark": {
-          "en": "Not verified yet",
-          "mr": "माहिती अजून तपासलेली नाही"
+          "en": "Official PDF timetable 15/08/2022 (first 06:35, last 19:10) — verify at stop",
+          "mr": "वेळापत्रक 15/08/2022 (पहिले 06:35, शेवटचे 19:10) — थांब्यावर खात्री करा"
         },
         "alightStop": {
           "en": "BAMU University stop (sample)",
           "mr": "बामू विद्यापीठ थांबा"
         },
-        "label": "ESTIMATE"
+        "label": "TIMETABLE"
       },
       "auto": {
         "findMin": 5,
@@ -3280,8 +3280,8 @@
       "from": "kranti",
       "to": "seven_hills",
       "bus": {
-        "routeNo": "SAMPLE-EST",
-        "headwayMin": 25,
+        "routeNo": "Route 10",
+        "headwayMin": 55,
         "walkToStopMin": 6,
         "rideMin": 14,
         "walkFromStopMin": 5,
@@ -3291,14 +3291,14 @@
           "mr": "क्रांती चौक थांबा"
         },
         "landmark": {
-          "en": "Not verified yet",
-          "mr": "माहिती अजून तपासलेली नाही"
+          "en": "Official PDF timetable 15/08/2022 (first 05:33, last 19:35) — verify at stop",
+          "mr": "वेळापत्रक 15/08/2022 (पहिले 05:33, शेवटचे 19:35) — थांब्यावर खात्री करा"
         },
         "alightStop": {
           "en": "Seven Hills stop (sample)",
           "mr": "सेव्हन हिल्स थांबा"
         },
-        "label": "ESTIMATE"
+        "label": "TIMETABLE"
       },
       "auto": {
         "findMin": 5,
@@ -3435,8 +3435,8 @@
       "from": "kranti",
       "to": "sutgirni",
       "bus": {
-        "routeNo": "SAMPLE-EST",
-        "headwayMin": 25,
+        "routeNo": "Route 10",
+        "headwayMin": 55,
         "walkToStopMin": 6,
         "rideMin": 14,
         "walkFromStopMin": 5,
@@ -3446,14 +3446,14 @@
           "mr": "क्रांती चौक थांबा"
         },
         "landmark": {
-          "en": "Not verified yet",
-          "mr": "माहिती अजून तपासलेली नाही"
+          "en": "Official PDF timetable 15/08/2022 (first 05:33, last 19:35) — verify at stop",
+          "mr": "वेळापत्रक 15/08/2022 (पहिले 05:33, शेवटचे 19:35) — थांब्यावर खात्री करा"
         },
         "alightStop": {
           "en": "Sutgirni Chowk stop (sample)",
           "mr": "सुतगिरणी चौक थांबा"
         },
-        "label": "ESTIMATE"
+        "label": "TIMETABLE"
       },
       "auto": {
         "findMin": 5,
@@ -3466,8 +3466,8 @@
       "from": "kranti",
       "to": "chikalthana",
       "bus": {
-        "routeNo": "SAMPLE-EST",
-        "headwayMin": 25,
+        "routeNo": "Route 19",
+        "headwayMin": 26,
         "walkToStopMin": 6,
         "rideMin": 33,
         "walkFromStopMin": 5,
@@ -3477,14 +3477,14 @@
           "mr": "क्रांती चौक थांबा"
         },
         "landmark": {
-          "en": "Not verified yet",
-          "mr": "माहिती अजून तपासलेली नाही"
+          "en": "Official PDF timetable 15/08/2022 (first 06:53, last 22:10) — verify at stop",
+          "mr": "वेळापत्रक 15/08/2022 (पहिले 06:53, शेवटचे 22:10) — थांब्यावर खात्री करा"
         },
         "alightStop": {
           "en": "Chikalthana MIDC stop (sample)",
           "mr": "चिकलठाणा एमआयडीसी थांबा"
         },
-        "label": "ESTIMATE"
+        "label": "TIMETABLE"
       },
       "auto": {
         "findMin": 5,
@@ -4241,8 +4241,8 @@
       "from": "airport",
       "to": "cbs",
       "bus": {
-        "routeNo": "SAMPLE-EST",
-        "headwayMin": 25,
+        "routeNo": "Route 43",
+        "headwayMin": 35,
         "walkToStopMin": 6,
         "rideMin": 51,
         "walkFromStopMin": 5,
@@ -4252,14 +4252,14 @@
           "mr": "विमानतळ थांबा"
         },
         "landmark": {
-          "en": "Not verified yet",
-          "mr": "माहिती अजून तपासलेली नाही"
+          "en": "Official PDF timetable 15/08/2022 (first 06:00, last 20:00) — verify at stop",
+          "mr": "वेळापत्रक 15/08/2022 (पहिले 06:00, शेवटचे 20:00) — थांब्यावर खात्री करा"
         },
         "alightStop": {
           "en": "Central Bus Stand (CBS) stop (sample)",
           "mr": "मध्यवर्ती बस स्थानक थांबा"
         },
-        "label": "ESTIMATE"
+        "label": "TIMETABLE"
       },
       "auto": {
         "findMin": 5,
@@ -4272,8 +4272,8 @@
       "from": "airport",
       "to": "cidco",
       "bus": {
-        "routeNo": "SAMPLE-EST",
-        "headwayMin": 25,
+        "routeNo": "Route 43",
+        "headwayMin": 35,
         "walkToStopMin": 6,
         "rideMin": 21,
         "walkFromStopMin": 5,
@@ -4283,14 +4283,14 @@
           "mr": "विमानतळ थांबा"
         },
         "landmark": {
-          "en": "Not verified yet",
-          "mr": "माहिती अजून तपासलेली नाही"
+          "en": "Official PDF timetable 15/08/2022 (first 06:00, last 20:00) — verify at stop",
+          "mr": "वेळापत्रक 15/08/2022 (पहिले 06:00, शेवटचे 20:00) — थांब्यावर खात्री करा"
         },
         "alightStop": {
           "en": "CIDCO Bus Stand stop (sample)",
           "mr": "सिडको बस स्थानक थांबा"
         },
-        "label": "ESTIMATE"
+        "label": "TIMETABLE"
       },
       "auto": {
         "findMin": 5,
@@ -4768,8 +4768,8 @@
       "from": "airport",
       "to": "chikalthana",
       "bus": {
-        "routeNo": "SAMPLE-EST",
-        "headwayMin": 25,
+        "routeNo": "Route 43",
+        "headwayMin": 35,
         "walkToStopMin": 6,
         "rideMin": 17,
         "walkFromStopMin": 5,
@@ -4779,14 +4779,14 @@
           "mr": "विमानतळ थांबा"
         },
         "landmark": {
-          "en": "Not verified yet",
-          "mr": "माहिती अजून तपासलेली नाही"
+          "en": "Official PDF timetable 15/08/2022 (first 06:00, last 20:00) — verify at stop",
+          "mr": "वेळापत्रक 15/08/2022 (पहिले 06:00, शेवटचे 20:00) — थांब्यावर खात्री करा"
         },
         "alightStop": {
           "en": "Chikalthana MIDC stop (sample)",
           "mr": "चिकलठाणा एमआयडीसी थांबा"
         },
-        "label": "ESTIMATE"
+        "label": "TIMETABLE"
       },
       "auto": {
         "findMin": 5,
@@ -5512,8 +5512,8 @@
       "from": "bibi",
       "to": "station",
       "bus": {
-        "routeNo": "SAMPLE-EST",
-        "headwayMin": 25,
+        "routeNo": "Route 36",
+        "headwayMin": 38,
         "walkToStopMin": 6,
         "rideMin": 28,
         "walkFromStopMin": 5,
@@ -5523,14 +5523,14 @@
           "mr": "बीबी का मकबरा थांबा"
         },
         "landmark": {
-          "en": "Not verified yet",
-          "mr": "माहिती अजून तपासलेली नाही"
+          "en": "Official PDF timetable 15/08/2022 (first 06:37, last 19:12) — verify at stop",
+          "mr": "वेळापत्रक 15/08/2022 (पहिले 06:37, शेवटचे 19:12) — थांब्यावर खात्री करा"
         },
         "alightStop": {
           "en": "Railway Station stop (sample)",
           "mr": "रेल्वे स्टेशन थांबा"
         },
-        "label": "ESTIMATE"
+        "label": "TIMETABLE"
       },
       "auto": {
         "findMin": 5,
@@ -5543,8 +5543,8 @@
       "from": "bibi",
       "to": "cbs",
       "bus": {
-        "routeNo": "SAMPLE-EST",
-        "headwayMin": 25,
+        "routeNo": "Route 36",
+        "headwayMin": 38,
         "walkToStopMin": 6,
         "rideMin": 13,
         "walkFromStopMin": 5,
@@ -5554,14 +5554,14 @@
           "mr": "बीबी का मकबरा थांबा"
         },
         "landmark": {
-          "en": "Not verified yet",
-          "mr": "माहिती अजून तपासलेली नाही"
+          "en": "Official PDF timetable 15/08/2022 (first 06:37, last 19:12) — verify at stop",
+          "mr": "वेळापत्रक 15/08/2022 (पहिले 06:37, शेवटचे 19:12) — थांब्यावर खात्री करा"
         },
         "alightStop": {
           "en": "Central Bus Stand (CBS) stop (sample)",
           "mr": "मध्यवर्ती बस स्थानक थांबा"
         },
-        "label": "ESTIMATE"
+        "label": "TIMETABLE"
       },
       "auto": {
         "findMin": 5,
@@ -5729,8 +5729,8 @@
       "from": "bibi",
       "to": "bamu",
       "bus": {
-        "routeNo": "SAMPLE-EST",
-        "headwayMin": 25,
+        "routeNo": "Route 36",
+        "headwayMin": 38,
         "walkToStopMin": 6,
         "rideMin": 8,
         "walkFromStopMin": 5,
@@ -5740,14 +5740,14 @@
           "mr": "बीबी का मकबरा थांबा"
         },
         "landmark": {
-          "en": "Not verified yet",
-          "mr": "माहिती अजून तपासलेली नाही"
+          "en": "Official PDF timetable 15/08/2022 (first 06:37, last 19:12) — verify at stop",
+          "mr": "वेळापत्रक 15/08/2022 (पहिले 06:37, शेवटचे 19:12) — थांब्यावर खात्री करा"
         },
         "alightStop": {
           "en": "BAMU University stop (sample)",
           "mr": "बामू विद्यापीठ थांबा"
         },
-        "label": "ESTIMATE"
+        "label": "TIMETABLE"
       },
       "auto": {
         "findMin": 5,
@@ -6163,8 +6163,8 @@
       "from": "bamu",
       "to": "station",
       "bus": {
-        "routeNo": "SAMPLE-EST",
-        "headwayMin": 25,
+        "routeNo": "Route 36",
+        "headwayMin": 38,
         "walkToStopMin": 6,
         "rideMin": 29,
         "walkFromStopMin": 5,
@@ -6174,14 +6174,14 @@
           "mr": "बामू विद्यापीठ थांबा"
         },
         "landmark": {
-          "en": "Not verified yet",
-          "mr": "माहिती अजून तपासलेली नाही"
+          "en": "Official PDF timetable 15/08/2022 (first 06:37, last 19:12) — verify at stop",
+          "mr": "वेळापत्रक 15/08/2022 (पहिले 06:37, शेवटचे 19:12) — थांब्यावर खात्री करा"
         },
         "alightStop": {
           "en": "Railway Station stop (sample)",
           "mr": "रेल्वे स्टेशन थांबा"
         },
-        "label": "ESTIMATE"
+        "label": "TIMETABLE"
       },
       "auto": {
         "findMin": 5,
@@ -6194,8 +6194,8 @@
       "from": "bamu",
       "to": "cbs",
       "bus": {
-        "routeNo": "SAMPLE-EST",
-        "headwayMin": 25,
+        "routeNo": "Route 36",
+        "headwayMin": 38,
         "walkToStopMin": 6,
         "rideMin": 16,
         "walkFromStopMin": 5,
@@ -6205,14 +6205,14 @@
           "mr": "बामू विद्यापीठ थांबा"
         },
         "landmark": {
-          "en": "Not verified yet",
-          "mr": "माहिती अजून तपासलेली नाही"
+          "en": "Official PDF timetable 15/08/2022 (first 06:37, last 19:12) — verify at stop",
+          "mr": "वेळापत्रक 15/08/2022 (पहिले 06:37, शेवटचे 19:12) — थांब्यावर खात्री करा"
         },
         "alightStop": {
           "en": "Central Bus Stand (CBS) stop (sample)",
           "mr": "मध्यवर्ती बस स्थानक थांबा"
         },
-        "label": "ESTIMATE"
+        "label": "TIMETABLE"
       },
       "auto": {
         "findMin": 5,
@@ -6225,8 +6225,8 @@
       "from": "bamu",
       "to": "cidco",
       "bus": {
-        "routeNo": "SAMPLE-EST",
-        "headwayMin": 25,
+        "routeNo": "Route 17",
+        "headwayMin": 45,
         "walkToStopMin": 6,
         "rideMin": 39,
         "walkFromStopMin": 5,
@@ -6236,14 +6236,14 @@
           "mr": "बामू विद्यापीठ थांबा"
         },
         "landmark": {
-          "en": "Not verified yet",
-          "mr": "माहिती अजून तपासलेली नाही"
+          "en": "Official PDF timetable 15/08/2022 (first 06:35, last 19:10) — verify at stop",
+          "mr": "वेळापत्रक 15/08/2022 (पहिले 06:35, शेवटचे 19:10) — थांब्यावर खात्री करा"
         },
         "alightStop": {
           "en": "CIDCO Bus Stand stop (sample)",
           "mr": "सिडको बस स्थानक थांबा"
         },
-        "label": "ESTIMATE"
+        "label": "TIMETABLE"
       },
       "auto": {
         "findMin": 5,
@@ -6256,8 +6256,8 @@
       "from": "bamu",
       "to": "kranti",
       "bus": {
-        "routeNo": "SAMPLE-EST",
-        "headwayMin": 25,
+        "routeNo": "Route 17",
+        "headwayMin": 45,
         "walkToStopMin": 6,
         "rideMin": 23,
         "walkFromStopMin": 5,
@@ -6267,14 +6267,14 @@
           "mr": "बामू विद्यापीठ थांबा"
         },
         "landmark": {
-          "en": "Not verified yet",
-          "mr": "माहिती अजून तपासलेली नाही"
+          "en": "Official PDF timetable 15/08/2022 (first 06:35, last 19:10) — verify at stop",
+          "mr": "वेळापत्रक 15/08/2022 (पहिले 06:35, शेवटचे 19:10) — थांब्यावर खात्री करा"
         },
         "alightStop": {
           "en": "Kranti Chowk stop (sample)",
           "mr": "क्रांती चौक थांबा"
         },
-        "label": "ESTIMATE"
+        "label": "TIMETABLE"
       },
       "auto": {
         "findMin": 5,
@@ -6380,8 +6380,8 @@
       "from": "bamu",
       "to": "bibi",
       "bus": {
-        "routeNo": "SAMPLE-EST",
-        "headwayMin": 25,
+        "routeNo": "Route 36",
+        "headwayMin": 38,
         "walkToStopMin": 6,
         "rideMin": 8,
         "walkFromStopMin": 5,
@@ -6391,14 +6391,14 @@
           "mr": "बामू विद्यापीठ थांबा"
         },
         "landmark": {
-          "en": "Not verified yet",
-          "mr": "माहिती अजून तपासलेली नाही"
+          "en": "Official PDF timetable 15/08/2022 (first 06:37, last 19:12) — verify at stop",
+          "mr": "वेळापत्रक 15/08/2022 (पहिले 06:37, शेवटचे 19:12) — थांब्यावर खात्री करा"
         },
         "alightStop": {
           "en": "Bibi Ka Maqbara stop (sample)",
           "mr": "बीबी का मकबरा थांबा"
         },
-        "label": "ESTIMATE"
+        "label": "TIMETABLE"
       },
       "auto": {
         "findMin": 5,
@@ -8798,8 +8798,8 @@
       "from": "waluj",
       "to": "cbs",
       "bus": {
-        "routeNo": "SAMPLE-EST",
-        "headwayMin": 25,
+        "routeNo": "Route 8",
+        "headwayMin": 52,
         "walkToStopMin": 6,
         "rideMin": 68,
         "walkFromStopMin": 5,
@@ -8809,14 +8809,14 @@
           "mr": "वाळूज एमआयडीसी थांबा"
         },
         "landmark": {
-          "en": "Not verified yet",
-          "mr": "माहिती अजून तपासलेली नाही"
+          "en": "Official PDF timetable 15/08/2022 (first 05:23, last 19:25) — verify at stop",
+          "mr": "वेळापत्रक 15/08/2022 (पहिले 05:23, शेवटचे 19:25) — थांब्यावर खात्री करा"
         },
         "alightStop": {
           "en": "Central Bus Stand (CBS) stop (sample)",
           "mr": "मध्यवर्ती बस स्थानक थांबा"
         },
-        "label": "ESTIMATE"
+        "label": "TIMETABLE"
       },
       "auto": {
         "findMin": 5,
@@ -9449,8 +9449,8 @@
       "from": "seven_hills",
       "to": "cbs",
       "bus": {
-        "routeNo": "SAMPLE-EST",
-        "headwayMin": 25,
+        "routeNo": "Route 10",
+        "headwayMin": 55,
         "walkToStopMin": 6,
         "rideMin": 22,
         "walkFromStopMin": 5,
@@ -9460,14 +9460,14 @@
           "mr": "सेव्हन हिल्स थांबा"
         },
         "landmark": {
-          "en": "Not verified yet",
-          "mr": "माहिती अजून तपासलेली नाही"
+          "en": "Official PDF timetable 15/08/2022 (first 05:33, last 19:35) — verify at stop",
+          "mr": "वेळापत्रक 15/08/2022 (पहिले 05:33, शेवटचे 19:35) — थांब्यावर खात्री करा"
         },
         "alightStop": {
           "en": "Central Bus Stand (CBS) stop (sample)",
           "mr": "मध्यवर्ती बस स्थानक थांबा"
         },
-        "label": "ESTIMATE"
+        "label": "TIMETABLE"
       },
       "auto": {
         "findMin": 5,
@@ -9511,8 +9511,8 @@
       "from": "seven_hills",
       "to": "kranti",
       "bus": {
-        "routeNo": "SAMPLE-EST",
-        "headwayMin": 25,
+        "routeNo": "Route 10",
+        "headwayMin": 55,
         "walkToStopMin": 6,
         "rideMin": 14,
         "walkFromStopMin": 5,
@@ -9522,14 +9522,14 @@
           "mr": "सेव्हन हिल्स थांबा"
         },
         "landmark": {
-          "en": "Not verified yet",
-          "mr": "माहिती अजून तपासलेली नाही"
+          "en": "Official PDF timetable 15/08/2022 (first 05:33, last 19:35) — verify at stop",
+          "mr": "वेळापत्रक 15/08/2022 (पहिले 05:33, शेवटचे 19:35) — थांब्यावर खात्री करा"
         },
         "alightStop": {
           "en": "Kranti Chowk stop (sample)",
           "mr": "क्रांती चौक थांबा"
         },
-        "label": "ESTIMATE"
+        "label": "TIMETABLE"
       },
       "auto": {
         "findMin": 5,
@@ -9945,8 +9945,8 @@
       "from": "seven_hills",
       "to": "sutgirni",
       "bus": {
-        "routeNo": "SAMPLE-EST",
-        "headwayMin": 25,
+        "routeNo": "Route 10",
+        "headwayMin": 55,
         "walkToStopMin": 6,
         "rideMin": 11,
         "walkFromStopMin": 5,
@@ -9956,14 +9956,14 @@
           "mr": "सेव्हन हिल्स थांबा"
         },
         "landmark": {
-          "en": "Not verified yet",
-          "mr": "माहिती अजून तपासलेली नाही"
+          "en": "Official PDF timetable 15/08/2022 (first 05:33, last 19:35) — verify at stop",
+          "mr": "वेळापत्रक 15/08/2022 (पहिले 05:33, शेवटचे 19:35) — थांब्यावर खात्री करा"
         },
         "alightStop": {
           "en": "Sutgirni Chowk stop (sample)",
           "mr": "सुतगिरणी चौक थांबा"
         },
-        "label": "ESTIMATE"
+        "label": "TIMETABLE"
       },
       "auto": {
         "findMin": 5,
@@ -10069,8 +10069,8 @@
       "from": "tv_center",
       "to": "station",
       "bus": {
-        "routeNo": "SAMPLE-EST",
-        "headwayMin": 25,
+        "routeNo": "Route 4",
+        "headwayMin": 46,
         "walkToStopMin": 6,
         "rideMin": 37,
         "walkFromStopMin": 5,
@@ -10080,14 +10080,14 @@
           "mr": "टीव्ही सेंटर थांबा"
         },
         "landmark": {
-          "en": "Not verified yet",
-          "mr": "माहिती अजून तपासलेली नाही"
+          "en": "Official PDF timetable 15/08/2022 (first 06:39, last 20:20) — verify at stop",
+          "mr": "वेळापत्रक 15/08/2022 (पहिले 06:39, शेवटचे 20:20) — थांब्यावर खात्री करा"
         },
         "alightStop": {
           "en": "Railway Station stop (sample)",
           "mr": "रेल्वे स्टेशन थांबा"
         },
-        "label": "ESTIMATE"
+        "label": "TIMETABLE"
       },
       "auto": {
         "findMin": 5,
@@ -10100,8 +10100,8 @@
       "from": "tv_center",
       "to": "cbs",
       "bus": {
-        "routeNo": "SAMPLE-EST",
-        "headwayMin": 25,
+        "routeNo": "Route 4",
+        "headwayMin": 46,
         "walkToStopMin": 6,
         "rideMin": 26,
         "walkFromStopMin": 5,
@@ -10111,14 +10111,14 @@
           "mr": "टीव्ही सेंटर थांबा"
         },
         "landmark": {
-          "en": "Not verified yet",
-          "mr": "माहिती अजून तपासलेली नाही"
+          "en": "Official PDF timetable 15/08/2022 (first 06:39, last 20:20) — verify at stop",
+          "mr": "वेळापत्रक 15/08/2022 (पहिले 06:39, शेवटचे 20:20) — थांब्यावर खात्री करा"
         },
         "alightStop": {
           "en": "Central Bus Stand (CBS) stop (sample)",
           "mr": "मध्यवर्ती बस स्थानक थांबा"
         },
-        "label": "ESTIMATE"
+        "label": "TIMETABLE"
       },
       "auto": {
         "findMin": 5,
@@ -10131,8 +10131,8 @@
       "from": "tv_center",
       "to": "cidco",
       "bus": {
-        "routeNo": "SAMPLE-EST",
-        "headwayMin": 25,
+        "routeNo": "Route 4",
+        "headwayMin": 46,
         "walkToStopMin": 6,
         "rideMin": 20,
         "walkFromStopMin": 5,
@@ -10142,14 +10142,14 @@
           "mr": "टीव्ही सेंटर थांबा"
         },
         "landmark": {
-          "en": "Not verified yet",
-          "mr": "माहिती अजून तपासलेली नाही"
+          "en": "Official PDF timetable 15/08/2022 (first 06:39, last 20:20) — verify at stop",
+          "mr": "वेळापत्रक 15/08/2022 (पहिले 06:39, शेवटचे 20:20) — थांब्यावर खात्री करा"
         },
         "alightStop": {
           "en": "CIDCO Bus Stand stop (sample)",
           "mr": "सिडको बस स्थानक थांबा"
         },
-        "label": "ESTIMATE"
+        "label": "TIMETABLE"
       },
       "auto": {
         "findMin": 5,
@@ -10596,8 +10596,8 @@
       "from": "tv_center",
       "to": "sutgirni",
       "bus": {
-        "routeNo": "SAMPLE-EST",
-        "headwayMin": 25,
+        "routeNo": "Route 38",
+        "headwayMin": 44,
         "walkToStopMin": 6,
         "rideMin": 29,
         "walkFromStopMin": 5,
@@ -10607,14 +10607,14 @@
           "mr": "टीव्ही सेंटर थांबा"
         },
         "landmark": {
-          "en": "Not verified yet",
-          "mr": "माहिती अजून तपासलेली नाही"
+          "en": "Official PDF timetable 15/08/2022 (first 07:04, last 22:16) — verify at stop",
+          "mr": "वेळापत्रक 15/08/2022 (पहिले 07:04, शेवटचे 22:16) — थांब्यावर खात्री करा"
         },
         "alightStop": {
           "en": "Sutgirni Chowk stop (sample)",
           "mr": "सुतगिरणी चौक थांबा"
         },
-        "label": "ESTIMATE"
+        "label": "TIMETABLE"
       },
       "auto": {
         "findMin": 5,
@@ -11402,7 +11402,7 @@
       "from": "nirala_bazar",
       "to": "cbs",
       "bus": {
-        "routeNo": "SAMPLE-EST",
+        "routeNo": "Route 5",
         "headwayMin": 25,
         "walkToStopMin": 6,
         "rideMin": 8,
@@ -11413,14 +11413,14 @@
           "mr": "निराला बाजार थांबा"
         },
         "landmark": {
-          "en": "Not verified yet",
-          "mr": "माहिती अजून तपासलेली नाही"
+          "en": "Official PDF timetable 15/08/2022 (first 07:15, last 20:02) — verify at stop",
+          "mr": "वेळापत्रक 15/08/2022 (पहिले 07:15, शेवटचे 20:02) — थांब्यावर खात्री करा"
         },
         "alightStop": {
           "en": "Central Bus Stand (CBS) stop (sample)",
           "mr": "मध्यवर्ती बस स्थानक थांबा"
         },
-        "label": "ESTIMATE"
+        "label": "TIMETABLE"
       },
       "auto": {
         "findMin": 5,
@@ -12673,8 +12673,8 @@
       "from": "sutgirni",
       "to": "station",
       "bus": {
-        "routeNo": "SAMPLE-EST",
-        "headwayMin": 25,
+        "routeNo": "Route 3",
+        "headwayMin": 50,
         "walkToStopMin": 6,
         "rideMin": 21,
         "walkFromStopMin": 5,
@@ -12684,14 +12684,14 @@
           "mr": "सुतगिरणी चौक थांबा"
         },
         "landmark": {
-          "en": "Not verified yet",
-          "mr": "माहिती अजून तपासलेली नाही"
+          "en": "Official PDF timetable 15/08/2022 (first 06:50, last 20:40) — verify at stop",
+          "mr": "वेळापत्रक 15/08/2022 (पहिले 06:50, शेवटचे 20:40) — थांब्यावर खात्री करा"
         },
         "alightStop": {
           "en": "Railway Station stop (sample)",
           "mr": "रेल्वे स्टेशन थांबा"
         },
-        "label": "ESTIMATE"
+        "label": "TIMETABLE"
       },
       "auto": {
         "findMin": 5,
@@ -12704,8 +12704,8 @@
       "from": "sutgirni",
       "to": "cbs",
       "bus": {
-        "routeNo": "SAMPLE-EST",
-        "headwayMin": 25,
+        "routeNo": "Route 10",
+        "headwayMin": 55,
         "walkToStopMin": 6,
         "rideMin": 23,
         "walkFromStopMin": 5,
@@ -12715,14 +12715,14 @@
           "mr": "सुतगिरणी चौक थांबा"
         },
         "landmark": {
-          "en": "Not verified yet",
-          "mr": "माहिती अजून तपासलेली नाही"
+          "en": "Official PDF timetable 15/08/2022 (first 05:33, last 19:35) — verify at stop",
+          "mr": "वेळापत्रक 15/08/2022 (पहिले 05:33, शेवटचे 19:35) — थांब्यावर खात्री करा"
         },
         "alightStop": {
           "en": "Central Bus Stand (CBS) stop (sample)",
           "mr": "मध्यवर्ती बस स्थानक थांबा"
         },
-        "label": "ESTIMATE"
+        "label": "TIMETABLE"
       },
       "auto": {
         "findMin": 5,
@@ -12735,8 +12735,8 @@
       "from": "sutgirni",
       "to": "cidco",
       "bus": {
-        "routeNo": "SAMPLE-EST",
-        "headwayMin": 25,
+        "routeNo": "Route 3",
+        "headwayMin": 50,
         "walkToStopMin": 6,
         "rideMin": 16,
         "walkFromStopMin": 5,
@@ -12746,14 +12746,14 @@
           "mr": "सुतगिरणी चौक थांबा"
         },
         "landmark": {
-          "en": "Not verified yet",
-          "mr": "माहिती अजून तपासलेली नाही"
+          "en": "Official PDF timetable 15/08/2022 (first 06:50, last 20:40) — verify at stop",
+          "mr": "वेळापत्रक 15/08/2022 (पहिले 06:50, शेवटचे 20:40) — थांब्यावर खात्री करा"
         },
         "alightStop": {
           "en": "CIDCO Bus Stand stop (sample)",
           "mr": "सिडको बस स्थानक थांबा"
         },
-        "label": "ESTIMATE"
+        "label": "TIMETABLE"
       },
       "auto": {
         "findMin": 5,
@@ -12766,8 +12766,8 @@
       "from": "sutgirni",
       "to": "kranti",
       "bus": {
-        "routeNo": "SAMPLE-EST",
-        "headwayMin": 25,
+        "routeNo": "Route 10",
+        "headwayMin": 55,
         "walkToStopMin": 6,
         "rideMin": 14,
         "walkFromStopMin": 5,
@@ -12777,14 +12777,14 @@
           "mr": "सुतगिरणी चौक थांबा"
         },
         "landmark": {
-          "en": "Not verified yet",
-          "mr": "माहिती अजून तपासलेली नाही"
+          "en": "Official PDF timetable 15/08/2022 (first 05:33, last 19:35) — verify at stop",
+          "mr": "वेळापत्रक 15/08/2022 (पहिले 05:33, शेवटचे 19:35) — थांब्यावर खात्री करा"
         },
         "alightStop": {
           "en": "Kranti Chowk stop (sample)",
           "mr": "क्रांती चौक थांबा"
         },
-        "label": "ESTIMATE"
+        "label": "TIMETABLE"
       },
       "auto": {
         "findMin": 5,
@@ -13076,8 +13076,8 @@
       "from": "sutgirni",
       "to": "seven_hills",
       "bus": {
-        "routeNo": "SAMPLE-EST",
-        "headwayMin": 25,
+        "routeNo": "Route 10",
+        "headwayMin": 55,
         "walkToStopMin": 6,
         "rideMin": 11,
         "walkFromStopMin": 5,
@@ -13087,14 +13087,14 @@
           "mr": "सुतगिरणी चौक थांबा"
         },
         "landmark": {
-          "en": "Not verified yet",
-          "mr": "माहिती अजून तपासलेली नाही"
+          "en": "Official PDF timetable 15/08/2022 (first 05:33, last 19:35) — verify at stop",
+          "mr": "वेळापत्रक 15/08/2022 (पहिले 05:33, शेवटचे 19:35) — थांब्यावर खात्री करा"
         },
         "alightStop": {
           "en": "Seven Hills stop (sample)",
           "mr": "सेव्हन हिल्स थांबा"
         },
-        "label": "ESTIMATE"
+        "label": "TIMETABLE"
       },
       "auto": {
         "findMin": 5,
@@ -13107,8 +13107,8 @@
       "from": "sutgirni",
       "to": "tv_center",
       "bus": {
-        "routeNo": "SAMPLE-EST",
-        "headwayMin": 25,
+        "routeNo": "Route 38",
+        "headwayMin": 44,
         "walkToStopMin": 6,
         "rideMin": 29,
         "walkFromStopMin": 5,
@@ -13118,14 +13118,14 @@
           "mr": "सुतगिरणी चौक थांबा"
         },
         "landmark": {
-          "en": "Not verified yet",
-          "mr": "माहिती अजून तपासलेली नाही"
+          "en": "Official PDF timetable 15/08/2022 (first 07:04, last 22:16) — verify at stop",
+          "mr": "वेळापत्रक 15/08/2022 (पहिले 07:04, शेवटचे 22:16) — थांब्यावर खात्री करा"
         },
         "alightStop": {
           "en": "TV Center stop (sample)",
           "mr": "टीव्ही सेंटर थांबा"
         },
-        "label": "ESTIMATE"
+        "label": "TIMETABLE"
       },
       "auto": {
         "findMin": 5,
@@ -13355,8 +13355,8 @@
       "from": "chikalthana",
       "to": "cbs",
       "bus": {
-        "routeNo": "SAMPLE-EST",
-        "headwayMin": 25,
+        "routeNo": "Route 43",
+        "headwayMin": 35,
         "walkToStopMin": 6,
         "rideMin": 39,
         "walkFromStopMin": 5,
@@ -13366,14 +13366,14 @@
           "mr": "चिकलठाणा एमआयडीसी थांबा"
         },
         "landmark": {
-          "en": "Not verified yet",
-          "mr": "माहिती अजून तपासलेली नाही"
+          "en": "Official PDF timetable 15/08/2022 (first 06:00, last 20:00) — verify at stop",
+          "mr": "वेळापत्रक 15/08/2022 (पहिले 06:00, शेवटचे 20:00) — थांब्यावर खात्री करा"
         },
         "alightStop": {
           "en": "Central Bus Stand (CBS) stop (sample)",
           "mr": "मध्यवर्ती बस स्थानक थांबा"
         },
-        "label": "ESTIMATE"
+        "label": "TIMETABLE"
       },
       "auto": {
         "findMin": 5,
@@ -13386,8 +13386,8 @@
       "from": "chikalthana",
       "to": "cidco",
       "bus": {
-        "routeNo": "SAMPLE-EST",
-        "headwayMin": 25,
+        "routeNo": "Route 19",
+        "headwayMin": 26,
         "walkToStopMin": 6,
         "rideMin": 10,
         "walkFromStopMin": 5,
@@ -13397,14 +13397,14 @@
           "mr": "चिकलठाणा एमआयडीसी थांबा"
         },
         "landmark": {
-          "en": "Not verified yet",
-          "mr": "माहिती अजून तपासलेली नाही"
+          "en": "Official PDF timetable 15/08/2022 (first 06:53, last 22:10) — verify at stop",
+          "mr": "वेळापत्रक 15/08/2022 (पहिले 06:53, शेवटचे 22:10) — थांब्यावर खात्री करा"
         },
         "alightStop": {
           "en": "CIDCO Bus Stand stop (sample)",
           "mr": "सिडको बस स्थानक थांबा"
         },
-        "label": "ESTIMATE"
+        "label": "TIMETABLE"
       },
       "auto": {
         "findMin": 5,
@@ -13417,8 +13417,8 @@
       "from": "chikalthana",
       "to": "kranti",
       "bus": {
-        "routeNo": "SAMPLE-EST",
-        "headwayMin": 25,
+        "routeNo": "Route 19",
+        "headwayMin": 26,
         "walkToStopMin": 6,
         "rideMin": 33,
         "walkFromStopMin": 5,
@@ -13428,14 +13428,14 @@
           "mr": "चिकलठाणा एमआयडीसी थांबा"
         },
         "landmark": {
-          "en": "Not verified yet",
-          "mr": "माहिती अजून तपासलेली नाही"
+          "en": "Official PDF timetable 15/08/2022 (first 06:53, last 22:10) — verify at stop",
+          "mr": "वेळापत्रक 15/08/2022 (पहिले 06:53, शेवटचे 22:10) — थांब्यावर खात्री करा"
         },
         "alightStop": {
           "en": "Kranti Chowk stop (sample)",
           "mr": "क्रांती चौक थांबा"
         },
-        "label": "ESTIMATE"
+        "label": "TIMETABLE"
       },
       "auto": {
         "findMin": 5,
@@ -13479,8 +13479,8 @@
       "from": "chikalthana",
       "to": "airport",
       "bus": {
-        "routeNo": "SAMPLE-EST",
-        "headwayMin": 25,
+        "routeNo": "Route 43",
+        "headwayMin": 35,
         "walkToStopMin": 6,
         "rideMin": 17,
         "walkFromStopMin": 5,
@@ -13490,14 +13490,14 @@
           "mr": "चिकलठाणा एमआयडीसी थांबा"
         },
         "landmark": {
-          "en": "Not verified yet",
-          "mr": "माहिती अजून तपासलेली नाही"
+          "en": "Official PDF timetable 15/08/2022 (first 06:00, last 20:00) — verify at stop",
+          "mr": "वेळापत्रक 15/08/2022 (पहिले 06:00, शेवटचे 20:00) — थांब्यावर खात्री करा"
         },
         "alightStop": {
           "en": "Airport (IXU) stop (sample)",
           "mr": "विमानतळ थांबा"
         },
-        "label": "ESTIMATE"
+        "label": "TIMETABLE"
       },
       "auto": {
         "findMin": 5,

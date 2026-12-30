@@ -2428,3 +2428,34 @@ html.a11y-high-contrast {
   min-width: 82px;
   font-size: 14px;
 }
+
+/* Smart City Bus Pass strip & sleek collapsible barrier drawer */
+.smart-pass-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  background: #FFFBEB;
+  border: 1px solid #FDE68A;
+  color: #78350F;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.a11y-report-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.a11y-report-summary::-webkit-details-marker {
+  display: none;
+}
