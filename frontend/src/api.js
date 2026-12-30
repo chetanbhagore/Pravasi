@@ -205,3 +205,25 @@ export async function card(payload) {
     body: JSON.stringify(payload),
   });
 }
+
+export async function ask(question, planContext = null) {
+  if (USE_MOCKS) {
+    return mockDelay({
+      answer: 'Sample mode: Route 36 runs Railway Station ↔ Caves via Bibi Ka Maqbara (~every 38 min).',
+      matchedRoutes: ['36'],
+      source: 'fallback',
+      timetableDate: '2022-08-15',
+    });
+  }
+  return request('/api/ask', {
+    method: 'POST',
+    body: JSON.stringify({ question, planContext }),
+  });
+}
+
+export async function getSmartCityRoutes() {
+  if (USE_MOCKS) {
+    return mockDelay({ checkedAt: '2022-08-15', routes: [] });
+  }
+  return request('/api/smart-city-routes');
+}

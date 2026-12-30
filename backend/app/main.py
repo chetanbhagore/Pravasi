@@ -7,12 +7,15 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app import config
+from app.ask import answer_question, load_pdf_timetable
 from app.card import build_card
 from app.data import CorridorRepository, load_corridor
 from app.parse import parse_trip_text
 from app.planner import compute_plan
 from app.schemas import (
     ApiErrorResponse,
+    AskRequest,
+    AskResponse,
     CardResponse,
     ErrorBody,
     ParseRequest,
@@ -118,10 +121,15 @@ def get_places(corridor: CorridorRepository = Depends(get_corridor)) -> list[Pla
 
 @app.get("/api/smart-city-routes")
 def get_smart_city_routes():
-    import json
-    from pathlib import Path
-    pdf_path = Path(config.BASE_DIR) / "data" / "smart_city_routes_2022.json"
-    return json.loads(pdf_path.read_text(encoding="utf-8"))
+    return load_pdf_timetable()
+
+
+@app.post("/api/ask", response_model=AskResponse)
+def post_ask(req: AskRequest) -> AskResponse:
+    try:
+        return answer_question(req)
+    except ValueError as exc:
+        raise ApiError(400, "INVALID_INPUT", str(exc)) from exc
 
 
 @app.post("/api/parse", response_model=ParseResponse)

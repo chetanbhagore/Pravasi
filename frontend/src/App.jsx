@@ -19,7 +19,7 @@ import {
   VolumeX,
   X,
 } from 'lucide-react';
-import { getPlaces, parse, plan, card } from './api.js';
+import { getPlaces, getSmartCityRoutes, parse, plan, card } from './api.js';
 import { findNearestPlaceId, searchLivePlaces } from './nominatim.js';
 import {
   applyVisualPrefsToDom,
@@ -32,6 +32,7 @@ import {
   triggerVibrationAlert,
 } from './accessibility.js';
 import AccessibilitySheet from './components/AccessibilitySheet.jsx';
+import AskTimetable from './components/AskTimetable.jsx';
 import BottomNav from './components/BottomNav.jsx';
 import CardPage from './components/CardPage.jsx';
 import CardPreview from './components/CardPreview.jsx';
@@ -91,6 +92,7 @@ function MobileFirstApp() {
   const [activeTab, setActiveTab] = useState('plan');
 
   const [places, setPlaces] = useState([]);
+  const [cityRoutes, setCityRoutes] = useState([]);
   const [placesLoading, setPlacesLoading] = useState(true);
   const [placesError, setPlacesError] = useState('');
 
@@ -233,6 +235,11 @@ function MobileFirstApp() {
 
   useEffect(() => {
     loadPlaces();
+    getSmartCityRoutes()
+      .then((res) => {
+        if (Array.isArray(res?.routes)) setCityRoutes(res.routes);
+      })
+      .catch(() => {});
     return () => {
       recognizerRef.current?.stop();
       stopSpeaking();
@@ -1006,6 +1013,69 @@ function MobileFirstApp() {
                   </li>
                 ))}
               </ul>
+
+              {/* Gemini AI Bus Timetable Advisor (unique grounded AI use) */}
+              <div style={{ marginTop: 18 }}>
+                <AskTimetable
+                  onSelectRoute={(rno) => {
+                    const match = cityRoutes.find((r) => String(r.routeNo) === String(rno));
+                    const ids = match?.placeIds || [];
+                    if (ids.length >= 2) {
+                      const nextForm = { ...form, from: ids[0], to: ids[ids.length - 1] };
+                      setForm(nextForm);
+                      runPlan(nextForm);
+                    }
+                  }}
+                />
+              </div>
+
+              {/* Direct searchable Smart City Bus routes from the imported timetable */}
+              {cityRoutes.length > 0 && (
+                <details className="a11y-report-box" style={{ marginTop: 14 }}>
+                  <summary className="a11y-report-summary">
+                    <strong>City Bus Timetable ({cityRoutes.length} routes)</strong>
+                    <span className="label-pill">PDF 2022</span>
+                  </summary>
+                  <ul className="quick-list" style={{ marginTop: 8 }}>
+                    {cityRoutes
+                      .filter((rt) => {
+                        const q = searchText.trim().toLowerCase();
+                        if (!q) return true;
+                        const hay = `route ${rt.routeNo} ${rt.from} ${rt.to} ${(rt.stops || []).join(' ')}`.toLowerCase();
+                        return hay.includes(q);
+                      })
+                      .map((rt) => (
+                        <li key={rt.routeNo}>
+                          <button
+                            type="button"
+                            className="quick-row"
+                            onClick={() => {
+                              const ids = rt.placeIds || [];
+                              if (ids.length >= 2) {
+                                const nextForm = { ...form, from: ids[0], to: ids[ids.length - 1] };
+                                setForm(nextForm);
+                                runPlan(nextForm);
+                              }
+                            }}
+                          >
+                            <span className="quick-row-icon" style={{ background: '#ECFDF5', color: '#0B6E4F' }}>
+                              <Bus size={15} />
+                            </span>
+                            <span className="quick-row-text">
+                              <span className="quick-row-title">
+                                Route {rt.routeNo}: {rt.from} ↔ {rt.to}
+                              </span>
+                              <span className="quick-row-sub">
+                                First {rt.firstBus} · Last {rt.lastBus} · ~{rt.headwayMin} min
+                              </span>
+                            </span>
+                            <ArrowRight size={14} color="#94A3B8" />
+                          </button>
+                        </li>
+                      ))}
+                  </ul>
+                </details>
+              )}
             </div>
           )}
 

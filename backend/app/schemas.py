@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Literal
+from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
@@ -158,3 +158,15 @@ class CardResponse(BaseModel):
     sampleNote: str | None = None
     shareText: str
     source: Literal["gemini", "template"]
+
+
+class AskRequest(BaseModel):
+    question: str
+    planContext: dict[str, Any] | None = None
+
+
+class AskResponse(BaseModel):
+    answer: str
+    matchedRoutes: list[str] = Field(default_factory=list)
+    source: Literal["gemini", "fallback"]
+    timetableDate: str = "2022-08-15"

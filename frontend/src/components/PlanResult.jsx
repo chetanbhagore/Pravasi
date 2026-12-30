@@ -11,6 +11,7 @@ import {
   Share2,
 } from 'lucide-react';
 import RouteMap from './RouteMap.jsx';
+import AskTimetable from './AskTimetable.jsx';
 
 const BARRIER_REPORT_KEY = 'pravasi_barrier_reports_v1';
 const BARRIER_CATEGORIES = [
@@ -588,6 +589,8 @@ export default function PlanResult({ result, onMakeCard, makingCard, cardError }
             <span>{cardError}</span>
           </div>
         )}
+
+        <AskTimetable planResult={result} />
 
         <button
           type="button"
