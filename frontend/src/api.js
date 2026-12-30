@@ -1,15 +1,17 @@
-import mockPlanOk from '../mocks/plan-ok.json';
-import mockPlanTooLate from '../mocks/plan-too-late.json';
-import mockCard from '../mocks/card.json';
+import planOkMock from '../mocks/plan-ok.json';
+import planTooLateMock from '../mocks/plan-too-late.json';
+import cardMock from '../mocks/card.json';
 
 const USE_MOCKS = import.meta.env.VITE_USE_MOCKS === 'true';
 
 const MOCK_PLACES = [
   { id: 'home', en: 'Home', mr: 'घर' },
   { id: 'station', en: 'Railway Station', mr: 'रेल्वे स्टेशन' },
+  { id: 'cidco', en: 'CIDCO Bus Stand', mr: 'सिडको बस स्थानक' },
+  { id: 'kranti', en: 'Kranti Chowk', mr: 'क्रांती चौक' },
 ];
 
-async function requestJson(path, options = {}) {
+async function request(path, options = {}) {
   let response;
   try {
     response = await fetch(path, {
@@ -20,8 +22,8 @@ async function requestJson(path, options = {}) {
       ...options,
     });
   } catch {
-    const err = new Error('Could not reach the server. Check that the backend is running and try again.');
-    err.code = 'NETWORK';
+    const err = new Error('Could not reach the server. Check your connection and try again.');
+    err.code = 'NETWORK_ERROR';
     throw err;
   }
 
@@ -36,41 +38,85 @@ async function requestJson(path, options = {}) {
     const message = data?.error?.message || `Request failed (${response.status}).`;
     const err = new Error(message);
     err.code = data?.error?.code || 'INTERNAL';
-    err.status = response.status;
     throw err;
   }
 
   return data;
 }
 
+function mockDelay(value) {
+  return new Promise((resolve) => {
+    setTimeout(() => resolve(structuredClone(value)), 220);
+  });
+}
+
+function findPlace(id, fallbackId) {
+  return MOCK_PLACES.find((p) => p.id === id) || MOCK_PLACES.find((p) => p.id === fallbackId);
+}
+
 export async function getPlaces() {
   if (USE_MOCKS) {
-    return MOCK_PLACES;
+    return mockDelay(MOCK_PLACES);
   }
-  return requestJson('/api/places', { method: 'GET' });
+  return request('/api/places');
 }
 
 export async function parse(text) {
   if (USE_MOCKS) {
-    const lower = (text || '').toLowerCase();
+    const trimmed = (text || '').trim();
+    if (!trimmed) {
+      return mockDelay({
+        from: null,
+        to: null,
+        arriveBy: null,
+        lessWalking: false,
+        maxFare: null,
+        missing: ['from', 'to', 'arriveBy'],
+        source: 'fallback',
+      });
+    }
+
+    const lower = trimmed.toLowerCase();
+    let from = null;
+    let to = null;
+
+    if (lower.includes('home') || trimmed.includes('घर')) from = 'home';
+    else if (lower.includes('cidco') || trimmed.includes('सिडको')) from = 'cidco';
+
+    if (lower.includes('station') || trimmed.includes('स्टेशन')) to = 'station';
+    else if (lower.includes('kranti') || trimmed.includes('क्रांती')) to = 'kranti';
+
     const lessWalking =
       lower.includes('walk') ||
-      lower.includes('aaji') ||
-      lower.includes('चालता') ||
-      lower.includes('आजी');
-    const budgetMatch = (text || '').match(/(?:₹|rs\.?|रुपये)?\s*(\d{2,5})/i);
-    const hasTime = /(?:10|१०)/.test(text || '');
-    return {
-      from: 'home',
-      to: 'station',
-      arriveBy: hasTime ? '10:00' : null,
+      trimmed.includes('चालता') ||
+      trimmed.includes('जास्त चाल');
+    const hasTen = lower.includes('10') || trimmed.includes('१०');
+    const hasNine = lower.includes('9') || trimmed.includes('९');
+
+    let maxFare = null;
+    const fareMatch = lower.match(/(?:under|max|rs|₹)\s*(\d+)/);
+    if (fareMatch) {
+      maxFare = Number.parseInt(fareMatch[1], 10);
+    }
+
+    const result = {
+      from,
+      to,
+      arriveBy: hasTen ? '10:00' : hasNine ? '09:00' : null,
       lessWalking,
-      maxFare: budgetMatch && !hasTime ? Number(budgetMatch[1]) : null,
-      missing: hasTime ? [] : ['arriveBy'],
-      source: 'fallback',
+      maxFare,
+      missing: [],
+      source: 'gemini',
     };
+
+    if (!result.from) result.missing.push('from');
+    if (!result.to) result.missing.push('to');
+    if (!result.arriveBy) result.missing.push('arriveBy');
+
+    return mockDelay(result);
   }
-  return requestJson('/api/parse', {
+
+  return request('/api/parse', {
     method: 'POST',
     body: JSON.stringify({ text }),
   });
@@ -78,12 +124,65 @@ export async function parse(text) {
 
 export async function plan(payload) {
   if (USE_MOCKS) {
-    if (payload?.now && payload.now >= '09:35') {
-      return mockPlanTooLate;
+    const now = payload?.now || '';
+    const arriveBy = payload?.arriveBy || '10:00';
+    const fromPlace = findPlace(payload?.from, 'home');
+    const toPlace = findPlace(payload?.to, 'station');
+
+    if (now && (now >= '09:35' || now >= arriveBy)) {
+      const late = structuredClone(planTooLateMock);
+      late.from = fromPlace;
+      late.to = toPlace;
+      late.arriveBy = arriveBy;
+      return mockDelay(late);
     }
-    return mockPlanOk;
+
+    if (payload?.lessWalking || (now >= '09:00' && now < '09:35')) {
+      const autoPlan = {
+        status: payload?.lessWalking ? 'BACKUP_ONLY' : 'TIGHT',
+        sample: true,
+        checkedAt: '2026-12-30',
+        from: fromPlace,
+        to: toPlace,
+        arriveBy,
+        leaveBy: now || '09:05',
+        switchAt: null,
+        earliestArrival: null,
+        main: {
+          mode: 'AUTO',
+          fareRs: 150,
+          steps: [
+            {
+              type: 'AUTO',
+              minutes: 25,
+              label: 'ESTIMATE',
+              title: { en: `Direct Auto to ${toPlace.en}`, mr: `${toPlace.mr} कडे थेट रिक्षा घ्या` },
+              note: { en: 'Pickup at main road (~5 min wait)', mr: 'मुख्य रस्त्यावरून रिक्षा (~५ मिनिटे)' },
+            },
+          ],
+        },
+        backup: null,
+        warnings: payload?.lessWalking ? ['LESS_WALKING_AUTO'] : ['SHORT_MARGIN'],
+      };
+      if (payload?.maxFare != null && payload.maxFare < 150) {
+        autoPlan.warnings.push('BACKUP_OVER_BUDGET');
+      }
+      return mockDelay(autoPlan);
+    }
+
+    const ok = structuredClone(planOkMock);
+    ok.from = fromPlace;
+    ok.to = toPlace;
+    ok.arriveBy = arriveBy;
+    ok.busEtaMin = 12;
+    ok.nextBusAt = '08:45';
+    if (payload?.maxFare != null && payload.maxFare < 150) {
+      ok.warnings = ['BACKUP_OVER_BUDGET'];
+    }
+    return mockDelay(ok);
   }
-  return requestJson('/api/plan', {
+
+  return request('/api/plan', {
     method: 'POST',
     body: JSON.stringify(payload),
   });
@@ -91,9 +190,17 @@ export async function plan(payload) {
 
 export async function card(payload) {
   if (USE_MOCKS) {
-    return mockCard;
+    const fromPlace = findPlace(payload?.from, 'home');
+    const toPlace = findPlace(payload?.to, 'station');
+    const mockCard = structuredClone(cardMock);
+    mockCard.title = `${toPlace.mr}ला ${payload?.arriveBy || '१०:००'} पर्यंत पोहोचा`;
+    if (fromPlace.id !== 'home') {
+      mockCard.lines[0] = `०८:३३ वाजता ${fromPlace.mr} येथून निघा.`;
+    }
+    return mockDelay(mockCard);
   }
-  return requestJson('/api/card', {
+
+  return request('/api/card', {
     method: 'POST',
     body: JSON.stringify(payload),
   });
