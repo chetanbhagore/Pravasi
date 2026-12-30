@@ -12,14 +12,14 @@ export function isSpeechSynthesisSupported() {
   return typeof window !== 'undefined' && Boolean(window.speechSynthesis);
 }
 
-export function createRecognizer({ lang, onResult, onError, onEnd }) {
+export function createRecognizer({ lang, continuous = false, onResult, onError, onEnd }) {
   const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SpeechRec) return null;
 
   const rec = new SpeechRec();
   rec.lang = lang || 'mr-IN';
   rec.interimResults = true;
-  rec.continuous = false;
+  rec.continuous = continuous;
   rec.maxAlternatives = 1;
 
   rec.onresult = (event) => {
@@ -200,6 +200,14 @@ export function buildSpokenPlanSummary(plan, lang = 'mr-IN') {
     return `${headerMr}${choiceMr}${altsMr}${cutoffMr}मार्ग: ${howMr}.`;
   }
   return `${headerMr}तुम्ही आत्ता थेट रिक्षा निवडा — अंदाजे भाडे ${mainFare} रुपये, एकूण वेळ ${totalMin || 25} मिनिटे. कॅब अंदाज ${cabLow} ते ${cabHigh} रुपये.`;
+}
+
+export function matchWakeWord(rawText) {
+  const cleaned = (rawText || '').trim();
+  const wakeRe = /(?:hey|hi|ok|hello|हे|ओके)?\s*(?:chalak|chaalak|चालक|चालाक)\b[,.:!]?\s*(.*)$/i;
+  const match = cleaned.match(wakeRe);
+  if (!match) return { matched: false, remainder: '' };
+  return { matched: true, remainder: (match[1] || '').trim() };
 }
 
 export function buildSpokenCardSummary(card) {

@@ -48,6 +48,7 @@ import {
   hasVoiceForLang,
   isSpeechRecognitionSupported,
   isSpeechSynthesisSupported,
+  matchWakeWord,
   speakText,
   stopSpeaking,
 } from './voice.js';
@@ -139,6 +140,8 @@ function MobileFirstApp() {
   const [planStopArea, setPlanStopArea] = useState('');
   const fromVoiceRef = useRef(false);
   const [voiceGuideOpen, setVoiceGuideOpen] = useState(false);
+  const [heyChalakOn, setHeyChalakOn] = useState(false);
+  const wakeRef = useRef(null);
   const [interimTranscript, setInterimTranscript] = useState('');
   const recognizerRef = useRef(null);
   const skipNextNominatimRef = useRef(false);
@@ -625,6 +628,91 @@ function MobileFirstApp() {
     rec.start();
   }, [handleVoiceUtterance, listening, sttSupported, voiceLang]);
 
+  // "Hey Chalak" continuous wake-word listener (pauses automatically while listening or speaking)
+  useEffect(() => {
+    if (!heyChalakOn || !sttSupported || listening || speaking) {
+      wakeRef.current?.stop();
+      wakeRef.current = null;
+      return;
+    }
+
+    let cancelled = false;
+    const rec = createRecognizer({
+      lang: 'en-IN',
+      continuous: true,
+      onResult: ({ finalText, interimText }) => {
+        const heard = finalText || interimText;
+        if (!heard) return;
+        const { matched, remainder } = matchWakeWord(heard);
+        if (!matched) return;
+
+        cancelled = true;
+        try {
+          rec.stop();
+        } catch {
+          // ignore
+        }
+        wakeRef.current = null;
+
+        if (remainder && remainder.length >= 4) {
+          setVoiceStatus(`Chalak heard: "${remainder}"`);
+          handleVoiceUtterance(remainder);
+          return;
+        }
+
+        const greetText =
+          voiceLang === 'mr-IN' && hasVoiceForLang('mr-IN')
+            ? 'बोला सर, मी तुमची कशी मदत करू?'
+            : 'How can we help you, sir?';
+        const greetLang = greetText.startsWith('How') ? 'en-IN' : 'mr-IN';
+        setVoiceStatus('Chalak: How can we help you, sir?');
+        setSpeaking(true);
+        speakText(greetText, greetLang, () => {
+          setSpeaking(false);
+          if (heyChalakOn) {
+            handleToggleVoice();
+          }
+        });
+      },
+      onError: (err) => {
+        if (err === 'not-allowed' || err === 'service-not-allowed') {
+          cancelled = true;
+          setHeyChalakOn(false);
+          setVoiceError(true);
+          setVoiceStatus('Mic permission needed for Hey Chalak.');
+        }
+      },
+      onEnd: () => {
+        if (!cancelled && heyChalakOn && !listening && !speaking) {
+          try {
+            rec.start();
+          } catch {
+            // Chrome may throttle rapid restarts
+          }
+        }
+      },
+    });
+
+    if (rec) {
+      wakeRef.current = rec;
+      try {
+        rec.start();
+      } catch {
+        // ignore
+      }
+    }
+
+    return () => {
+      cancelled = true;
+      try {
+        rec?.stop();
+      } catch {
+        // ignore
+      }
+      wakeRef.current = null;
+    };
+  }, [heyChalakOn, sttSupported, listening, speaking, voiceLang, handleVoiceUtterance, handleToggleVoice]);
+
   const handleQuickDestination = (destId) => {
     setCustomDestLabel('');
     setCustomDestCoords(null);
@@ -689,7 +777,29 @@ function MobileFirstApp() {
             <span className="m-brand-sub">Chhatrapati Sambhajinagar</span>
           </div>
         </div>
-        <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+        <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', justifyContent: 'flex-end' }}>
+          {sttSupported && (
+            <button
+              type="button"
+              className={`chalak-pill ${heyChalakOn ? 'active' : ''}`}
+              onClick={() => {
+                setHeyChalakOn((prev) => {
+                  const next = !prev;
+                  setVoiceStatus(
+                    next
+                      ? 'Say "Hey Chalak" anytime…'
+                      : 'Hey Chalak hands-free off.'
+                  );
+                  return next;
+                });
+              }}
+              aria-pressed={heyChalakOn}
+              title='Hands-free wake word: say "Hey Chalak"'
+            >
+              <Mic size={13} />
+              <span>{heyChalakOn ? 'Chalak ON' : 'Hey Chalak'}</span>
+            </button>
+          )}
           <div className="lang-pill-group" role="group" aria-label="Language">
             {[
               ['en-IN', 'EN'],

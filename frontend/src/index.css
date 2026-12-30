@@ -3075,3 +3075,24 @@ html.a11y-high-contrast {
   line-height: 1.5;
   color: #0369A1;
 }
+
+.chalak-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid #F59E0B;
+  background: #FFFBEB;
+  color: #92400E;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.chalak-pill.active {
+  background: #FFC400;
+  color: #0F172A;
+  border-color: #D97706;
+  box-shadow: 0 0 0 3px rgba(255, 196, 0, 0.25);
+}
