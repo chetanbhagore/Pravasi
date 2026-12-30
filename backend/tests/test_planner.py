@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 
 from fastapi.testclient import TestClient
+import pytest
 
 from app import config
 from app.data import CorridorRepository, load_corridor
@@ -139,7 +140,7 @@ def test_less_walking_keeps_bus_when_walk_is_15_or_less():
     assert "LESS_WALKING_AUTO" not in plan.warnings
 
 
-def test_api_plan_endpoint_and_errors():
+def test_api_plan_endpoint_and_errors(tmp_path: Path):
     client = TestClient(app)
 
     ok_resp = client.post(
@@ -164,13 +165,19 @@ def test_api_plan_endpoint_and_errors():
     assert unk_resp.status_code == 400
     assert unk_resp.json()["error"]["code"] == "UNKNOWN_PLACE"
 
-    # Valid places but reverse route not in sample data
-    no_route_resp = client.post(
-        "/api/plan",
-        json={"from": "station", "to": "home", "arriveBy": "10:00", "now": "08:00"},
-    )
-    assert no_route_resp.status_code == 400
-    assert no_route_resp.json()["error"]["code"] == "NO_ROUTE"
+    # Valid places with no route in an isolated corridor -> NO_ROUTE
+    with pytest.raises(LookupError, match="NO_ROUTE"):
+        payload = json.loads(config.DATA_PATH.read_text(encoding="utf-8-sig"))
+        payload["routes"] = [r for r in payload["routes"] if not (r["from"] == "station" and r["to"] == "home")]
+        no_route_file = tmp_path / "no-route.json"
+        no_route_file.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+        compute_plan(
+            load_corridor(no_route_file),
+            from_id="station",
+            to_id="home",
+            arrive_by="10:00",
+            now="08:00",
+        )
 
     # Invalid time format
     bad_time_resp = client.post(

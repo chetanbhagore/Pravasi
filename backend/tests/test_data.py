@@ -25,7 +25,8 @@ def test_loads_real_sample_corridor():
     assert len(place_ids) >= 20
     assert "home" in place_ids and "station" in place_ids
     assert repo.get_route("home", "station") is not None
-    assert repo.get_route("station", "home") is None
+    assert repo.get_route("station", "home") is not None
+    assert repo.get_route("paithan_gate", "kranti") is not None
 
 
 def test_missing_file_fails_with_clear_message(tmp_path: Path):
