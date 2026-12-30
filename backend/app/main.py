@@ -1,4 +1,5 @@
 from contextlib import asynccontextmanager
+from datetime import datetime, timedelta, timezone
 
 from fastapi import Depends, FastAPI, Request
 from fastapi.exceptions import RequestValidationError
@@ -6,8 +7,22 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app import config
+from app.card import build_card
 from app.data import CorridorRepository, load_corridor
-from app.schemas import ApiErrorResponse, ErrorBody, PlaceDto
+from app.parse import parse_trip_text
+from app.planner import compute_plan
+from app.schemas import (
+    ApiErrorResponse,
+    CardResponse,
+    ErrorBody,
+    ParseRequest,
+    ParseResponse,
+    PlaceDto,
+    PlanRequest,
+    PlanResponse,
+)
+
+IST = timezone(timedelta(hours=5, minutes=30))
 
 
 class ApiError(Exception):
@@ -21,6 +36,10 @@ class ApiError(Exception):
 def _error_response(status_code: int, code: str, message: str) -> JSONResponse:
     body = ApiErrorResponse(error=ErrorBody(code=code, message=message))
     return JSONResponse(status_code=status_code, content=body.model_dump())
+
+
+def _current_ist_hhmm() -> str:
+    return datetime.now(IST).strftime("%H:%M")
 
 
 @asynccontextmanager
@@ -38,6 +57,26 @@ def get_corridor(request: Request) -> CorridorRepository:
         repo = load_corridor(config.DATA_PATH)
         request.app.state.corridor = repo
     return repo
+
+
+def _run_plan(req: PlanRequest, corridor: CorridorRepository):
+    now_value = req.now.strip() if req.now and req.now.strip() else _current_ist_hhmm()
+    try:
+        return compute_plan(
+            corridor,
+            from_id=req.from_id,
+            to_id=req.to_id,
+            arrive_by=req.arriveBy,
+            now=now_value,
+            less_walking=req.lessWalking,
+            max_fare=req.maxFare,
+        )
+    except LookupError as exc:
+        if str(exc) == "UNKNOWN_PLACE":
+            raise ApiError(400, "UNKNOWN_PLACE", "Choose a place from the list.") from exc
+        raise ApiError(400, "NO_ROUTE", "No route found between the selected places.") from exc
+    except ValueError as exc:
+        raise ApiError(400, "INVALID_INPUT", str(exc)) from exc
 
 
 @app.exception_handler(ApiError)
@@ -70,3 +109,32 @@ async def handle_generic_error(_request: Request, _exc: Exception) -> JSONRespon
 @app.get("/api/places", response_model=list[PlaceDto])
 def get_places(corridor: CorridorRepository = Depends(get_corridor)) -> list[PlaceDto]:
     return [PlaceDto(id=p.id, en=p.en, mr=p.mr) for p in corridor.list_places()]
+
+
+@app.post("/api/parse", response_model=ParseResponse)
+def post_parse(
+    req: ParseRequest,
+    corridor: CorridorRepository = Depends(get_corridor),
+) -> ParseResponse:
+    try:
+        return parse_trip_text(req.text, corridor)
+    except ValueError as exc:
+        raise ApiError(400, "INVALID_INPUT", str(exc)) from exc
+
+
+@app.post("/api/plan", response_model=PlanResponse)
+def post_plan(
+    req: PlanRequest,
+    corridor: CorridorRepository = Depends(get_corridor),
+) -> PlanResponse:
+    plan, _ = _run_plan(req, corridor)
+    return plan
+
+
+@app.post("/api/card", response_model=CardResponse)
+def post_card(
+    req: PlanRequest,
+    corridor: CorridorRepository = Depends(get_corridor),
+) -> CardResponse:
+    plan, route = _run_plan(req, corridor)
+    return build_card(plan, route)

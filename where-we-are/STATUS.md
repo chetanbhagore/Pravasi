@@ -6,7 +6,7 @@
 
 ---
 
-## Current Phase: Backend B2 Done — Ready for B3 Planner
+## Current Phase: Backend B1–B6 Complete ✅ — Ready for Frontend Join (F4)
 
 ### Completed Till Now
 - [x] Reviewed all 3 product/research documents (`Final Plan`, `Improved Idea Document`, `Complete Solution Blueprint`).
@@ -20,6 +20,10 @@
 - [x] Pivoted backend stack from Java/Spring Boot → **Python 3.11 + FastAPI** (port `:8080`, zero API contract changes for Aditya).
 - [x] Completed **B1 Setup** (`backend/app/{main,config,schemas}.py`, `requirements.txt`, `pytest.ini`, `tests/test_api.py`): `pytest` 2/2 passed (1.14 s) and live `GET /api/places` returned exact UTF-8 JSON.
 - [x] Completed **B2 Data** (`backend/app/data.py`, `tests/test_data.py`, wired `/api/places`): validates `corridor.json` at startup (`utf-8-sig`), rejects missing fields, non-positive times, and unknown places with readable errors. `pytest` 8/8 passed.
+- [x] Completed **B3 Planner** (`backend/app/planner.py`, `POST /api/plan`, `tests/test_planner.py`): pure Python rule, IST clock default, exact 1:1 match with `plan-ok.json` and `plan-too-late.json`, all 7 end-to-end cases + `lessWalking` rule passing.
+- [x] Completed **B4 Parse** (`backend/app/gemini.py`, `backend/app/parse.py`, `POST /api/parse`, `tests/test_parse.py`, `tests/test_gemini.py`): Gemini REST client (8 s timeout, in-memory cache, zero key/input logging) + Marathi/Hindi/English deterministic keyword fallback.
+- [x] Completed **B5 Card** (`backend/app/card.py`, `POST /api/card`, `tests/test_card.py`): placeholder checks (rejects ASCII & Devanagari digits, unknown placeholders), fixed Marathi template, Devanagari conversion, `TOO_LATE` explicit late notice, `shareText`.
+- [x] Completed **B6 Harden**: grep audit clean (no `print`/logging, no `guaranteed`/`live`/`accessible`), 300-char limit enforced, all errors match contract shape, **36/36 pytest passing (1.15 s)**, and live 4-endpoint smoke test verified with **no `GEMINI_API_KEY`**.
 
 ### Pending / Next Steps
 - [ ] **GitHub Push:** Create empty GitHub repo (or share URL) and push `main` so Aditya can clone/pull immediately.
@@ -37,10 +41,10 @@
 | :--- | :--- | :--- | :--- | :--- |
 | Backend | B1 Setup (FastAPI + `/api/places` + error handler) | Chetan | Done | `pytest` 2/2 passed, live `:8080` verified |
 | Backend | B2 Data (`app/data.py` + `corridor.json` validation) | Chetan | Done | `pytest` 8/8 passed; broken file stops startup cleanly |
-| Backend | B3 Planner (`app/planner.py` + pytest + `/api/plan`) | Chetan | Pending | Pure Python; matches `plan-ok.json` |
-| Backend | B4 Parse (`/api/parse` + keyword fallback) | Chetan | Pending | Works with or without Gemini key |
-| Backend | B5 Card (`/api/card` + template + digit check) | Chetan | Pending | Devanagari substitution in Python |
-| Backend | B6 Harden (key safety, 300-char limit, error shape) | Chetan | Pending | No new features |
+| Backend | B3 Planner (`app/planner.py` + pytest + `/api/plan`) | Chetan | Done | Exact 1:1 match with `plan-ok` & `plan-too-late` mocks |
+| Backend | B4 Parse (`/api/parse` + keyword fallback) | Chetan | Done | Works with Gemini key or zero-AI fallback |
+| Backend | B5 Card (`/api/card` + template + digit check) | Chetan | Done | Rejects raw digits; Devanagari `shareText` verified |
+| Backend | B6 Harden (key safety, 300-char limit, error shape) | Chetan | Done | 36/36 pytest; 4-endpoint live check clean (no key) |
 | Frontend | F1 Setup (Vite React + proxy + `src/api.js` + mocks) | Aditya | Pending | Context file ready |
 | Frontend | F2 Plan screen (text box + editable form) | Aditya | Pending | 360 px mobile-first |
 | Frontend | F3 Result view (switch time + yellow fork + labels) | Aditya | Pending | Test `plan-ok` & `plan-too-late` |
