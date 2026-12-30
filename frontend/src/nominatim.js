@@ -76,20 +76,45 @@ const ERRAND_SYNONYMS = {
   cake: ['bakery', 'pastry'],
   केक: ['bakery', 'pastry'],
   bakery: ['bakery', 'pastry'],
+  pastry: ['bakery', 'pastry'],
+  sweet: ['bakery', 'confectionery'],
+  mithai: ['bakery', 'confectionery'],
   medicine: ['pharmacy'],
   pharmacy: ['pharmacy'],
+  chemist: ['pharmacy'],
   औषध: ['pharmacy'],
   medical: ['pharmacy'],
+  hospital: ['hospital', 'clinic'],
+  clinic: ['clinic', 'hospital'],
   atm: ['atm'],
   cash: ['atm'],
+  bank: ['bank', 'atm'],
   tea: ['cafe'],
   coffee: ['cafe'],
   चहा: ['cafe'],
+  cafe: ['cafe'],
   grocery: ['supermarket', 'grocery'],
   kirana: ['supermarket', 'grocery'],
+  supermarket: ['supermarket'],
   flowers: ['florist'],
+  flower: ['florist'],
   petrol: ['fuel'],
+  fuel: ['fuel'],
 };
+
+const FILLER_WORDS_RE =
+  /\b(i|want|to|need|buy|purchase|get|find|stop|at|near|on|the|way|for|a|an|some|me|please)\b/gi;
+
+function resolveErrandTerms(raw) {
+  const lower = raw.toLowerCase();
+  for (const [kw, terms] of Object.entries(ERRAND_SYNONYMS)) {
+    if (lower.includes(kw)) {
+      return terms;
+    }
+  }
+  const cleaned = raw.replace(FILLER_WORDS_RE, ' ').replace(/\s+/g, ' ').trim();
+  return [cleaned || raw];
+}
 
 function sqDist(aLat, aLng, bLat, bLng) {
   return (aLat - bLat) ** 2 + (aLng - bLng) ** 2;
@@ -114,8 +139,7 @@ export async function searchAlongRoute(needText, originPt, destPt, signal) {
   const raw = (needText || '').trim();
   if (raw.length < 2) return [];
 
-  const key = raw.toLowerCase();
-  const terms = ERRAND_SYNONYMS[key] || [raw];
+  const terms = resolveErrandTerms(raw);
 
   const pad = 0.015;
   const minLat = Math.min(originPt[0], destPt[0]) - pad;
