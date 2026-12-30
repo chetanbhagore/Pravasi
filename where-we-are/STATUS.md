@@ -24,6 +24,7 @@
 - [x] Completed **B4 Parse** (`backend/app/gemini.py`, `backend/app/parse.py`, `POST /api/parse`, `tests/test_parse.py`, `tests/test_gemini.py`): Gemini REST client (8 s timeout, in-memory cache, zero key/input logging) + Marathi/Hindi/English deterministic keyword fallback.
 - [x] Completed **B5 Card** (`backend/app/card.py`, `POST /api/card`, `tests/test_card.py`): placeholder checks (rejects ASCII & Devanagari digits, unknown placeholders), fixed Marathi template, Devanagari conversion, `TOO_LATE` explicit late notice, `shareText`.
 - [x] Completed **B6 Harden**: grep audit clean (no `print`/logging, no `guaranteed`/`live`/`accessible`), 300-char limit enforced, all errors match contract shape, **36/36 pytest passing (1.15 s)**, and live 4-endpoint smoke test verified with **no `GEMINI_API_KEY`**.
+- [x] Added **Option A: Google Maps deep-links (`map`)** in `POST /api/plan` (v1.1, optional & backward-compatible): `googleMapsUrl`, `walkToStopUrl`, `backupMapsUrl` (uses real `lat,lng` automatically when added to `corridor.json`, zero billing/key, no fake live bus GPS). Updated `docs/API_CONTRACT.md` & `frontend/ADITYA_CONTEXT.md`.
 
 ### Pending / Next Steps
 - [ ] **GitHub Push:** Create empty GitHub repo (or share URL) and push `main` so Aditya can clone/pull immediately.

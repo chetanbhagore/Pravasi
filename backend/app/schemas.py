@@ -85,6 +85,12 @@ class BackupPlanDto(BaseModel):
     label: StepLabel
 
 
+class MapLinksDto(BaseModel):
+    googleMapsUrl: str
+    walkToStopUrl: str | None = None
+    backupMapsUrl: str | None = None
+
+
 class PlanResponse(BaseModel):
     status: PlanStatus
     sample: bool
@@ -98,6 +104,7 @@ class PlanResponse(BaseModel):
     main: MainPlanDto
     backup: BackupPlanDto | None = None
     warnings: list[WarningCode] = Field(default_factory=list)
+    map: MapLinksDto | None = None
 
     model_config = {"populate_by_name": True}
 

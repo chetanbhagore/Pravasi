@@ -23,6 +23,8 @@ class PlaceRecord(BaseModel):
     en: str = Field(min_length=1)
     mr: str = Field(min_length=1)
     aliases: list[str] = Field(default_factory=list)
+    lat: float | None = None
+    lng: float | None = None
 
 
 class BusLeg(BaseModel):

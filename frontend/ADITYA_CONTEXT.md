@@ -172,9 +172,15 @@ Response `200` (exact shapes live in `frontend/mocks/plan-ok.json` and `frontend
     "rideMin": 25,
     "label": "ESTIMATE"
   },
-  "warnings": []
+  "warnings": [],
+  "map": {
+    "googleMapsUrl": "https://www.google.com/maps/dir/?api=1&origin=...&destination=...&travelmode=transit",
+    "walkToStopUrl": "https://www.google.com/maps/dir/?api=1&origin=...&destination=...&travelmode=walking",
+    "backupMapsUrl": "https://www.google.com/maps/dir/?api=1&origin=...&destination=...&travelmode=driving"
+  }
 }
 ```
+> **Optional v1.1 addition (`map`):** Safe to render as `"Open in Google Maps"` links (`target="_blank" rel="noreferrer"`) using `plan.map?.googleMapsUrl`, `plan.map?.walkToStopUrl`, and `plan.map?.backupMapsUrl`. No Google Maps API key or billing needed; opens native Google Maps with real traffic & navigation. For `AUTO` plans, `walkToStopUrl` and `backupMapsUrl` are `null`. Existing mocks without `map` remain valid!
 
 #### Exact Enum Values:
 | Field | Allowed Values |

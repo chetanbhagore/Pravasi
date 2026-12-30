@@ -27,7 +27,13 @@ def test_matches_plan_ok_mock_field_for_field():
         less_walking=False,
         max_fare=None,
     )
-    assert plan.model_dump(by_alias=True) == expected
+    actual = plan.model_dump(by_alias=True)
+    map_links = actual.pop("map")
+    assert actual == expected
+    assert map_links["googleMapsUrl"].startswith("https://www.google.com/maps/dir/?api=1&")
+    assert "travelmode=transit" in map_links["googleMapsUrl"]
+    assert "travelmode=walking" in map_links["walkToStopUrl"]
+    assert "travelmode=driving" in map_links["backupMapsUrl"]
 
 
 def test_matches_plan_too_late_mock_field_for_field():
@@ -41,7 +47,13 @@ def test_matches_plan_too_late_mock_field_for_field():
         less_walking=False,
         max_fare=None,
     )
-    assert plan.model_dump(by_alias=True) == expected
+    actual = plan.model_dump(by_alias=True)
+    map_links = actual.pop("map")
+    assert actual == expected
+    assert map_links["googleMapsUrl"].startswith("https://www.google.com/maps/dir/?api=1&")
+    assert "travelmode=driving" in map_links["googleMapsUrl"]
+    assert map_links["walkToStopUrl"] is None
+    assert map_links["backupMapsUrl"] is None
 
 
 def test_end_to_end_table_short_wait():
@@ -180,3 +192,24 @@ def test_api_plan_omitting_now_uses_ist_clock():
     assert resp.json()["status"] in {"OK", "BACKUP_ONLY", "TIGHT", "TOO_LATE"}
     assert len(resp.json()["leaveBy"]) == 5
     assert ist_now is not None
+
+
+def test_map_links_use_coordinates_when_present(tmp_path: Path):
+    payload = json.loads(config.DATA_PATH.read_text(encoding="utf-8-sig"))
+    payload["places"][0]["lat"] = 19.8762
+    payload["places"][0]["lng"] = 75.3433
+    payload["places"][1]["lat"] = 19.8602
+    payload["places"][1]["lng"] = 75.3118
+    custom_path = tmp_path / "corridor-coords.json"
+    custom_path.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+
+    plan, _ = compute_plan(
+        load_corridor(custom_path),
+        from_id="home",
+        to_id="station",
+        arrive_by="10:00",
+        now="08:00",
+    )
+    assert plan.map is not None
+    assert "19.8762%2C75.3433" in plan.map.googleMapsUrl
+    assert "19.8602%2C75.3118" in plan.map.googleMapsUrl

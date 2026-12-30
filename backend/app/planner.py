@@ -1,18 +1,22 @@
 from __future__ import annotations
 
 import re
+from urllib.parse import quote
 
-from app.data import CorridorRepository, RouteRecord
+from app.data import CorridorRepository, PlaceRecord, RouteRecord
 from app.schemas import (
     BackupPlanDto,
     LocalizedTextDto,
     MainPlanDto,
+    MapLinksDto,
     PlaceDto,
     PlanResponse,
     PlanStatus,
     PlanStepDto,
     WarningCode,
 )
+
+CITY_SUFFIX = "Chhatrapati Sambhajinagar"
 
 MARGIN_MIN = 10
 LESS_WALKING_THRESHOLD_MIN = 15
@@ -132,6 +136,44 @@ def _build_auto_steps(route: RouteRecord) -> list[PlanStepDto]:
     ]
 
 
+def _place_query(place: PlaceRecord) -> str:
+    if place.lat is not None and place.lng is not None:
+        return f"{place.lat},{place.lng}"
+    return f"{place.en}, {CITY_SUFFIX}"
+
+
+def _maps_dir_url(origin: str, destination: str, travelmode: str) -> str:
+    return (
+        "https://www.google.com/maps/dir/?api=1"
+        f"&origin={quote(origin, safe='')}"
+        f"&destination={quote(destination, safe='')}"
+        f"&travelmode={quote(travelmode, safe='')}"
+    )
+
+
+def _build_map_links(
+    from_rec: PlaceRecord,
+    to_rec: PlaceRecord,
+    route: RouteRecord,
+    *,
+    main_is_bus: bool,
+) -> MapLinksDto:
+    origin_q = _place_query(from_rec)
+    dest_q = _place_query(to_rec)
+    if main_is_bus:
+        stop_q = f"{route.bus.boardStop.en}, {CITY_SUFFIX}"
+        return MapLinksDto(
+            googleMapsUrl=_maps_dir_url(origin_q, dest_q, "transit"),
+            walkToStopUrl=_maps_dir_url(origin_q, stop_q, "walking"),
+            backupMapsUrl=_maps_dir_url(stop_q, dest_q, "driving"),
+        )
+    return MapLinksDto(
+        googleMapsUrl=_maps_dir_url(origin_q, dest_q, "driving"),
+        walkToStopUrl=None,
+        backupMapsUrl=None,
+    )
+
+
 def compute_plan(
     corridor: CorridorRepository,
     *,
@@ -225,5 +267,6 @@ def compute_plan(
         main=main,
         backup=backup,
         warnings=warnings,
+        map=_build_map_links(from_rec, to_rec, route, main_is_bus=main_is_bus),
     )
     return response, route

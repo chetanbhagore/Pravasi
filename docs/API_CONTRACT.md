@@ -28,6 +28,7 @@ Response: see frontend/mocks/plan-ok.json. Field rules:
 - steps[].type: WALK | BUS | AUTO
 - steps[].label: TIMETABLE | ESTIMATE | UNKNOWN
 - warnings[]: BACKUP_OVER_BUDGET | SHORT_MARGIN | SHORT_WAIT | LESS_WALKING_AUTO
+- map (optional, v1.1): `{"googleMapsUrl": "...", "walkToStopUrl": "...|null", "backupMapsUrl": "...|null"}` — free Google Maps Directions deep-links (no live bus GPS, no API key needed). For `BUS`, `googleMapsUrl` is `transit`, `walkToStopUrl` is `walking` to the board stop, and `backupMapsUrl` is `driving` from the board stop to destination. For `AUTO`, only `googleMapsUrl` (`driving`) is set; the other two are `null`.
 
 ## POST /card
 Request: the same body as /plan.
