@@ -32,7 +32,7 @@
 | :--- | :--- | :--- | :--- |
 | Voice input / TTS | Browser Web Speech API (`SpeechRecognition` / `speechSynthesis`, `en-IN`, `hi-IN`, `mr-IN`) | ~15 min | Chrome/Android + internet needed; noisy `mr-IN` can be flaky → keep 1-tap sample chips |
 | NL search & preference extraction | Deterministic regex + alias dictionary + keyword slot-filler (`/api/parse` fallback) | ~20 min | Extracts `from`, `to`, `arriveBy`, `lessWalking`, `maxFare` reliably for scoped corridor |
-| Explanations & Marathi card | Parameterized Marathi templates with Java number substitution (`/api/card` template) | ~10 min | Zero hallucination risk; digits converted to Devanagari |
+| Explanations & Marathi card | Parameterized Marathi templates with Python number substitution (`/api/card` template) | ~10 min | Zero hallucination risk; digits converted to Devanagari |
 
 ### Honest Trade-offs
 - **Misses:** Unscripted, messy multi-clause phrasing or unseen landmarks outside the dictionary.

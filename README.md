@@ -29,4 +29,10 @@ Chetan = backend. Aditya = frontend. One git repo, two folders.
 Each prompt names the files to read, so it works even if a folder's `AGENTS.md` is not loaded automatically.
 
 ## Needs
-Java 21, Maven wrapper, Node LTS, optional Gemini API key from AI Studio (backend only, in `GEMINI_API_KEY` env var — app also works with no key via fallback/template mode).
+Python 3.11+ (FastAPI + uvicorn + httpx + pytest), Node LTS, optional Gemini API key from AI Studio (backend only, in `GEMINI_API_KEY` env var — app also works with no key via fallback/template mode).
+
+## Run Backend (port 8080)
+```powershell
+cd backend
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 0.0.0.0 --port 8080 --reload
+```

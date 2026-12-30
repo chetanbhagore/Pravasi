@@ -6,7 +6,7 @@
 
 ---
 
-## Current Phase: Pre-Build Sync & Repo Setup ✅
+## Current Phase: Backend B1 Done (FastAPI `:8080`) — Ready for B2 Data
 
 ### Completed Till Now
 - [x] Reviewed all 3 product/research documents (`Final Plan`, `Improved Idea Document`, `Complete Solution Blueprint`).
@@ -14,8 +14,11 @@
 - [x] Drafted defensible 4-pillar USP (see [`USP_AND_NO_AI_NOTES.md`](./USP_AND_NO_AI_NOTES.md)).
 - [x] Evaluated zero-AI voice control + deterministic intent/card fallback option (<45 min vs. 4 hr AI build).
 - [x] Created single drop-in sync context file for Aditya: [`../frontend/ADITYA_CONTEXT.md`](../frontend/ADITYA_CONTEXT.md).
-- [x] Created `.gitignore` protecting secrets, build outputs, `node_modules`, `target`, and local duplicate zip archives.
+- [x] Created `.gitignore` protecting secrets, build outputs, `node_modules`, `.venv`, `__pycache__`, and local duplicate zip archives.
 - [x] Created `where-we-are/` progress tracking docs.
+- [x] Pushed initial repo to GitHub (`https://github.com/chetanbhagore/Pravasi.git`, branch `main`).
+- [x] Pivoted backend stack from Java/Spring Boot → **Python 3.11 + FastAPI** (port `:8080`, zero API contract changes for Aditya).
+- [x] Completed **B1 Setup** (`backend/app/{main,config,schemas}.py`, `requirements.txt`, `pytest.ini`, `tests/test_api.py`): `pytest` 2/2 passed (1.14 s) and live `GET /api/places` returned exact UTF-8 JSON.
 
 ### Pending / Next Steps
 - [ ] **GitHub Push:** Create empty GitHub repo (or share URL) and push `main` so Aditya can clone/pull immediately.
@@ -31,11 +34,11 @@
 
 | Track | Step | Owner | Status | Notes |
 | :--- | :--- | :--- | :--- | :--- |
-| Backend | B1 Setup (Spring Boot + `/api/places` + error handler) | Chetan | Pending | Next up |
-| Backend | B2 Data (`CorridorRepository` + validation) | Chetan | Pending | `backend/data/corridor.json` ready |
-| Backend | B3 Planner (`PlannerService` + JUnit + `/api/plan`) | Chetan | Pending | Pure Java; matches `plan-ok.json` |
+| Backend | B1 Setup (FastAPI + `/api/places` + error handler) | Chetan | Done | `pytest` 2/2 passed, live `:8080` verified |
+| Backend | B2 Data (`app/data.py` + `corridor.json` validation) | Chetan | Pending | Next up |
+| Backend | B3 Planner (`app/planner.py` + pytest + `/api/plan`) | Chetan | Pending | Pure Python; matches `plan-ok.json` |
 | Backend | B4 Parse (`/api/parse` + keyword fallback) | Chetan | Pending | Works with or without Gemini key |
-| Backend | B5 Card (`/api/card` + template + digit check) | Chetan | Pending | Devanagari substitution in Java |
+| Backend | B5 Card (`/api/card` + template + digit check) | Chetan | Pending | Devanagari substitution in Python |
 | Backend | B6 Harden (key safety, 300-char limit, error shape) | Chetan | Pending | No new features |
 | Frontend | F1 Setup (Vite React + proxy + `src/api.js` + mocks) | Aditya | Pending | Context file ready |
 | Frontend | F2 Plan screen (text box + editable form) | Aditya | Pending | 360 px mobile-first |
@@ -55,9 +58,13 @@
 ├── AGENTS.md                 # Shared rules for both agents
 ├── README.md                 # Quickstart
 ├── docs/                     # Locked specs (API_CONTRACT, ARCHITECTURE, PRODUCT, AI_PROMPTS, BUILD_PLAN)
-├── backend/                  # Chetan's workspace (Java 21 + Spring Boot)
+├── backend/                  # Chetan's workspace (Python 3.11 + FastAPI :8080)
 │   ├── AGENTS.md
 │   ├── PROMPTS.md
+│   ├── requirements.txt
+│   ├── pytest.ini
+│   ├── app/
+│   ├── tests/
 │   └── data/corridor.json
 ├── frontend/                 # Aditya's workspace (React + Vite)
 │   ├── ADITYA_CONTEXT.md     # Single drop-in context file for Aditya's Antigravity

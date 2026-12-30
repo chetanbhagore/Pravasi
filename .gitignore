@@ -10,10 +10,12 @@ frontend/dist/
 frontend/.vite/
 npm-debug.log*
 
-# Java / Maven / Backend
-backend/target/
-backend/.mvn/wrapper/maven-wrapper.jar
-*.class
+# Python / FastAPI / Backend
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
 *.log
 
 # OS / Editor

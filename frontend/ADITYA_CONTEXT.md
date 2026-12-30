@@ -9,7 +9,7 @@
 
 | Person | Owns | Must NOT edit |
 | :--- | :--- | :--- |
-| **Chetan** | `backend/` (Java 21 + Spring Boot `:8080`) | `frontend/` |
+| **Chetan** | `backend/` (Python 3.11 + FastAPI `:8080`) | `frontend/` |
 | **Aditya** | `frontend/` (React + Vite `:5173`) | `backend/` |
 | **Both (only after agreeing)** | `docs/`, `AGENTS.md`, `where-we-are/` | Never change `docs/API_CONTRACT.md` solo |
 

@@ -28,7 +28,7 @@ Schema
  "maxFare":{"type":["integer","null"]}},
  "required":["from","to","arriveBy","lessWalking","maxFare"]}
 ```
-Java checks: ids exist, time matches ^([01]\d|2[0-3]):[0-5]\d$.
+Python checks: ids exist, time matches `^([01]\d|2[0-3]):[0-5]\d$`.
 
 ## 2. Card wording
 System:
@@ -47,7 +47,7 @@ Schema
  "switchLine":{"type":["string","null"]}},
  "required":["lines","switchLine"]}
 ```
-Java checks, else use the template:
+Python checks, else use the template:
 - no digits (0-9 or ०-९) before substitution
 - no unknown placeholder
 - for a bus plan: switchLine contains {{switchAt}}; lines contain {{leaveBy}} and {{routeNo}}

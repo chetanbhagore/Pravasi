@@ -4,14 +4,14 @@
 ```mermaid
 flowchart LR
   P[Planner's phone or laptop] --> FE[React + Vite :5173]
-  FE -->|/api via Vite proxy| BE[Spring Boot :8080]
+  FE -->|/api via Vite proxy| BE[FastAPI :8080]
   subgraph BE_inner[Backend]
-    C[Controllers] --> PS[ParseService]
-    C --> PL[PlannerService - pure Java]
-    C --> CS[CardService]
-    PS --> GC[GeminiClient]
+    C[Routes] --> PS[parse.py]
+    C --> PL[planner.py - pure Python]
+    C --> CS[card.py]
+    PS --> GC[gemini.py]
     CS --> GC
-    PL --> REPO[CorridorRepository]
+    PL --> REPO[data.py]
   end
   BE --- BE_inner
   REPO --> J[(corridor.json)]
@@ -22,10 +22,10 @@ flowchart LR
 | Part | Job | Must not |
 | --- | --- | --- |
 | Frontend | Forms, result, card, sharing | Compute times or call Gemini |
-| ParseService | Words to fields | Invent a place |
-| PlannerService | All times, status, warnings | Call Gemini or read the system clock directly |
-| CardService | Marathi card from the plan | Let the model write numbers |
-| CorridorRepository | Load and validate JSON at startup | Write anything |
+| ParseService (`parse.py`) | Words to fields | Invent a place |
+| PlannerService (`planner.py`) | All times, status, warnings | Call Gemini or read the system clock directly |
+| CardService (`card.py`) | Marathi card from the plan | Let the model write numbers |
+| CorridorRepository (`data.py`) | Load and validate JSON at startup | Write anything |
 
 ## Request sequence
 ```mermaid
@@ -45,7 +45,7 @@ sequenceDiagram
   F->>B: POST /api/card
   B->>G: wording with placeholders
   G-->>B: lines
-  B-->>F: card (numbers inserted by Java)
+  B-->>F: card (numbers inserted by Python)
 ```
 
 ## Planner rule
