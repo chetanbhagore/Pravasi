@@ -2917,3 +2917,17 @@ html.a11y-high-contrast {
   flex-direction: column;
   gap: 2px;
 }
+
+.m-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.m-brand-logo {
+  height: 38px;
+  width: auto;
+  border-radius: 8px;
+  object-fit: contain;
+  background: #FFFFFF;
+}

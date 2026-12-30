@@ -649,9 +649,16 @@ function MobileFirstApp() {
     <div className="mobile-app">
       {/* Slim app header */}
       <header className="m-topbar">
-        <div className="m-brand">
-          <span className="m-brand-name">Pravasi · नक्की पोहोचा</span>
-          <span className="m-brand-sub">Chhatrapati Sambhajinagar</span>
+        <div className="m-brand-row">
+          <img
+            src="/pravasi-logo.jpg"
+            alt="Pravasi · नक्की पोहोचा"
+            className="m-brand-logo"
+          />
+          <div className="m-brand">
+            <span className="m-brand-name">Pravasi · नक्की पोहोचा</span>
+            <span className="m-brand-sub">Chhatrapati Sambhajinagar</span>
+          </div>
         </div>
         {ttsSupported && (planResult || cardData) && (
           <button
