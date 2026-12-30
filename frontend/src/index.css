@@ -2845,3 +2845,63 @@ html.a11y-high-contrast {
   font-weight: 700;
   cursor: pointer;
 }
+
+/* Along-the-route stop / errand finder & orange map pin */
+.map-label-orange {
+  background: #EA580C;
+  color: #FFFFFF;
+  border-color: #9A3412;
+}
+
+.stop-along-card {
+  margin: 12px 0 14px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #FFF7ED;
+  border: 1px solid #FDBA74;
+}
+
+.stop-along-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: #9A3412;
+}
+
+.stop-along-list {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stop-along-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #FFFFFF;
+  border: 1px solid #FED7AA;
+}
+
+.stop-along-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-size: 13px;
+}
+
+.stop-along-text span {
+  font-size: 11px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

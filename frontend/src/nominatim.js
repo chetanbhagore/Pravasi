@@ -71,3 +71,100 @@ export function findNearestPlaceId(lat, lng, placesWithCoords) {
   }
   return bestId;
 }
+
+const ERRAND_SYNONYMS = {
+  cake: ['bakery', 'pastry'],
+  केक: ['bakery', 'pastry'],
+  bakery: ['bakery', 'pastry'],
+  medicine: ['pharmacy'],
+  pharmacy: ['pharmacy'],
+  औषध: ['pharmacy'],
+  medical: ['pharmacy'],
+  atm: ['atm'],
+  cash: ['atm'],
+  tea: ['cafe'],
+  coffee: ['cafe'],
+  चहा: ['cafe'],
+  grocery: ['supermarket', 'grocery'],
+  kirana: ['supermarket', 'grocery'],
+  flowers: ['florist'],
+  petrol: ['fuel'],
+};
+
+function sqDist(aLat, aLng, bLat, bLng) {
+  return (aLat - bLat) ** 2 + (aLng - bLng) ** 2;
+}
+
+async function fetchNominatim(query, box, signal, limit = 6) {
+  const url =
+    `https://nominatim.openstreetmap.org/search?format=json&addressdetails=0&limit=${limit}` +
+    `&countrycodes=in&viewbox=${box}&bounded=1` +
+    `&q=${encodeURIComponent(query)}`;
+  const resp = await fetch(url, { signal, headers: { Accept: 'application/json' } });
+  if (!resp.ok) return [];
+  const data = await resp.json();
+  return Array.isArray(data) ? data : [];
+}
+
+/**
+ * Search real shops / POIs along the route corridor using free OpenStreetMap Nominatim.
+ * Works for generic needs ("cake", "pharmacy", "ATM") or specific shop names ("Monginis").
+ */
+export async function searchAlongRoute(needText, originPt, destPt, signal) {
+  const raw = (needText || '').trim();
+  if (raw.length < 2) return [];
+
+  const key = raw.toLowerCase();
+  const terms = ERRAND_SYNONYMS[key] || [raw];
+
+  const pad = 0.015;
+  const minLat = Math.min(originPt[0], destPt[0]) - pad;
+  const maxLat = Math.max(originPt[0], destPt[0]) + pad;
+  const minLng = Math.min(originPt[1], destPt[1]) - pad;
+  const maxLng = Math.max(originPt[1], destPt[1]) + pad;
+  const box = `${minLng.toFixed(4)},${maxLat.toFixed(4)},${maxLng.toFixed(4)},${minLat.toFixed(4)}`;
+
+  const seen = new Set();
+  const collected = [];
+  const collect = (items) => {
+    for (const item of items) {
+      if (seen.has(item.place_id)) continue;
+      seen.add(item.place_id);
+      collected.push(item);
+    }
+  };
+
+  for (const term of terms) {
+    collect(await fetchNominatim(term, box, signal, 6));
+  }
+
+  // Fallback to wider city viewbox if narrow corridor had 0 hits
+  if (collected.length === 0) {
+    for (const term of terms) {
+      collect(await fetchNominatim(term, VIEWBOX, signal, 6));
+    }
+  }
+
+  const midLat = (originPt[0] + destPt[0]) / 2;
+  const midLng = (originPt[1] + destPt[1]) / 2;
+
+  return collected
+    .map((item) => {
+      const lat = Number.parseFloat(item.lat);
+      const lng = Number.parseFloat(item.lon);
+      const parts = (item.display_name || '').split(',').map((s) => s.trim()).filter(Boolean);
+      const fallbackType = item.type ? item.type.charAt(0).toUpperCase() + item.type.slice(1) : 'Shop';
+      const name = item.name || (parts[0] ? `${fallbackType} · ${parts[0]}` : fallbackType);
+      const subtitle = parts.slice(1, 3).join(', ') || 'Chhatrapati Sambhajinagar';
+      return {
+        id: `poi:${item.place_id}`,
+        name,
+        subtitle,
+        lat,
+        lng,
+        score: sqDist(lat, lng, midLat, midLng),
+      };
+    })
+    .sort((a, b) => a.score - b.score)
+    .slice(0, 4);
+}

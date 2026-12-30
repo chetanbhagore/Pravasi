@@ -3,6 +3,7 @@ import planTooLateMock from '../mocks/plan-too-late.json';
 import cardMock from '../mocks/card.json';
 
 const USE_MOCKS = import.meta.env.VITE_USE_MOCKS === 'true';
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
 
 const MOCK_PLACES = [
   { id: 'home', en: 'Home', mr: 'घर' },
@@ -14,7 +15,7 @@ const MOCK_PLACES = [
 async function request(path, options = {}) {
   let response;
   try {
-    response = await fetch(path, {
+    response = await fetch(`${API_BASE}${path}`, {
       headers: {
         'Content-Type': 'application/json',
         ...(options.headers || {}),

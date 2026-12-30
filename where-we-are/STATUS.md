@@ -44,6 +44,8 @@
   - Saved 19 official routes (`3, 4, 5, 6, 7, 8, 10, 12, 15, 16, 17, 19, 22, 25, 36, 38, 41, 43, 44`), passes (`₹80` day pass), and helpline (`7507953828`) in `backend/data/smart_city_routes_2022.json` and exposed `GET /api/smart-city-routes`.
   - Enriched **62 route pairs** in `corridor.json` with real route numbers, headways, first/last bus times, and `TIMETABLE` labels.
   - Collapsed the 7-box `UNKNOWN` barrier grid into a clean expandable `<details>` bar and added the official **₹80 Day Pass / PDF date** strip in `PlanResult.jsx`. Verified: `pytest` **39/39 passed**, `vite build` clean (`2278 modules`).
+- [x] Added **Along-route stop / errand finder** (`searchAlongRoute` in `nominatim.js` + orange `stopPin` in `RouteMap.jsx` + `.stop-along-card` in `PlanResult.jsx`) and fixed Nominatim multi-word queries (`bakery`/`pastry`, `pharmacy`, `atm`, `cafe`, `supermarket`). Reduced **voice search lag** by suppressing Nominatim calls while listening and adding a **`Done · Search now`** button inside the Voice Guide sheet.
+- [x] Prepared **Vercel (frontend) + Render (backend)** deployment config: `frontend/vercel.json` (SPA rewrite for `/card`), `VITE_API_BASE_URL` in `frontend/src/api.js` + `frontend/.env.example`, `CORSMiddleware` + `GET /health` in `backend/app/main.py`, and `render.yaml` Blueprint at repo root (no secrets committed).
 
 ### Pending / Next Steps
 - [ ] **GitHub Push:** Create empty GitHub repo (or share URL) and push `main` so Aditya can clone/pull immediately.

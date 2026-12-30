@@ -57,6 +57,7 @@ export default function RouteMap({
   compactHero = false,
   originLabelText = '',
   onGpsLocated,
+  stopPin = null,
 }) {
   const mapDivRef = useRef(null);
   const mapInstanceRef = useRef(null);
@@ -220,6 +221,20 @@ export default function RouteMap({
         )
         .addTo(group);
 
+      if (stopPin?.lat != null && stopPin?.lng != null) {
+        const poiPt = [stopPin.lat, stopPin.lng];
+        boundsPoints.push(poiPt);
+        L.marker(poiPt, { icon: makePinIcon('#EA580C', '#FFFFFF') })
+          .bindTooltip(`Stop: ${stopPin.name}`, {
+            permanent: true,
+            direction: 'top',
+            offset: [0, -10],
+            className: 'map-label-pill map-label-orange',
+          })
+          .bindPopup(`<b>${stopPin.name}</b><br/>${stopPin.subtitle || 'Requested stop along route'}`)
+          .addTo(group);
+      }
+
       map.invalidateSize();
       map.fitBounds(L.latLngBounds([...boundsPoints, ...walkPoints, ...busPoints]), {
         padding: [48, 48],
@@ -276,6 +291,9 @@ export default function RouteMap({
     destPt[0],
     destPt[1],
     result,
+    stopPin?.lat,
+    stopPin?.lng,
+    stopPin?.name,
     toName,
   ]);
 

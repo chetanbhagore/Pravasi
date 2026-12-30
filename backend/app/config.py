@@ -23,5 +23,10 @@ _load_dotenv(BASE_DIR / ".env")
 GEMINI_API_KEY: str = os.getenv("GEMINI_API_KEY", "").strip()
 GEMINI_MODEL: str = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").strip() or "gemini-3.5-flash-lite"
 DATA_PATH: Path = Path(os.getenv("DATA_PATH", str(BASE_DIR / "data" / "corridor.json")))
+CORS_ORIGINS: list[str] = [
+    origin.strip()
+    for origin in os.getenv("CORS_ORIGINS", "*").split(",")
+    if origin.strip()
+] or ["*"]
 GEMINI_TIMEOUT_SEC: float = 12.0
 MAX_INPUT_CHARS: int = 300

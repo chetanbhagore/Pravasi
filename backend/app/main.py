@@ -3,6 +3,7 @@ from datetime import datetime, timedelta, timezone
 
 from fastapi import Depends, FastAPI, Request
 from fastapi.exceptions import RequestValidationError
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
@@ -52,6 +53,14 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="Unified Mobility API", version="1.0.0", lifespan=lifespan)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=config.CORS_ORIGINS,
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Content-Type"],
+)
 
 
 def get_corridor(request: Request) -> CorridorRepository:
@@ -112,6 +121,11 @@ async def handle_http_exception(_request: Request, exc: StarletteHTTPException) 
 @app.exception_handler(Exception)
 async def handle_generic_error(_request: Request, _exc: Exception) -> JSONResponse:
     return _error_response(500, "INTERNAL", "Something went wrong.")
+
+
+@app.get("/health")
+def health() -> dict[str, bool]:
+    return {"ok": True}
 
 
 @app.get("/api/places", response_model=list[PlaceDto])

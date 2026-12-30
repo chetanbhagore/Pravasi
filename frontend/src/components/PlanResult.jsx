@@ -5,13 +5,26 @@ import {
   Bus,
   CarTaxiFront,
   Clock,
+  ExternalLink,
   Flag,
   Info,
+  MapPin,
   Route,
+  Search,
   Share2,
+  X,
 } from 'lucide-react';
+import { searchAlongRoute } from '../nominatim.js';
 import RouteMap from './RouteMap.jsx';
 import AskTimetable from './AskTimetable.jsx';
+
+const ERRAND_CHIPS = [
+  ['cake', 'Cake / Bakery'],
+  ['pharmacy', 'Pharmacy'],
+  ['atm', 'ATM'],
+  ['cafe', 'Cafe / Tea'],
+  ['grocery', 'Grocery'],
+];
 
 const BARRIER_REPORT_KEY = 'pravasi_barrier_reports_v1';
 const BARRIER_CATEGORIES = [
@@ -74,12 +87,38 @@ export default function PlanResult({ result, onMakeCard, makingCard, cardError }
   const [reportField, setReportField] = useState('ramp');
   const [reportNote, setReportNote] = useState('');
   const [reports, setReports] = useState(() => loadBarrierReports(routeKey));
+  const [errandQuery, setErrandQuery] = useState('');
+  const [errandLoading, setErrandLoading] = useState(false);
+  const [errandResults, setErrandResults] = useState([]);
+  const [errandSearched, setErrandSearched] = useState(false);
+  const [pinnedStop, setPinnedStop] = useState(null);
 
   useEffect(() => {
     setSelectedMode('main');
     setReports(loadBarrierReports(routeKey));
     setReportOpen(false);
+    setErrandResults([]);
+    setErrandSearched(false);
+    setPinnedStop(null);
   }, [result?.from?.id, result?.to?.id, result?.status, result?.arriveBy, routeKey]);
+
+  const handleFindErrand = async (qOverride) => {
+    const q = (qOverride ?? errandQuery).trim();
+    if (!q || !result?.map?.coords) return;
+    setErrandQuery(q);
+    setErrandLoading(true);
+    setErrandSearched(true);
+    try {
+      const originPt = [result.map.coords.origin.lat, result.map.coords.origin.lng];
+      const destPt = [result.map.coords.destination.lat, result.map.coords.destination.lng];
+      const hits = await searchAlongRoute(q, originPt, destPt);
+      setErrandResults(hits);
+    } catch {
+      setErrandResults([]);
+    } finally {
+      setErrandLoading(false);
+    }
+  };
 
   const reportedFields = new Set(reports.map((r) => r.field));
   const effectiveOverallBarrier =
@@ -417,7 +456,90 @@ export default function PlanResult({ result, onMakeCard, makingCard, cardError }
           </button>
         </div>
 
-        {(viewMode === 'both' || viewMode === 'map') && <RouteMap result={effectiveMapResult} />}
+        {(viewMode === 'both' || viewMode === 'map') && (
+          <RouteMap result={effectiveMapResult} stopPin={pinnedStop} />
+        )}
+
+        {/* Add a stop / shop along the route (real OpenStreetMap places) */}
+        <div className="stop-along-card" aria-label="Find a shop or stop along your route">
+          <div className="stop-along-head">
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+              <MapPin size={14} color="#EA580C" />
+              <strong>Stop / Need on the way?</strong>
+            </span>
+            {pinnedStop && (
+              <button type="button" className="compare-copy-link" onClick={() => setPinnedStop(null)}>
+                Clear pin
+              </button>
+            )}
+          </div>
+          <form
+            className="ask-ai-form"
+            onSubmit={(e) => {
+              e.preventDefault();
+              handleFindErrand();
+            }}
+          >
+            <input
+              type="text"
+              className="ask-ai-input"
+              placeholder="Cake shop, pharmacy, ATM, Monginis, tea…"
+              value={errandQuery}
+              onChange={(e) => setErrandQuery(e.target.value)}
+            />
+            <button type="submit" className="ask-ai-btn" style={{ background: '#EA580C' }} disabled={errandLoading}>
+              <Search size={13} />
+              {errandLoading ? '…' : 'Find'}
+            </button>
+          </form>
+          <div className="presets-row" style={{ marginTop: 8 }}>
+            {ERRAND_CHIPS.map(([key, label]) => (
+              <button
+                key={key}
+                type="button"
+                className="preset-btn"
+                onClick={() => handleFindErrand(key)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          {errandResults.length > 0 && (
+            <ul className="stop-along-list">
+              {errandResults.map((poi) => (
+                <li key={poi.id} className="stop-along-row">
+                  <div className="stop-along-text">
+                    <strong>{poi.name}</strong>
+                    <span>{poi.subtitle}</span>
+                  </div>
+                  <div style={{ display: 'flex', gap: 6, flexShrink: 0 }}>
+                    <button
+                      type="button"
+                      className={`compare-act-btn ${pinnedStop?.id === poi.id ? 'compare-act-amber' : ''}`}
+                      onClick={() => setPinnedStop(poi)}
+                    >
+                      {pinnedStop?.id === poi.id ? 'Pinned' : 'Pin'}
+                    </button>
+                    <a
+                      href={`https://www.google.com/maps/search/?api=1&query=${poi.lat},${poi.lng}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="compare-act-btn"
+                      aria-label={`Open ${poi.name} in Google Maps`}
+                    >
+                      <ExternalLink size={12} />
+                    </a>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+          {errandSearched && !errandLoading && errandResults.length === 0 && (
+            <p className="gps-note" style={{ margin: '6px 0 0' }}>
+              No OpenStreetMap matches found — try a broader term like “bakery”, “medical”, or “ATM”.
+            </p>
+          )}
+        </div>
 
         {(viewMode === 'both' || viewMode === 'steps') && (
           <div className="timeline">

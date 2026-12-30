@@ -134,7 +134,9 @@ function MobileFirstApp() {
   const [voiceError, setVoiceError] = useState(false);
   const [parseSource, setParseSource] = useState('');
   const [voiceGuideOpen, setVoiceGuideOpen] = useState(false);
+  const [interimTranscript, setInterimTranscript] = useState('');
   const recognizerRef = useRef(null);
+  const skipNextNominatimRef = useRef(false);
 
   const sttSupported = isSpeechRecognitionSupported();
   const ttsSupported = isSpeechSynthesisSupported();
@@ -154,7 +156,13 @@ function MobileFirstApp() {
 
   useEffect(() => {
     const q = searchText.trim();
-    if (q.length < 3) {
+    if (skipNextNominatimRef.current) {
+      skipNextNominatimRef.current = false;
+      setLiveResults([]);
+      setLiveSearching(false);
+      return undefined;
+    }
+    if (q.length < 3 || listening) {
       setLiveResults([]);
       setLiveSearching(false);
       return undefined;
@@ -175,7 +183,7 @@ function MobileFirstApp() {
       clearTimeout(timer);
       controller.abort();
     };
-  }, [searchText]);
+  }, [listening, searchText]);
 
   // Auto-dismiss non-listening voice toast so it never stays stuck over the map
   useEffect(() => {
@@ -518,9 +526,11 @@ function MobileFirstApp() {
       }
 
       const clipped = (res.text || spoken).slice(0, 300);
+      skipNextNominatimRef.current = true;
       setSearchText(clipped);
+      setInterimTranscript('');
       setVoiceStatus(`ऐकलं: "${clipped}"`);
-      handleSearchParse(clipped, { fromVoice: true, autoPlan: true });
+      handleSearchParse(clipped, { fromVoice: false, autoPlan: true });
     },
     [cardData, handleMakeCard, handleReadAloud, handleSearchParse, planResult, runPlan]
   );
@@ -542,13 +552,18 @@ function MobileFirstApp() {
     stopSpeaking();
     setSpeaking(false);
     setVoiceError(false);
+    setInterimTranscript('');
     setVoiceGuideOpen(true);
     setVoiceStatus('ऐकत आहे… खालीलप्रमाणे बोला:');
     const rec = createRecognizer({
       lang: voiceLang,
       onResult: ({ finalText, interimText }) => {
-        if (interimText) setVoiceStatus(`ऐकत आहे: "${interimText}"`);
+        if (interimText) {
+          setInterimTranscript(interimText);
+          setVoiceStatus(`ऐकत आहे: "${interimText}"`);
+        }
         if (finalText) {
+          setInterimTranscript('');
           setVoiceStatus(`ओळखलं: "${finalText}"`);
           setVoiceGuideOpen(false);
           handleVoiceUtterance(finalText);
@@ -1283,12 +1298,30 @@ function MobileFirstApp() {
             </div>
 
             <div style={{ display: 'flex', gap: 8, marginTop: 12 }}>
+              {interimTranscript.trim() && (
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  style={{ flex: 1 }}
+                  onClick={() => {
+                    const phrase = interimTranscript.trim();
+                    recognizerRef.current?.stop();
+                    setListening(false);
+                    setVoiceGuideOpen(false);
+                    setInterimTranscript('');
+                    handleVoiceUtterance(phrase);
+                  }}
+                >
+                  Done · Search now
+                </button>
+              )}
               <button
                 type="button"
                 className={`btn ${listening ? 'btn-secondary' : 'btn-primary'}`}
+                style={{ flex: 1 }}
                 onClick={handleToggleVoice}
               >
-                {listening ? 'थांबा · Stop' : 'पुन्हा बोला · Speak again'}
+                {listening ? 'थांबा · Stop' : 'पुन्हा बोला · Speak'}
               </button>
             </div>
           </div>
