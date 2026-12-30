@@ -5,11 +5,43 @@ import {
   Bus,
   CarTaxiFront,
   Clock,
+  Flag,
   Info,
   Route,
   Share2,
 } from 'lucide-react';
 import RouteMap from './RouteMap.jsx';
+
+const BARRIER_REPORT_KEY = 'pravasi_barrier_reports_v1';
+const BARRIER_CATEGORIES = [
+  ['stairs', 'Stairs (no ramp)'],
+  ['ramp', 'Blocked or missing ramp'],
+  ['surface', 'Broken footpath / uneven surface'],
+  ['crossing', 'Difficult road crossing'],
+  ['boarding', 'Bus boarding barrier'],
+  ['slope', 'Steep slope'],
+];
+
+function loadBarrierReports(routeKey) {
+  try {
+    const all = JSON.parse(window.localStorage.getItem(BARRIER_REPORT_KEY) || '{}');
+    return Array.isArray(all[routeKey]) ? all[routeKey] : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveBarrierReport(routeKey, report) {
+  try {
+    const all = JSON.parse(window.localStorage.getItem(BARRIER_REPORT_KEY) || '{}');
+    const next = [report, ...(Array.isArray(all[routeKey]) ? all[routeKey] : [])];
+    all[routeKey] = next;
+    window.localStorage.setItem(BARRIER_REPORT_KEY, JSON.stringify(all));
+    return next;
+  } catch {
+    return [report];
+  }
+}
 
 const WARNING_TEXT = {
   BACKUP_OVER_BUDGET: 'Backup auto fare is above your max fare.',
@@ -36,10 +68,39 @@ function getStatusMessage(result) {
 export default function PlanResult({ result, onMakeCard, makingCard, cardError }) {
   const [viewMode, setViewMode] = useState('both');
   const [selectedMode, setSelectedMode] = useState('main'); // 'main' | 'backup'
+  const routeKey = `${result?.from?.id || ''}->${result?.to?.id || ''}`;
+  const [reportOpen, setReportOpen] = useState(false);
+  const [reportField, setReportField] = useState('ramp');
+  const [reportNote, setReportNote] = useState('');
+  const [reports, setReports] = useState(() => loadBarrierReports(routeKey));
 
   useEffect(() => {
     setSelectedMode('main');
-  }, [result?.from?.id, result?.to?.id, result?.status, result?.arriveBy]);
+    setReports(loadBarrierReports(routeKey));
+    setReportOpen(false);
+  }, [result?.from?.id, result?.to?.id, result?.status, result?.arriveBy, routeKey]);
+
+  const reportedFields = new Set(reports.map((r) => r.field));
+  const effectiveOverallBarrier =
+    reports.length > 0 && result?.accessibility?.overallStatus === 'UNKNOWN'
+      ? 'REPORTED'
+      : result?.accessibility?.overallStatus || 'UNKNOWN';
+
+  const handleSubmitBarrier = (e) => {
+    e.preventDefault();
+    const label = BARRIER_CATEGORIES.find(([k]) => k === reportField)?.[1] || reportField;
+    const entry = {
+      id: `${Date.now()}`,
+      field: reportField,
+      label,
+      note: reportNote.trim(),
+      at: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+    };
+    const next = saveBarrierReport(routeKey, entry);
+    setReports(next);
+    setReportNote('');
+    setReportOpen(false);
+  };
 
   if (!result) {
     return (
@@ -315,35 +376,103 @@ export default function PlanResult({ result, onMakeCard, makingCard, cardError }
         )}
 
         {result.accessibility && (
-          <details className="a11y-report-box" aria-label="Walking and physical barrier details">
+          <details className="a11y-report-box" open={reports.length > 0 || reportOpen} aria-label="Walking and physical barrier details">
             <summary className="a11y-report-summary">
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                 <strong>Barrier &amp; Walking Check</strong>
                 <span className="tabular" style={{ fontSize: 12, color: 'var(--ink-secondary)' }}>
                   Walk {result.totalWalkMinutes ?? 0} min · Transfers {result.transfers ?? 0}
+                  {reports.length > 0 ? ` · ${reports.length} report(s)` : ''}
                 </span>
               </span>
-              <span className={`barrier-pill ${result.accessibility.overallStatus}`}>
-                {result.accessibility.overallStatus}
+              <span className={`barrier-pill ${effectiveOverallBarrier}`}>
+                {effectiveOverallBarrier}
               </span>
             </summary>
             <div style={{ marginTop: 10 }}>
               <div className="barrier-grid">
                 {[
-                  ['Step-free', result.accessibility.stepFree],
-                  ['Stairs', result.accessibility.stairs],
-                  ['Ramp', result.accessibility.ramp],
-                  ['Slope', result.accessibility.slope],
-                  ['Boarding', result.accessibility.boarding],
-                  ['Crossings', result.accessibility.crossing],
-                  ['Surface', result.accessibility.surface],
-                ].map(([label, val]) => (
-                  <div key={label} className="barrier-item">
-                    <span>{label}</span>
-                    <span className={`barrier-pill ${val}`}>{val}</span>
-                  </div>
-                ))}
+                  ['stepFree', 'Step-free', result.accessibility.stepFree],
+                  ['stairs', 'Stairs', result.accessibility.stairs],
+                  ['ramp', 'Ramp', result.accessibility.ramp],
+                  ['slope', 'Slope', result.accessibility.slope],
+                  ['boarding', 'Boarding', result.accessibility.boarding],
+                  ['crossing', 'Crossings', result.accessibility.crossing],
+                  ['surface', 'Surface', result.accessibility.surface],
+                ].map(([fieldKey, label, val]) => {
+                  const status = reportedFields.has(fieldKey) && val === 'UNKNOWN' ? 'REPORTED' : val;
+                  return (
+                    <div key={fieldKey} className="barrier-item">
+                      <span>{label}</span>
+                      <span className={`barrier-pill ${status}`}>{status}</span>
+                    </div>
+                  );
+                })}
               </div>
+
+              {reports.length > 0 && (
+                <ul className="barrier-report-list">
+                  {reports.slice(0, 3).map((rep) => (
+                    <li key={rep.id}>
+                      <strong>{rep.label}</strong>
+                      {rep.note ? ` — ${rep.note}` : ''}{' '}
+                      <span className="gps-note">({rep.at} · on this device, unverified)</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              <div style={{ marginTop: 10 }}>
+                {!reportOpen ? (
+                  <button
+                    type="button"
+                    className="icon-btn"
+                    onClick={() => setReportOpen(true)}
+                  >
+                    <Flag size={13} />
+                    Report a barrier
+                  </button>
+                ) : (
+                  <form className="barrier-form" onSubmit={handleSubmitBarrier}>
+                    <select
+                      className="select"
+                      aria-label="Barrier type"
+                      value={reportField}
+                      onChange={(e) => setReportField(e.target.value)}
+                    >
+                      {BARRIER_CATEGORIES.map(([key, label]) => (
+                        <option key={key} value={key}>
+                          {label}
+                        </option>
+                      ))}
+                    </select>
+                    <input
+                      type="text"
+                      className="input"
+                      maxLength={140}
+                      placeholder="Short note (optional, e.g. ramp blocked near gate)"
+                      value={reportNote}
+                      onChange={(e) => setReportNote(e.target.value)}
+                    />
+                    <div style={{ display: 'flex', gap: 8 }}>
+                      <button type="submit" className="btn btn-primary" style={{ flex: 1 }}>
+                        Submit report
+                      </button>
+                      <button
+                        type="button"
+                        className="btn btn-secondary"
+                        onClick={() => setReportOpen(false)}
+                      >
+                        Cancel
+                      </button>
+                    </div>
+                    <p className="gps-note" style={{ margin: 0 }}>
+                      Saved locally on this device as <strong>REPORTED</strong> (awaiting independent verification before becoming VERIFIED).
+                    </p>
+                  </form>
+                )}
+              </div>
+
               <p className="gps-note" style={{ margin: '8px 0 0' }}>
                 {result.accessibility.note}
               </p>

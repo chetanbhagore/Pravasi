@@ -25,6 +25,7 @@ import {
   applyVisualPrefsToDom,
   clearSavedPrefs,
   countActivePrefs,
+  DEFAULT_A11Y_PREFS,
   loadSavedPrefs,
   savePrefsToDevice,
   toPlanA11yPayload,
@@ -282,8 +283,9 @@ function MobileFirstApp() {
   );
 
   const runPlan = useCallback(
-    async (overrideForm) => {
+    async (overrideForm, overrideA11y) => {
       const target = overrideForm || form;
+      const targetA11y = overrideA11y || a11yPrefs;
       const missing = [];
       if (!target.from) missing.push('from');
       if (!target.to) missing.push('to');
@@ -300,7 +302,7 @@ function MobileFirstApp() {
       setCardData(null);
       setCardError('');
       try {
-        const res = await plan(buildPlanPayload(target));
+        const res = await plan(buildPlanPayload(target, targetA11y));
         const enriched = {
           ...res,
           scheduledDate: tripMode === 'schedule' ? tripDate : null,
@@ -554,6 +556,28 @@ function MobileFirstApp() {
     const nextForm = { ...form, from: nextFrom, to: destId };
     setForm(nextForm);
     runPlan(nextForm);
+  };
+
+  const handleApplyPersona = (personaKey) => {
+    let nextPrefs = { ...DEFAULT_A11Y_PREFS };
+    let nextLessWalk = false;
+    if (personaKey === 'wheelchair') {
+      nextPrefs = { ...DEFAULT_A11Y_PREFS, wheelchairMode: true, avoidStairs: true, fewerTransfers: true, lessWalking: true };
+      nextLessWalk = true;
+    } else if (personaKey === 'elderly') {
+      nextPrefs = { ...DEFAULT_A11Y_PREFS, lessWalking: true, fewerTransfers: true, largeText: true };
+      nextLessWalk = true;
+    } else if (personaKey === 'visual') {
+      nextPrefs = { ...DEFAULT_A11Y_PREFS, visualAssistance: true, voiceGuidance: true, largeText: true, highContrast: true };
+    } else if (personaKey === 'hearing') {
+      nextPrefs = { ...DEFAULT_A11Y_PREFS, hearingAssistance: true, visualAlerts: true };
+    }
+    const nextForm = { ...form, lessWalking: nextLessWalk };
+    setA11yPrefs(nextPrefs);
+    setForm(nextForm);
+    if (nextForm.from && nextForm.to && nextForm.arriveBy) {
+      runPlan(nextForm, nextPrefs);
+    }
   };
 
   const handleExplore = (mode) => {
@@ -889,6 +913,28 @@ function MobileFirstApp() {
                   </div>
                 </div>
               )}
+
+              {/* One Journey, Different People — instant demo persona switcher */}
+              <div className="section-mini-head">One journey, different people</div>
+              <div className="persona-strip" role="group" aria-label="Traveler profile presets">
+                {[
+                  ['commuter', 'Commuter', 'Cheapest'],
+                  ['wheelchair', 'Wheelchair', 'Step-free pref'],
+                  ['elderly', 'Elderly', 'Low walk'],
+                  ['visual', 'Visual', 'Voice + large'],
+                  ['hearing', 'Hearing', 'Visual alerts'],
+                ].map(([key, label, sub]) => (
+                  <button
+                    key={key}
+                    type="button"
+                    className="persona-chip"
+                    onClick={() => handleApplyPersona(key)}
+                  >
+                    <strong>{label}</strong>
+                    <span>{sub}</span>
+                  </button>
+                ))}
+              </div>
 
               {/* Explore 4-Tile Strip */}
               <div className="section-mini-head">Explore</div>

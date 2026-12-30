@@ -2488,3 +2488,59 @@ html.a11y-high-contrast {
   color: #FFFFFF;
   border-color: #064E3B;
 }
+
+/* One Journey Different People persona strip & barrier reporting form */
+.persona-strip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  margin-bottom: 14px;
+}
+
+.persona-chip {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border-strong);
+  background: #FFFFFF;
+  color: var(--ink-primary);
+  cursor: pointer;
+  min-width: 96px;
+  text-align: left;
+}
+
+.persona-chip:hover {
+  border-color: #0B6E4F;
+  background: #ECFDF5;
+}
+
+.persona-chip strong {
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.persona-chip span {
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.barrier-report-list {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  font-size: 12px;
+  color: var(--ink-primary);
+}
+
+.barrier-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 10px;
+  background: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+}
