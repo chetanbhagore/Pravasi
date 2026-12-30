@@ -2,8 +2,271 @@
   "sample": true,
   "checkedAt": "2026-12-30",
   "places": [
-    {"id": "home", "en": "Home", "mr": "घर", "aliases": ["home", "घर", "घरून"]},
-    {"id": "station", "en": "Railway Station", "mr": "रेल्वे स्टेशन", "aliases": ["station", "railway station", "स्टेशन"]}
+    {
+      "id": "home",
+      "en": "Home",
+      "mr": "घर",
+      "aliases": [
+        "home",
+        "घर",
+        "घरून"
+      ],
+      "lat": 19.8679,
+      "lng": 75.3274
+    },
+    {
+      "id": "station",
+      "en": "Railway Station",
+      "mr": "रेल्वे स्टेशन",
+      "aliases": [
+        "station",
+        "railway station",
+        "स्टेशन",
+        "रेल्वे स्टेशन"
+      ],
+      "lat": 19.8598,
+      "lng": 75.3114
+    },
+    {
+      "id": "cbs",
+      "en": "Central Bus Stand (CBS)",
+      "mr": "मध्यवर्ती बस स्थानक",
+      "aliases": [
+        "cbs",
+        "central bus stand",
+        "bus stand",
+        "बस स्थानक"
+      ],
+      "lat": 19.8809,
+      "lng": 75.3168
+    },
+    {
+      "id": "cidco",
+      "en": "CIDCO Bus Stand",
+      "mr": "सिडको बस स्थानक",
+      "aliases": [
+        "cidco",
+        "cidco bus stand",
+        "सिडको"
+      ],
+      "lat": 19.8747,
+      "lng": 75.3669
+    },
+    {
+      "id": "kranti",
+      "en": "Kranti Chowk",
+      "mr": "क्रांती चौक",
+      "aliases": [
+        "kranti",
+        "kranti chowk",
+        "क्रांती चौक",
+        "क्रांती"
+      ],
+      "lat": 19.8732,
+      "lng": 75.3286
+    },
+    {
+      "id": "mit",
+      "en": "MIT College",
+      "mr": "एमआयटी कॉलेज",
+      "aliases": [
+        "mit",
+        "mit college",
+        "एमआयटी"
+      ],
+      "lat": 19.8507,
+      "lng": 75.3232
+    },
+    {
+      "id": "airport",
+      "en": "Airport (IXU)",
+      "mr": "विमानतळ",
+      "aliases": [
+        "airport",
+        "ixu",
+        "विमानतळ",
+        "एअरपोर्ट"
+      ],
+      "lat": 19.8628,
+      "lng": 75.3981
+    },
+    {
+      "id": "prozone",
+      "en": "Prozone Mall",
+      "mr": "प्रोझोन मॉल",
+      "aliases": [
+        "prozone",
+        "prozone mall",
+        "प्रोझोन"
+      ],
+      "lat": 19.8767,
+      "lng": 75.3722
+    },
+    {
+      "id": "bibi",
+      "en": "Bibi Ka Maqbara",
+      "mr": "बीबी का मकबरा",
+      "aliases": [
+        "bibi",
+        "bibi ka maqbara",
+        "maqbara",
+        "मकबरा"
+      ],
+      "lat": 19.9013,
+      "lng": 75.3202
+    },
+    {
+      "id": "bamu",
+      "en": "BAMU University",
+      "mr": "बामू विद्यापीठ",
+      "aliases": [
+        "bamu",
+        "university",
+        "विद्यापीठ",
+        "बामू"
+      ],
+      "lat": 19.905,
+      "lng": 75.3121
+    },
+    {
+      "id": "mgm",
+      "en": "MGM Hospital",
+      "mr": "एमजीएम रुग्णालय",
+      "aliases": [
+        "mgm",
+        "mgm hospital",
+        "एमजीएम"
+      ],
+      "lat": 19.8778,
+      "lng": 75.3519
+    },
+    {
+      "id": "ghati",
+      "en": "Ghati Hospital",
+      "mr": "घाटी रुग्णालय",
+      "aliases": [
+        "ghati",
+        "ghati hospital",
+        "घाटी"
+      ],
+      "lat": 19.889,
+      "lng": 75.322
+    },
+    {
+      "id": "paithan_gate",
+      "en": "Paithan Gate",
+      "mr": "पैठण गेट",
+      "aliases": [
+        "paithan gate",
+        "पैठण गेट"
+      ],
+      "lat": 19.8808,
+      "lng": 75.3292
+    },
+    {
+      "id": "waluj",
+      "en": "Waluj MIDC",
+      "mr": "वाळूज एमआयडीसी",
+      "aliases": [
+        "waluj",
+        "waluj midc",
+        "वाळूज"
+      ],
+      "lat": 19.8317,
+      "lng": 75.2186
+    },
+    {
+      "id": "seven_hills",
+      "en": "Seven Hills",
+      "mr": "सेव्हन हिल्स",
+      "aliases": [
+        "seven hills",
+        "सेव्हन हिल्स"
+      ],
+      "lat": 19.8753,
+      "lng": 75.3519
+    },
+    {
+      "id": "tv_center",
+      "en": "TV Center",
+      "mr": "टीव्ही सेंटर",
+      "aliases": [
+        "tv center",
+        "tv centre",
+        "टीव्ही सेंटर"
+      ],
+      "lat": 19.9028,
+      "lng": 75.3522
+    },
+    {
+      "id": "gulmandi",
+      "en": "Gulmandi",
+      "mr": "गुलमंडी",
+      "aliases": [
+        "gulmandi",
+        "गुलमंडी"
+      ],
+      "lat": 19.885,
+      "lng": 75.3317
+    },
+    {
+      "id": "nirala_bazar",
+      "en": "Nirala Bazar",
+      "mr": "निराला बाजार",
+      "aliases": [
+        "nirala",
+        "nirala bazar",
+        "निराला बाजार"
+      ],
+      "lat": 19.8784,
+      "lng": 75.3262
+    },
+    {
+      "id": "mondha_naka",
+      "en": "Mondha Naka",
+      "mr": "मोंढा नाका",
+      "aliases": [
+        "mondha",
+        "mondha naka",
+        "मोंढा नाका"
+      ],
+      "lat": 19.8796,
+      "lng": 75.3377
+    },
+    {
+      "id": "sutgirni",
+      "en": "Sutgirni Chowk",
+      "mr": "सुतगिरणी चौक",
+      "aliases": [
+        "sutgirni",
+        "sutgirni chowk",
+        "सुतगिरणी"
+      ],
+      "lat": 19.859,
+      "lng": 75.3462
+    },
+    {
+      "id": "chikalthana",
+      "en": "Chikalthana MIDC",
+      "mr": "चिकलठाणा एमआयडीसी",
+      "aliases": [
+        "chikalthana",
+        "चिकलठाणा"
+      ],
+      "lat": 19.884,
+      "lng": 75.3806
+    },
+    {
+      "id": "osmanpura",
+      "en": "Osmanpura",
+      "mr": "उस्मानपुरा",
+      "aliases": [
+        "osmanpura",
+        "उस्मानपुरा"
+      ],
+      "lat": 19.8679,
+      "lng": 75.3274
+    }
   ],
   "routes": [
     {
@@ -16,12 +279,4521 @@
         "rideMin": 35,
         "walkFromStopMin": 5,
         "fareRs": 20,
-        "boardStop": {"en": "Sample Chowk", "mr": "नमुना चौक"},
-        "landmark": {"en": "opposite the medical shop", "mr": "मेडिकल दुकानासमोर"},
-        "alightStop": {"en": "Station stop", "mr": "स्टेशन थांबा"},
+        "boardStop": {
+          "en": "Sample Chowk",
+          "mr": "नमुना चौक"
+        },
+        "landmark": {
+          "en": "opposite the medical shop",
+          "mr": "मेडिकल दुकानासमोर"
+        },
+        "alightStop": {
+          "en": "Station stop",
+          "mr": "स्टेशन थांबा"
+        },
         "label": "TIMETABLE"
       },
-      "auto": {"findMin": 5, "rideMin": 25, "fareRs": 150, "label": "ESTIMATE"}
+      "auto": {
+        "findMin": 5,
+        "rideMin": 25,
+        "fareRs": 150,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "home",
+      "to": "cbs",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 11,
+        "walkFromStopMin": 5,
+        "fareRs": 15,
+        "boardStop": {
+          "en": "Home stop (sample)",
+          "mr": "घर थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Central Bus Stand (CBS) stop (sample)",
+          "mr": "मध्यवर्ती बस स्थानक थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 7,
+        "fareRs": 60,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "home",
+      "to": "cidco",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 25,
+        "walkFromStopMin": 5,
+        "fareRs": 20,
+        "boardStop": {
+          "en": "Home stop (sample)",
+          "mr": "घर थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "CIDCO Bus Stand stop (sample)",
+          "mr": "सिडको बस स्थानक थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 15,
+        "fareRs": 110,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "home",
+      "to": "kranti",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 8,
+        "walkFromStopMin": 5,
+        "fareRs": 10,
+        "boardStop": {
+          "en": "Home stop (sample)",
+          "mr": "घर थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Kranti Chowk stop (sample)",
+          "mr": "क्रांती चौक थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 5,
+        "fareRs": 40,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "home",
+      "to": "mit",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 11,
+        "walkFromStopMin": 5,
+        "fareRs": 15,
+        "boardStop": {
+          "en": "Home stop (sample)",
+          "mr": "घर थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "MIT College stop (sample)",
+          "mr": "एमआयटी कॉलेज थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 7,
+        "fareRs": 70,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "home",
+      "to": "airport",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 43,
+        "walkFromStopMin": 5,
+        "fareRs": 30,
+        "boardStop": {
+          "en": "Home stop (sample)",
+          "mr": "घर थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Airport (IXU) stop (sample)",
+          "mr": "विमानतळ थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 27,
+        "fareRs": 180,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "home",
+      "to": "prozone",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 28,
+        "walkFromStopMin": 5,
+        "fareRs": 20,
+        "boardStop": {
+          "en": "Home stop (sample)",
+          "mr": "घर थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Prozone Mall stop (sample)",
+          "mr": "प्रोझोन मॉल थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 17,
+        "fareRs": 120,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "home",
+      "to": "bibi",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 22,
+        "walkFromStopMin": 5,
+        "fareRs": 20,
+        "boardStop": {
+          "en": "Home stop (sample)",
+          "mr": "घर थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Bibi Ka Maqbara stop (sample)",
+          "mr": "बीबी का मकबरा थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 14,
+        "fareRs": 100,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "home",
+      "to": "bamu",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 26,
+        "walkFromStopMin": 5,
+        "fareRs": 20,
+        "boardStop": {
+          "en": "Home stop (sample)",
+          "mr": "घर थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "BAMU University stop (sample)",
+          "mr": "बामू विद्यापीठ थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 16,
+        "fareRs": 120,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "home",
+      "to": "mgm",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 16,
+        "walkFromStopMin": 5,
+        "fareRs": 15,
+        "boardStop": {
+          "en": "Home stop (sample)",
+          "mr": "घर थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "MGM Hospital stop (sample)",
+          "mr": "एमजीएम रुग्णालय थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 10,
+        "fareRs": 80,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "home",
+      "to": "ghati",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 14,
+        "walkFromStopMin": 5,
+        "fareRs": 15,
+        "boardStop": {
+          "en": "Home stop (sample)",
+          "mr": "घर थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Ghati Hospital stop (sample)",
+          "mr": "घाटी रुग्णालय थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 9,
+        "fareRs": 80,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "home",
+      "to": "paithan_gate",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 8,
+        "walkFromStopMin": 5,
+        "fareRs": 15,
+        "boardStop": {
+          "en": "Home stop (sample)",
+          "mr": "घर थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Paithan Gate stop (sample)",
+          "mr": "पैठण गेट थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 5,
+        "fareRs": 60,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "home",
+      "to": "waluj",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 71,
+        "walkFromStopMin": 5,
+        "fareRs": 40,
+        "boardStop": {
+          "en": "Home stop (sample)",
+          "mr": "घर थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Waluj MIDC stop (sample)",
+          "mr": "वाळूज एमआयडीसी थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 44,
+        "fareRs": 280,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "home",
+      "to": "seven_hills",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 16,
+        "walkFromStopMin": 5,
+        "fareRs": 15,
+        "boardStop": {
+          "en": "Home stop (sample)",
+          "mr": "घर थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Seven Hills stop (sample)",
+          "mr": "सेव्हन हिल्स थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 10,
+        "fareRs": 80,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "home",
+      "to": "tv_center",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 27,
+        "walkFromStopMin": 5,
+        "fareRs": 20,
+        "boardStop": {
+          "en": "Home stop (sample)",
+          "mr": "घर थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "TV Center stop (sample)",
+          "mr": "टीव्ही सेंटर थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 17,
+        "fareRs": 120,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "home",
+      "to": "gulmandi",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 11,
+        "walkFromStopMin": 5,
+        "fareRs": 15,
+        "boardStop": {
+          "en": "Home stop (sample)",
+          "mr": "घर थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Gulmandi stop (sample)",
+          "mr": "गुलमंडी थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 7,
+        "fareRs": 70,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "home",
+      "to": "nirala_bazar",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 8,
+        "walkFromStopMin": 5,
+        "fareRs": 15,
+        "boardStop": {
+          "en": "Home stop (sample)",
+          "mr": "घर थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Nirala Bazar stop (sample)",
+          "mr": "निराला बाजार थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 5,
+        "fareRs": 50,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "home",
+      "to": "mondha_naka",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 10,
+        "walkFromStopMin": 5,
+        "fareRs": 15,
+        "boardStop": {
+          "en": "Home stop (sample)",
+          "mr": "घर थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Mondha Naka stop (sample)",
+          "mr": "मोंढा नाका थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 6,
+        "fareRs": 60,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "home",
+      "to": "sutgirni",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 13,
+        "walkFromStopMin": 5,
+        "fareRs": 15,
+        "boardStop": {
+          "en": "Home stop (sample)",
+          "mr": "घर थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Sutgirni Chowk stop (sample)",
+          "mr": "सुतगिरणी चौक थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 8,
+        "fareRs": 70,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "home",
+      "to": "chikalthana",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 34,
+        "walkFromStopMin": 5,
+        "fareRs": 25,
+        "boardStop": {
+          "en": "Home stop (sample)",
+          "mr": "घर थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Chikalthana MIDC stop (sample)",
+          "mr": "चिकलठाणा एमआयडीसी थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 21,
+        "fareRs": 150,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "home",
+      "to": "osmanpura",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 8,
+        "walkFromStopMin": 5,
+        "fareRs": 10,
+        "boardStop": {
+          "en": "Home stop (sample)",
+          "mr": "घर थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Osmanpura stop (sample)",
+          "mr": "उस्मानपुरा थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 5,
+        "fareRs": 40,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "station",
+      "to": "cbs",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 14,
+        "walkFromStopMin": 5,
+        "fareRs": 15,
+        "boardStop": {
+          "en": "Railway Station stop (sample)",
+          "mr": "रेल्वे स्टेशन थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Central Bus Stand (CBS) stop (sample)",
+          "mr": "मध्यवर्ती बस स्थानक थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 9,
+        "fareRs": 80,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "station",
+      "to": "cidco",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 35,
+        "walkFromStopMin": 5,
+        "fareRs": 25,
+        "boardStop": {
+          "en": "Railway Station stop (sample)",
+          "mr": "रेल्वे स्टेशन थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "CIDCO Bus Stand stop (sample)",
+          "mr": "सिडको बस स्थानक थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 22,
+        "fareRs": 150,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "station",
+      "to": "kranti",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 14,
+        "walkFromStopMin": 5,
+        "fareRs": 15,
+        "boardStop": {
+          "en": "Railway Station stop (sample)",
+          "mr": "रेल्वे स्टेशन थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Kranti Chowk stop (sample)",
+          "mr": "क्रांती चौक थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 9,
+        "fareRs": 70,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "station",
+      "to": "mit",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 9,
+        "walkFromStopMin": 5,
+        "fareRs": 15,
+        "boardStop": {
+          "en": "Railway Station stop (sample)",
+          "mr": "रेल्वे स्टेशन थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "MIT College stop (sample)",
+          "mr": "एमआयटी कॉलेज थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 6,
+        "fareRs": 60,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "station",
+      "to": "airport",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 53,
+        "walkFromStopMin": 5,
+        "fareRs": 35,
+        "boardStop": {
+          "en": "Railway Station stop (sample)",
+          "mr": "रेल्वे स्टेशन थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Airport (IXU) stop (sample)",
+          "mr": "विमानतळ थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 33,
+        "fareRs": 210,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "station",
+      "to": "prozone",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 39,
+        "walkFromStopMin": 5,
+        "fareRs": 25,
+        "boardStop": {
+          "en": "Railway Station stop (sample)",
+          "mr": "रेल्वे स्टेशन थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Prozone Mall stop (sample)",
+          "mr": "प्रोझोन मॉल थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 24,
+        "fareRs": 160,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "station",
+      "to": "bibi",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 28,
+        "walkFromStopMin": 5,
+        "fareRs": 20,
+        "boardStop": {
+          "en": "Railway Station stop (sample)",
+          "mr": "रेल्वे स्टेशन थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Bibi Ka Maqbara stop (sample)",
+          "mr": "बीबी का मकबरा थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 17,
+        "fareRs": 120,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "station",
+      "to": "bamu",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 29,
+        "walkFromStopMin": 5,
+        "fareRs": 25,
+        "boardStop": {
+          "en": "Railway Station stop (sample)",
+          "mr": "रेल्वे स्टेशन थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "BAMU University stop (sample)",
+          "mr": "बामू विद्यापीठ थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 18,
+        "fareRs": 130,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "station",
+      "to": "mgm",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 27,
+        "walkFromStopMin": 5,
+        "fareRs": 20,
+        "boardStop": {
+          "en": "Railway Station stop (sample)",
+          "mr": "रेल्वे स्टेशन थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "MGM Hospital stop (sample)",
+          "mr": "एमजीएम रुग्णालय थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 17,
+        "fareRs": 120,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "station",
+      "to": "ghati",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 20,
+        "walkFromStopMin": 5,
+        "fareRs": 20,
+        "boardStop": {
+          "en": "Railway Station stop (sample)",
+          "mr": "रेल्वे स्टेशन थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Ghati Hospital stop (sample)",
+          "mr": "घाटी रुग्णालय थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 12,
+        "fareRs": 100,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "station",
+      "to": "paithan_gate",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 17,
+        "walkFromStopMin": 5,
+        "fareRs": 20,
+        "boardStop": {
+          "en": "Railway Station stop (sample)",
+          "mr": "रेल्वे स्टेशन थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Paithan Gate stop (sample)",
+          "mr": "पैठण गेट थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 11,
+        "fareRs": 90,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "station",
+      "to": "waluj",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 60,
+        "walkFromStopMin": 5,
+        "fareRs": 35,
+        "boardStop": {
+          "en": "Railway Station stop (sample)",
+          "mr": "रेल्वे स्टेशन थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Waluj MIDC stop (sample)",
+          "mr": "वाळूज एमआयडीसी थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 37,
+        "fareRs": 240,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "station",
+      "to": "seven_hills",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 27,
+        "walkFromStopMin": 5,
+        "fareRs": 20,
+        "boardStop": {
+          "en": "Railway Station stop (sample)",
+          "mr": "रेल्वे स्टेशन थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Seven Hills stop (sample)",
+          "mr": "सेव्हन हिल्स थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 17,
+        "fareRs": 120,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "station",
+      "to": "tv_center",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 37,
+        "walkFromStopMin": 5,
+        "fareRs": 25,
+        "boardStop": {
+          "en": "Railway Station stop (sample)",
+          "mr": "रेल्वे स्टेशन थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "TV Center stop (sample)",
+          "mr": "टीव्ही सेंटर थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 23,
+        "fareRs": 160,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "station",
+      "to": "gulmandi",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 21,
+        "walkFromStopMin": 5,
+        "fareRs": 20,
+        "boardStop": {
+          "en": "Railway Station stop (sample)",
+          "mr": "रेल्वे स्टेशन थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Gulmandi stop (sample)",
+          "mr": "गुलमंडी थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 13,
+        "fareRs": 100,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "station",
+      "to": "nirala_bazar",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 15,
+        "walkFromStopMin": 5,
+        "fareRs": 15,
+        "boardStop": {
+          "en": "Railway Station stop (sample)",
+          "mr": "रेल्वे स्टेशन थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Nirala Bazar stop (sample)",
+          "mr": "निराला बाजार थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 9,
+        "fareRs": 80,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "station",
+      "to": "mondha_naka",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 21,
+        "walkFromStopMin": 5,
+        "fareRs": 20,
+        "boardStop": {
+          "en": "Railway Station stop (sample)",
+          "mr": "रेल्वे स्टेशन थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Mondha Naka stop (sample)",
+          "mr": "मोंढा नाका थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 13,
+        "fareRs": 100,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "station",
+      "to": "sutgirni",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 21,
+        "walkFromStopMin": 5,
+        "fareRs": 20,
+        "boardStop": {
+          "en": "Railway Station stop (sample)",
+          "mr": "रेल्वे स्टेशन थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Sutgirni Chowk stop (sample)",
+          "mr": "सुतगिरणी चौक थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 13,
+        "fareRs": 100,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "station",
+      "to": "chikalthana",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 45,
+        "walkFromStopMin": 5,
+        "fareRs": 30,
+        "boardStop": {
+          "en": "Railway Station stop (sample)",
+          "mr": "रेल्वे स्टेशन थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Chikalthana MIDC stop (sample)",
+          "mr": "चिकलठाणा एमआयडीसी थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 28,
+        "fareRs": 190,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "station",
+      "to": "osmanpura",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 11,
+        "walkFromStopMin": 5,
+        "fareRs": 15,
+        "boardStop": {
+          "en": "Railway Station stop (sample)",
+          "mr": "रेल्वे स्टेशन थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Osmanpura stop (sample)",
+          "mr": "उस्मानपुरा थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 7,
+        "fareRs": 60,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "cbs",
+      "to": "home",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 11,
+        "walkFromStopMin": 5,
+        "fareRs": 15,
+        "boardStop": {
+          "en": "Central Bus Stand (CBS) stop (sample)",
+          "mr": "मध्यवर्ती बस स्थानक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Home stop (sample)",
+          "mr": "घर थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 7,
+        "fareRs": 60,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "cbs",
+      "to": "station",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 14,
+        "walkFromStopMin": 5,
+        "fareRs": 15,
+        "boardStop": {
+          "en": "Central Bus Stand (CBS) stop (sample)",
+          "mr": "मध्यवर्ती बस स्थानक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Railway Station stop (sample)",
+          "mr": "रेल्वे स्टेशन थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 9,
+        "fareRs": 80,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "cbs",
+      "to": "cidco",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 31,
+        "walkFromStopMin": 5,
+        "fareRs": 25,
+        "boardStop": {
+          "en": "Central Bus Stand (CBS) stop (sample)",
+          "mr": "मध्यवर्ती बस स्थानक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "CIDCO Bus Stand stop (sample)",
+          "mr": "सिडको बस स्थानक थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 19,
+        "fareRs": 130,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "cbs",
+      "to": "kranti",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 9,
+        "walkFromStopMin": 5,
+        "fareRs": 15,
+        "boardStop": {
+          "en": "Central Bus Stand (CBS) stop (sample)",
+          "mr": "मध्यवर्ती बस स्थानक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Kranti Chowk stop (sample)",
+          "mr": "क्रांती चौक थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 5,
+        "fareRs": 60,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "cbs",
+      "to": "mit",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 20,
+        "walkFromStopMin": 5,
+        "fareRs": 20,
+        "boardStop": {
+          "en": "Central Bus Stand (CBS) stop (sample)",
+          "mr": "मध्यवर्ती बस स्थानक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "MIT College stop (sample)",
+          "mr": "एमआयटी कॉलेज थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 12,
+        "fareRs": 100,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "cbs",
+      "to": "airport",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 51,
+        "walkFromStopMin": 5,
+        "fareRs": 35,
+        "boardStop": {
+          "en": "Central Bus Stand (CBS) stop (sample)",
+          "mr": "मध्यवर्ती बस स्थानक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Airport (IXU) stop (sample)",
+          "mr": "विमानतळ थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 32,
+        "fareRs": 210,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "cbs",
+      "to": "prozone",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 34,
+        "walkFromStopMin": 5,
+        "fareRs": 25,
+        "boardStop": {
+          "en": "Central Bus Stand (CBS) stop (sample)",
+          "mr": "मध्यवर्ती बस स्थानक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Prozone Mall stop (sample)",
+          "mr": "प्रोझोन मॉल थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 21,
+        "fareRs": 150,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "cbs",
+      "to": "bibi",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 13,
+        "walkFromStopMin": 5,
+        "fareRs": 15,
+        "boardStop": {
+          "en": "Central Bus Stand (CBS) stop (sample)",
+          "mr": "मध्यवर्ती बस स्थानक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Bibi Ka Maqbara stop (sample)",
+          "mr": "बीबी का मकबरा थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 8,
+        "fareRs": 70,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "cbs",
+      "to": "bamu",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 16,
+        "walkFromStopMin": 5,
+        "fareRs": 15,
+        "boardStop": {
+          "en": "Central Bus Stand (CBS) stop (sample)",
+          "mr": "मध्यवर्ती बस स्थानक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "BAMU University stop (sample)",
+          "mr": "बामू विद्यापीठ थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 10,
+        "fareRs": 80,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "cbs",
+      "to": "mgm",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 22,
+        "walkFromStopMin": 5,
+        "fareRs": 20,
+        "boardStop": {
+          "en": "Central Bus Stand (CBS) stop (sample)",
+          "mr": "मध्यवर्ती बस स्थानक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "MGM Hospital stop (sample)",
+          "mr": "एमजीएम रुग्णालय थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 13,
+        "fareRs": 100,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "cbs",
+      "to": "ghati",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 8,
+        "walkFromStopMin": 5,
+        "fareRs": 15,
+        "boardStop": {
+          "en": "Central Bus Stand (CBS) stop (sample)",
+          "mr": "मध्यवर्ती बस स्थानक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Ghati Hospital stop (sample)",
+          "mr": "घाटी रुग्णालय थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 5,
+        "fareRs": 50,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "cbs",
+      "to": "paithan_gate",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 8,
+        "walkFromStopMin": 5,
+        "fareRs": 15,
+        "boardStop": {
+          "en": "Central Bus Stand (CBS) stop (sample)",
+          "mr": "मध्यवर्ती बस स्थानक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Paithan Gate stop (sample)",
+          "mr": "पैठण गेट थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 5,
+        "fareRs": 50,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "cbs",
+      "to": "waluj",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 68,
+        "walkFromStopMin": 5,
+        "fareRs": 40,
+        "boardStop": {
+          "en": "Central Bus Stand (CBS) stop (sample)",
+          "mr": "मध्यवर्ती बस स्थानक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Waluj MIDC stop (sample)",
+          "mr": "वाळूज एमआयडीसी थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 42,
+        "fareRs": 270,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "cbs",
+      "to": "seven_hills",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 22,
+        "walkFromStopMin": 5,
+        "fareRs": 20,
+        "boardStop": {
+          "en": "Central Bus Stand (CBS) stop (sample)",
+          "mr": "मध्यवर्ती बस स्थानक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Seven Hills stop (sample)",
+          "mr": "सेव्हन हिल्स थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 14,
+        "fareRs": 100,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "cbs",
+      "to": "tv_center",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 26,
+        "walkFromStopMin": 5,
+        "fareRs": 20,
+        "boardStop": {
+          "en": "Central Bus Stand (CBS) stop (sample)",
+          "mr": "मध्यवर्ती बस स्थानक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "TV Center stop (sample)",
+          "mr": "टीव्ही सेंटर थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 16,
+        "fareRs": 120,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "cbs",
+      "to": "gulmandi",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 9,
+        "walkFromStopMin": 5,
+        "fareRs": 15,
+        "boardStop": {
+          "en": "Central Bus Stand (CBS) stop (sample)",
+          "mr": "मध्यवर्ती बस स्थानक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Gulmandi stop (sample)",
+          "mr": "गुलमंडी थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 6,
+        "fareRs": 60,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "cbs",
+      "to": "nirala_bazar",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 8,
+        "walkFromStopMin": 5,
+        "fareRs": 15,
+        "boardStop": {
+          "en": "Central Bus Stand (CBS) stop (sample)",
+          "mr": "मध्यवर्ती बस स्थानक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Nirala Bazar stop (sample)",
+          "mr": "निराला बाजार थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 5,
+        "fareRs": 50,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "cbs",
+      "to": "mondha_naka",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 13,
+        "walkFromStopMin": 5,
+        "fareRs": 15,
+        "boardStop": {
+          "en": "Central Bus Stand (CBS) stop (sample)",
+          "mr": "मध्यवर्ती बस स्थानक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Mondha Naka stop (sample)",
+          "mr": "मोंढा नाका थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 8,
+        "fareRs": 70,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "cbs",
+      "to": "sutgirni",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 23,
+        "walkFromStopMin": 5,
+        "fareRs": 20,
+        "boardStop": {
+          "en": "Central Bus Stand (CBS) stop (sample)",
+          "mr": "मध्यवर्ती बस स्थानक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Sutgirni Chowk stop (sample)",
+          "mr": "सुतगिरणी चौक थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 14,
+        "fareRs": 110,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "cbs",
+      "to": "chikalthana",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 39,
+        "walkFromStopMin": 5,
+        "fareRs": 25,
+        "boardStop": {
+          "en": "Central Bus Stand (CBS) stop (sample)",
+          "mr": "मध्यवर्ती बस स्थानक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Chikalthana MIDC stop (sample)",
+          "mr": "चिकलठाणा एमआयडीसी थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 24,
+        "fareRs": 160,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "cbs",
+      "to": "osmanpura",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 11,
+        "walkFromStopMin": 5,
+        "fareRs": 15,
+        "boardStop": {
+          "en": "Central Bus Stand (CBS) stop (sample)",
+          "mr": "मध्यवर्ती बस स्थानक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Osmanpura stop (sample)",
+          "mr": "उस्मानपुरा थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 7,
+        "fareRs": 60,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "cidco",
+      "to": "home",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 25,
+        "walkFromStopMin": 5,
+        "fareRs": 20,
+        "boardStop": {
+          "en": "CIDCO Bus Stand stop (sample)",
+          "mr": "सिडको बस स्थानक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Home stop (sample)",
+          "mr": "घर थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 15,
+        "fareRs": 110,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "cidco",
+      "to": "station",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 35,
+        "walkFromStopMin": 5,
+        "fareRs": 25,
+        "boardStop": {
+          "en": "CIDCO Bus Stand stop (sample)",
+          "mr": "सिडको बस स्थानक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Railway Station stop (sample)",
+          "mr": "रेल्वे स्टेशन थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 22,
+        "fareRs": 150,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "cidco",
+      "to": "cbs",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 31,
+        "walkFromStopMin": 5,
+        "fareRs": 25,
+        "boardStop": {
+          "en": "CIDCO Bus Stand stop (sample)",
+          "mr": "सिडको बस स्थानक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Central Bus Stand (CBS) stop (sample)",
+          "mr": "मध्यवर्ती बस स्थानक थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 19,
+        "fareRs": 130,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "cidco",
+      "to": "kranti",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 23,
+        "walkFromStopMin": 5,
+        "fareRs": 20,
+        "boardStop": {
+          "en": "CIDCO Bus Stand stop (sample)",
+          "mr": "सिडको बस स्थानक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Kranti Chowk stop (sample)",
+          "mr": "क्रांती चौक थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 15,
+        "fareRs": 110,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "cidco",
+      "to": "mit",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 31,
+        "walkFromStopMin": 5,
+        "fareRs": 25,
+        "boardStop": {
+          "en": "CIDCO Bus Stand stop (sample)",
+          "mr": "सिडको बस स्थानक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "MIT College stop (sample)",
+          "mr": "एमआयटी कॉलेज थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 19,
+        "fareRs": 140,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "cidco",
+      "to": "airport",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 21,
+        "walkFromStopMin": 5,
+        "fareRs": 20,
+        "boardStop": {
+          "en": "CIDCO Bus Stand stop (sample)",
+          "mr": "सिडको बस स्थानक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Airport (IXU) stop (sample)",
+          "mr": "विमानतळ थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 13,
+        "fareRs": 100,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "cidco",
+      "to": "prozone",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 8,
+        "walkFromStopMin": 5,
+        "fareRs": 10,
+        "boardStop": {
+          "en": "CIDCO Bus Stand stop (sample)",
+          "mr": "सिडको बस स्थानक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Prozone Mall stop (sample)",
+          "mr": "प्रोझोन मॉल थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 5,
+        "fareRs": 40,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "cidco",
+      "to": "bibi",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 33,
+        "walkFromStopMin": 5,
+        "fareRs": 25,
+        "boardStop": {
+          "en": "CIDCO Bus Stand stop (sample)",
+          "mr": "सिडको बस स्थानक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Bibi Ka Maqbara stop (sample)",
+          "mr": "बीबी का मकबरा थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 21,
+        "fareRs": 140,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "cidco",
+      "to": "bamu",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 39,
+        "walkFromStopMin": 5,
+        "fareRs": 25,
+        "boardStop": {
+          "en": "CIDCO Bus Stand stop (sample)",
+          "mr": "सिडको बस स्थानक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "BAMU University stop (sample)",
+          "mr": "बामू विद्यापीठ थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 24,
+        "fareRs": 160,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "cidco",
+      "to": "mgm",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 9,
+        "walkFromStopMin": 5,
+        "fareRs": 15,
+        "boardStop": {
+          "en": "CIDCO Bus Stand stop (sample)",
+          "mr": "सिडको बस स्थानक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "MGM Hospital stop (sample)",
+          "mr": "एमजीएम रुग्णालय थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 6,
+        "fareRs": 60,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "cidco",
+      "to": "ghati",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 29,
+        "walkFromStopMin": 5,
+        "fareRs": 25,
+        "boardStop": {
+          "en": "CIDCO Bus Stand stop (sample)",
+          "mr": "सिडको बस स्थानक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Ghati Hospital stop (sample)",
+          "mr": "घाटी रुग्णालय थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 18,
+        "fareRs": 130,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "cidco",
+      "to": "paithan_gate",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 23,
+        "walkFromStopMin": 5,
+        "fareRs": 20,
+        "boardStop": {
+          "en": "CIDCO Bus Stand stop (sample)",
+          "mr": "सिडको बस स्थानक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Paithan Gate stop (sample)",
+          "mr": "पैठण गेट थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 15,
+        "fareRs": 110,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "cidco",
+      "to": "waluj",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 95,
+        "walkFromStopMin": 5,
+        "fareRs": 50,
+        "boardStop": {
+          "en": "CIDCO Bus Stand stop (sample)",
+          "mr": "सिडको बस स्थानक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Waluj MIDC stop (sample)",
+          "mr": "वाळूज एमआयडीसी थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 59,
+        "fareRs": 360,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "cidco",
+      "to": "seven_hills",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 9,
+        "walkFromStopMin": 5,
+        "fareRs": 15,
+        "boardStop": {
+          "en": "CIDCO Bus Stand stop (sample)",
+          "mr": "सिडको बस स्थानक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Seven Hills stop (sample)",
+          "mr": "सेव्हन हिल्स थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 6,
+        "fareRs": 60,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "cidco",
+      "to": "tv_center",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 20,
+        "walkFromStopMin": 5,
+        "fareRs": 20,
+        "boardStop": {
+          "en": "CIDCO Bus Stand stop (sample)",
+          "mr": "सिडको बस स्थानक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "TV Center stop (sample)",
+          "mr": "टीव्ही सेंटर थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 13,
+        "fareRs": 100,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "cidco",
+      "to": "gulmandi",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 23,
+        "walkFromStopMin": 5,
+        "fareRs": 20,
+        "boardStop": {
+          "en": "CIDCO Bus Stand stop (sample)",
+          "mr": "सिडको बस स्थानक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Gulmandi stop (sample)",
+          "mr": "गुलमंडी थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 14,
+        "fareRs": 110,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "cidco",
+      "to": "nirala_bazar",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 25,
+        "walkFromStopMin": 5,
+        "fareRs": 20,
+        "boardStop": {
+          "en": "CIDCO Bus Stand stop (sample)",
+          "mr": "सिडको बस स्थानक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Nirala Bazar stop (sample)",
+          "mr": "निराला बाजार थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 16,
+        "fareRs": 110,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "cidco",
+      "to": "mondha_naka",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 18,
+        "walkFromStopMin": 5,
+        "fareRs": 20,
+        "boardStop": {
+          "en": "CIDCO Bus Stand stop (sample)",
+          "mr": "सिडको बस स्थानक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Mondha Naka stop (sample)",
+          "mr": "मोंढा नाका थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 11,
+        "fareRs": 90,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "cidco",
+      "to": "sutgirni",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 16,
+        "walkFromStopMin": 5,
+        "fareRs": 15,
+        "boardStop": {
+          "en": "CIDCO Bus Stand stop (sample)",
+          "mr": "सिडको बस स्थानक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Sutgirni Chowk stop (sample)",
+          "mr": "सुतगिरणी चौक थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 10,
+        "fareRs": 80,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "cidco",
+      "to": "chikalthana",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 10,
+        "walkFromStopMin": 5,
+        "fareRs": 15,
+        "boardStop": {
+          "en": "CIDCO Bus Stand stop (sample)",
+          "mr": "सिडको बस स्थानक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Chikalthana MIDC stop (sample)",
+          "mr": "चिकलठाणा एमआयडीसी थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 6,
+        "fareRs": 60,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "cidco",
+      "to": "osmanpura",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 25,
+        "walkFromStopMin": 5,
+        "fareRs": 20,
+        "boardStop": {
+          "en": "CIDCO Bus Stand stop (sample)",
+          "mr": "सिडको बस स्थानक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Osmanpura stop (sample)",
+          "mr": "उस्मानपुरा थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 15,
+        "fareRs": 110,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "kranti",
+      "to": "home",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 8,
+        "walkFromStopMin": 5,
+        "fareRs": 10,
+        "boardStop": {
+          "en": "Kranti Chowk stop (sample)",
+          "mr": "क्रांती चौक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Home stop (sample)",
+          "mr": "घर थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 5,
+        "fareRs": 40,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "kranti",
+      "to": "station",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 14,
+        "walkFromStopMin": 5,
+        "fareRs": 15,
+        "boardStop": {
+          "en": "Kranti Chowk stop (sample)",
+          "mr": "क्रांती चौक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Railway Station stop (sample)",
+          "mr": "रेल्वे स्टेशन थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 9,
+        "fareRs": 70,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "kranti",
+      "to": "cbs",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 9,
+        "walkFromStopMin": 5,
+        "fareRs": 15,
+        "boardStop": {
+          "en": "Kranti Chowk stop (sample)",
+          "mr": "क्रांती चौक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Central Bus Stand (CBS) stop (sample)",
+          "mr": "मध्यवर्ती बस स्थानक थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 5,
+        "fareRs": 60,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "kranti",
+      "to": "cidco",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 23,
+        "walkFromStopMin": 5,
+        "fareRs": 20,
+        "boardStop": {
+          "en": "Kranti Chowk stop (sample)",
+          "mr": "क्रांती चौक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "CIDCO Bus Stand stop (sample)",
+          "mr": "सिडको बस स्थानक थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 15,
+        "fareRs": 110,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "kranti",
+      "to": "mit",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 15,
+        "walkFromStopMin": 5,
+        "fareRs": 15,
+        "boardStop": {
+          "en": "Kranti Chowk stop (sample)",
+          "mr": "क्रांती चौक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "MIT College stop (sample)",
+          "mr": "एमआयटी कॉलेज थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 9,
+        "fareRs": 80,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "kranti",
+      "to": "airport",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 43,
+        "walkFromStopMin": 5,
+        "fareRs": 30,
+        "boardStop": {
+          "en": "Kranti Chowk stop (sample)",
+          "mr": "क्रांती चौक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Airport (IXU) stop (sample)",
+          "mr": "विमानतळ थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 27,
+        "fareRs": 180,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "kranti",
+      "to": "prozone",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 27,
+        "walkFromStopMin": 5,
+        "fareRs": 20,
+        "boardStop": {
+          "en": "Kranti Chowk stop (sample)",
+          "mr": "क्रांती चौक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Prozone Mall stop (sample)",
+          "mr": "प्रोझोन मॉल थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 17,
+        "fareRs": 120,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "kranti",
+      "to": "bibi",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 19,
+        "walkFromStopMin": 5,
+        "fareRs": 20,
+        "boardStop": {
+          "en": "Kranti Chowk stop (sample)",
+          "mr": "क्रांती चौक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Bibi Ka Maqbara stop (sample)",
+          "mr": "बीबी का मकबरा थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 12,
+        "fareRs": 90,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "kranti",
+      "to": "bamu",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 23,
+        "walkFromStopMin": 5,
+        "fareRs": 20,
+        "boardStop": {
+          "en": "Kranti Chowk stop (sample)",
+          "mr": "क्रांती चौक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "BAMU University stop (sample)",
+          "mr": "बामू विद्यापीठ थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 14,
+        "fareRs": 110,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "kranti",
+      "to": "mgm",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 15,
+        "walkFromStopMin": 5,
+        "fareRs": 15,
+        "boardStop": {
+          "en": "Kranti Chowk stop (sample)",
+          "mr": "क्रांती चौक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "MGM Hospital stop (sample)",
+          "mr": "एमजीएम रुग्णालय थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 9,
+        "fareRs": 80,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "kranti",
+      "to": "ghati",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 11,
+        "walkFromStopMin": 5,
+        "fareRs": 15,
+        "boardStop": {
+          "en": "Kranti Chowk stop (sample)",
+          "mr": "क्रांती चौक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Ghati Hospital stop (sample)",
+          "mr": "घाटी रुग्णालय थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 7,
+        "fareRs": 60,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "kranti",
+      "to": "paithan_gate",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 8,
+        "walkFromStopMin": 5,
+        "fareRs": 10,
+        "boardStop": {
+          "en": "Kranti Chowk stop (sample)",
+          "mr": "क्रांती चौक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Paithan Gate stop (sample)",
+          "mr": "पैठण गेट थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 5,
+        "fareRs": 40,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "kranti",
+      "to": "waluj",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 73,
+        "walkFromStopMin": 5,
+        "fareRs": 40,
+        "boardStop": {
+          "en": "Kranti Chowk stop (sample)",
+          "mr": "क्रांती चौक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Waluj MIDC stop (sample)",
+          "mr": "वाळूज एमआयडीसी थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 45,
+        "fareRs": 280,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "kranti",
+      "to": "seven_hills",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 14,
+        "walkFromStopMin": 5,
+        "fareRs": 15,
+        "boardStop": {
+          "en": "Kranti Chowk stop (sample)",
+          "mr": "क्रांती चौक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Seven Hills stop (sample)",
+          "mr": "सेव्हन हिल्स थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 9,
+        "fareRs": 80,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "kranti",
+      "to": "tv_center",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 24,
+        "walkFromStopMin": 5,
+        "fareRs": 20,
+        "boardStop": {
+          "en": "Kranti Chowk stop (sample)",
+          "mr": "क्रांती चौक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "TV Center stop (sample)",
+          "mr": "टीव्ही सेंटर थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 15,
+        "fareRs": 110,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "kranti",
+      "to": "gulmandi",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 8,
+        "walkFromStopMin": 5,
+        "fareRs": 15,
+        "boardStop": {
+          "en": "Kranti Chowk stop (sample)",
+          "mr": "क्रांती चौक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Gulmandi stop (sample)",
+          "mr": "गुलमंडी थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 5,
+        "fareRs": 50,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "kranti",
+      "to": "nirala_bazar",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 8,
+        "walkFromStopMin": 5,
+        "fareRs": 10,
+        "boardStop": {
+          "en": "Kranti Chowk stop (sample)",
+          "mr": "क्रांती चौक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Nirala Bazar stop (sample)",
+          "mr": "निराला बाजार थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 5,
+        "fareRs": 40,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "kranti",
+      "to": "mondha_naka",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 8,
+        "walkFromStopMin": 5,
+        "fareRs": 15,
+        "boardStop": {
+          "en": "Kranti Chowk stop (sample)",
+          "mr": "क्रांती चौक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Mondha Naka stop (sample)",
+          "mr": "मोंढा नाका थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 5,
+        "fareRs": 50,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "kranti",
+      "to": "sutgirni",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 14,
+        "walkFromStopMin": 5,
+        "fareRs": 15,
+        "boardStop": {
+          "en": "Kranti Chowk stop (sample)",
+          "mr": "क्रांती चौक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Sutgirni Chowk stop (sample)",
+          "mr": "सुतगिरणी चौक थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 9,
+        "fareRs": 80,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "kranti",
+      "to": "chikalthana",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 33,
+        "walkFromStopMin": 5,
+        "fareRs": 25,
+        "boardStop": {
+          "en": "Kranti Chowk stop (sample)",
+          "mr": "क्रांती चौक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Chikalthana MIDC stop (sample)",
+          "mr": "चिकलठाणा एमआयडीसी थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 20,
+        "fareRs": 140,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "kranti",
+      "to": "osmanpura",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 8,
+        "walkFromStopMin": 5,
+        "fareRs": 10,
+        "boardStop": {
+          "en": "Kranti Chowk stop (sample)",
+          "mr": "क्रांती चौक थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Osmanpura stop (sample)",
+          "mr": "उस्मानपुरा थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 5,
+        "fareRs": 40,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "mit",
+      "to": "home",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 11,
+        "walkFromStopMin": 5,
+        "fareRs": 15,
+        "boardStop": {
+          "en": "MIT College stop (sample)",
+          "mr": "एमआयटी कॉलेज थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Home stop (sample)",
+          "mr": "घर थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 7,
+        "fareRs": 70,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "mit",
+      "to": "station",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 9,
+        "walkFromStopMin": 5,
+        "fareRs": 15,
+        "boardStop": {
+          "en": "MIT College stop (sample)",
+          "mr": "एमआयटी कॉलेज थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Railway Station stop (sample)",
+          "mr": "रेल्वे स्टेशन थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 6,
+        "fareRs": 60,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "mit",
+      "to": "cbs",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 20,
+        "walkFromStopMin": 5,
+        "fareRs": 20,
+        "boardStop": {
+          "en": "MIT College stop (sample)",
+          "mr": "एमआयटी कॉलेज थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Central Bus Stand (CBS) stop (sample)",
+          "mr": "मध्यवर्ती बस स्थानक थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 12,
+        "fareRs": 100,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "mit",
+      "to": "cidco",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 31,
+        "walkFromStopMin": 5,
+        "fareRs": 25,
+        "boardStop": {
+          "en": "MIT College stop (sample)",
+          "mr": "एमआयटी कॉलेज थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "CIDCO Bus Stand stop (sample)",
+          "mr": "सिडको बस स्थानक थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 19,
+        "fareRs": 140,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "mit",
+      "to": "kranti",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 15,
+        "walkFromStopMin": 5,
+        "fareRs": 15,
+        "boardStop": {
+          "en": "MIT College stop (sample)",
+          "mr": "एमआयटी कॉलेज थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Kranti Chowk stop (sample)",
+          "mr": "क्रांती चौक थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 9,
+        "fareRs": 80,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "mit",
+      "to": "airport",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 46,
+        "walkFromStopMin": 5,
+        "fareRs": 30,
+        "boardStop": {
+          "en": "MIT College stop (sample)",
+          "mr": "एमआयटी कॉलेज थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Airport (IXU) stop (sample)",
+          "mr": "विमानतळ थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 29,
+        "fareRs": 190,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "mit",
+      "to": "prozone",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 34,
+        "walkFromStopMin": 5,
+        "fareRs": 25,
+        "boardStop": {
+          "en": "MIT College stop (sample)",
+          "mr": "एमआयटी कॉलेज थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Prozone Mall stop (sample)",
+          "mr": "प्रोझोन मॉल थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 21,
+        "fareRs": 150,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "mit",
+      "to": "bibi",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 33,
+        "walkFromStopMin": 5,
+        "fareRs": 25,
+        "boardStop": {
+          "en": "MIT College stop (sample)",
+          "mr": "एमआयटी कॉलेज थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Bibi Ka Maqbara stop (sample)",
+          "mr": "बीबी का मकबरा थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 21,
+        "fareRs": 140,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "mit",
+      "to": "bamu",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 36,
+        "walkFromStopMin": 5,
+        "fareRs": 25,
+        "boardStop": {
+          "en": "MIT College stop (sample)",
+          "mr": "एमआयटी कॉलेज थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "BAMU University stop (sample)",
+          "mr": "बामू विद्यापीठ थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 22,
+        "fareRs": 150,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "mit",
+      "to": "mgm",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 25,
+        "walkFromStopMin": 5,
+        "fareRs": 20,
+        "boardStop": {
+          "en": "MIT College stop (sample)",
+          "mr": "एमआयटी कॉलेज थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "MGM Hospital stop (sample)",
+          "mr": "एमजीएम रुग्णालय थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 15,
+        "fareRs": 110,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "mit",
+      "to": "ghati",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 25,
+        "walkFromStopMin": 5,
+        "fareRs": 20,
+        "boardStop": {
+          "en": "MIT College stop (sample)",
+          "mr": "एमआयटी कॉलेज थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Ghati Hospital stop (sample)",
+          "mr": "घाटी रुग्णालय थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 16,
+        "fareRs": 110,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "mit",
+      "to": "paithan_gate",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 20,
+        "walkFromStopMin": 5,
+        "fareRs": 20,
+        "boardStop": {
+          "en": "MIT College stop (sample)",
+          "mr": "एमआयटी कॉलेज थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Paithan Gate stop (sample)",
+          "mr": "पैठण गेट थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 12,
+        "fareRs": 100,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "mit",
+      "to": "waluj",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 65,
+        "walkFromStopMin": 5,
+        "fareRs": 40,
+        "boardStop": {
+          "en": "MIT College stop (sample)",
+          "mr": "एमआयटी कॉलेज थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Waluj MIDC stop (sample)",
+          "mr": "वाळूज एमआयडीसी थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 41,
+        "fareRs": 260,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "mit",
+      "to": "seven_hills",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 24,
+        "walkFromStopMin": 5,
+        "fareRs": 20,
+        "boardStop": {
+          "en": "MIT College stop (sample)",
+          "mr": "एमआयटी कॉलेज थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Seven Hills stop (sample)",
+          "mr": "सेव्हन हिल्स थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 15,
+        "fareRs": 110,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "mit",
+      "to": "tv_center",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 38,
+        "walkFromStopMin": 5,
+        "fareRs": 25,
+        "boardStop": {
+          "en": "MIT College stop (sample)",
+          "mr": "एमआयटी कॉलेज थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "TV Center stop (sample)",
+          "mr": "टीव्ही सेंटर थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 24,
+        "fareRs": 160,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "mit",
+      "to": "gulmandi",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 23,
+        "walkFromStopMin": 5,
+        "fareRs": 20,
+        "boardStop": {
+          "en": "MIT College stop (sample)",
+          "mr": "एमआयटी कॉलेज थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Gulmandi stop (sample)",
+          "mr": "गुलमंडी थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 14,
+        "fareRs": 110,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "mit",
+      "to": "nirala_bazar",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 18,
+        "walkFromStopMin": 5,
+        "fareRs": 20,
+        "boardStop": {
+          "en": "MIT College stop (sample)",
+          "mr": "एमआयटी कॉलेज थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Nirala Bazar stop (sample)",
+          "mr": "निराला बाजार थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 11,
+        "fareRs": 90,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "mit",
+      "to": "mondha_naka",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 21,
+        "walkFromStopMin": 5,
+        "fareRs": 20,
+        "boardStop": {
+          "en": "MIT College stop (sample)",
+          "mr": "एमआयटी कॉलेज थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Mondha Naka stop (sample)",
+          "mr": "मोंढा नाका थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 13,
+        "fareRs": 100,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "mit",
+      "to": "sutgirni",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 15,
+        "walkFromStopMin": 5,
+        "fareRs": 15,
+        "boardStop": {
+          "en": "MIT College stop (sample)",
+          "mr": "एमआयटी कॉलेज थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Sutgirni Chowk stop (sample)",
+          "mr": "सुतगिरणी चौक थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 9,
+        "fareRs": 80,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "mit",
+      "to": "chikalthana",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 41,
+        "walkFromStopMin": 5,
+        "fareRs": 30,
+        "boardStop": {
+          "en": "MIT College stop (sample)",
+          "mr": "एमआयटी कॉलेज थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Chikalthana MIDC stop (sample)",
+          "mr": "चिकलठाणा एमआयडीसी थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 26,
+        "fareRs": 170,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "mit",
+      "to": "osmanpura",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 11,
+        "walkFromStopMin": 5,
+        "fareRs": 15,
+        "boardStop": {
+          "en": "MIT College stop (sample)",
+          "mr": "एमआयटी कॉलेज थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Osmanpura stop (sample)",
+          "mr": "उस्मानपुरा थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 7,
+        "fareRs": 70,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "osmanpura",
+      "to": "home",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 8,
+        "walkFromStopMin": 5,
+        "fareRs": 10,
+        "boardStop": {
+          "en": "Osmanpura stop (sample)",
+          "mr": "उस्मानपुरा थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Home stop (sample)",
+          "mr": "घर थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 5,
+        "fareRs": 40,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "osmanpura",
+      "to": "station",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 11,
+        "walkFromStopMin": 5,
+        "fareRs": 15,
+        "boardStop": {
+          "en": "Osmanpura stop (sample)",
+          "mr": "उस्मानपुरा थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Railway Station stop (sample)",
+          "mr": "रेल्वे स्टेशन थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 7,
+        "fareRs": 60,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "osmanpura",
+      "to": "cbs",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 11,
+        "walkFromStopMin": 5,
+        "fareRs": 15,
+        "boardStop": {
+          "en": "Osmanpura stop (sample)",
+          "mr": "उस्मानपुरा थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Central Bus Stand (CBS) stop (sample)",
+          "mr": "मध्यवर्ती बस स्थानक थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 7,
+        "fareRs": 60,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "osmanpura",
+      "to": "cidco",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 25,
+        "walkFromStopMin": 5,
+        "fareRs": 20,
+        "boardStop": {
+          "en": "Osmanpura stop (sample)",
+          "mr": "उस्मानपुरा थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "CIDCO Bus Stand stop (sample)",
+          "mr": "सिडको बस स्थानक थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 15,
+        "fareRs": 110,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "osmanpura",
+      "to": "kranti",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 8,
+        "walkFromStopMin": 5,
+        "fareRs": 10,
+        "boardStop": {
+          "en": "Osmanpura stop (sample)",
+          "mr": "उस्मानपुरा थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Kranti Chowk stop (sample)",
+          "mr": "क्रांती चौक थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 5,
+        "fareRs": 40,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "osmanpura",
+      "to": "mit",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 11,
+        "walkFromStopMin": 5,
+        "fareRs": 15,
+        "boardStop": {
+          "en": "Osmanpura stop (sample)",
+          "mr": "उस्मानपुरा थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "MIT College stop (sample)",
+          "mr": "एमआयटी कॉलेज थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 7,
+        "fareRs": 70,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "osmanpura",
+      "to": "airport",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 43,
+        "walkFromStopMin": 5,
+        "fareRs": 30,
+        "boardStop": {
+          "en": "Osmanpura stop (sample)",
+          "mr": "उस्मानपुरा थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Airport (IXU) stop (sample)",
+          "mr": "विमानतळ थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 27,
+        "fareRs": 180,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "osmanpura",
+      "to": "prozone",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 28,
+        "walkFromStopMin": 5,
+        "fareRs": 20,
+        "boardStop": {
+          "en": "Osmanpura stop (sample)",
+          "mr": "उस्मानपुरा थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Prozone Mall stop (sample)",
+          "mr": "प्रोझोन मॉल थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 17,
+        "fareRs": 120,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "osmanpura",
+      "to": "bibi",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 22,
+        "walkFromStopMin": 5,
+        "fareRs": 20,
+        "boardStop": {
+          "en": "Osmanpura stop (sample)",
+          "mr": "उस्मानपुरा थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Bibi Ka Maqbara stop (sample)",
+          "mr": "बीबी का मकबरा थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 14,
+        "fareRs": 100,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "osmanpura",
+      "to": "bamu",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 26,
+        "walkFromStopMin": 5,
+        "fareRs": 20,
+        "boardStop": {
+          "en": "Osmanpura stop (sample)",
+          "mr": "उस्मानपुरा थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "BAMU University stop (sample)",
+          "mr": "बामू विद्यापीठ थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 16,
+        "fareRs": 120,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "osmanpura",
+      "to": "mgm",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 16,
+        "walkFromStopMin": 5,
+        "fareRs": 15,
+        "boardStop": {
+          "en": "Osmanpura stop (sample)",
+          "mr": "उस्मानपुरा थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "MGM Hospital stop (sample)",
+          "mr": "एमजीएम रुग्णालय थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 10,
+        "fareRs": 80,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "osmanpura",
+      "to": "ghati",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 14,
+        "walkFromStopMin": 5,
+        "fareRs": 15,
+        "boardStop": {
+          "en": "Osmanpura stop (sample)",
+          "mr": "उस्मानपुरा थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Ghati Hospital stop (sample)",
+          "mr": "घाटी रुग्णालय थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 9,
+        "fareRs": 80,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "osmanpura",
+      "to": "paithan_gate",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 8,
+        "walkFromStopMin": 5,
+        "fareRs": 15,
+        "boardStop": {
+          "en": "Osmanpura stop (sample)",
+          "mr": "उस्मानपुरा थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Paithan Gate stop (sample)",
+          "mr": "पैठण गेट थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 5,
+        "fareRs": 60,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "osmanpura",
+      "to": "waluj",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 71,
+        "walkFromStopMin": 5,
+        "fareRs": 40,
+        "boardStop": {
+          "en": "Osmanpura stop (sample)",
+          "mr": "उस्मानपुरा थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Waluj MIDC stop (sample)",
+          "mr": "वाळूज एमआयडीसी थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 44,
+        "fareRs": 280,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "osmanpura",
+      "to": "seven_hills",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 16,
+        "walkFromStopMin": 5,
+        "fareRs": 15,
+        "boardStop": {
+          "en": "Osmanpura stop (sample)",
+          "mr": "उस्मानपुरा थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Seven Hills stop (sample)",
+          "mr": "सेव्हन हिल्स थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 10,
+        "fareRs": 80,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "osmanpura",
+      "to": "tv_center",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 27,
+        "walkFromStopMin": 5,
+        "fareRs": 20,
+        "boardStop": {
+          "en": "Osmanpura stop (sample)",
+          "mr": "उस्मानपुरा थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "TV Center stop (sample)",
+          "mr": "टीव्ही सेंटर थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 17,
+        "fareRs": 120,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "osmanpura",
+      "to": "gulmandi",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 11,
+        "walkFromStopMin": 5,
+        "fareRs": 15,
+        "boardStop": {
+          "en": "Osmanpura stop (sample)",
+          "mr": "उस्मानपुरा थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Gulmandi stop (sample)",
+          "mr": "गुलमंडी थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 7,
+        "fareRs": 70,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "osmanpura",
+      "to": "nirala_bazar",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 8,
+        "walkFromStopMin": 5,
+        "fareRs": 15,
+        "boardStop": {
+          "en": "Osmanpura stop (sample)",
+          "mr": "उस्मानपुरा थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Nirala Bazar stop (sample)",
+          "mr": "निराला बाजार थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 5,
+        "fareRs": 50,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "osmanpura",
+      "to": "mondha_naka",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 10,
+        "walkFromStopMin": 5,
+        "fareRs": 15,
+        "boardStop": {
+          "en": "Osmanpura stop (sample)",
+          "mr": "उस्मानपुरा थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Mondha Naka stop (sample)",
+          "mr": "मोंढा नाका थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 6,
+        "fareRs": 60,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "osmanpura",
+      "to": "sutgirni",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 13,
+        "walkFromStopMin": 5,
+        "fareRs": 15,
+        "boardStop": {
+          "en": "Osmanpura stop (sample)",
+          "mr": "उस्मानपुरा थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Sutgirni Chowk stop (sample)",
+          "mr": "सुतगिरणी चौक थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 8,
+        "fareRs": 70,
+        "label": "ESTIMATE"
+      }
+    },
+    {
+      "from": "osmanpura",
+      "to": "chikalthana",
+      "bus": {
+        "routeNo": "SAMPLE-EST",
+        "headwayMin": 25,
+        "walkToStopMin": 6,
+        "rideMin": 34,
+        "walkFromStopMin": 5,
+        "fareRs": 25,
+        "boardStop": {
+          "en": "Osmanpura stop (sample)",
+          "mr": "उस्मानपुरा थांबा"
+        },
+        "landmark": {
+          "en": "Not verified yet",
+          "mr": "माहिती अजून तपासलेली नाही"
+        },
+        "alightStop": {
+          "en": "Chikalthana MIDC stop (sample)",
+          "mr": "चिकलठाणा एमआयडीसी थांबा"
+        },
+        "label": "ESTIMATE"
+      },
+      "auto": {
+        "findMin": 5,
+        "rideMin": 21,
+        "fareRs": 150,
+        "label": "ESTIMATE"
+      }
     }
   ]
 }

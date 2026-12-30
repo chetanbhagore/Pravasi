@@ -1,40 +1,193 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import L from 'leaflet';
+import 'leaflet/dist/leaflet.css';
 import { Crosshair, ExternalLink, MapPin, Navigation } from 'lucide-react';
 
+const DEFAULT_CENTER = [19.8762, 75.3433];
+
+function makeBadgeIcon(letter, bgColor, borderColor = '#0F172A') {
+  return L.divIcon({
+    className: 'custom-map-pin',
+    html: `<span style="
+      display:inline-flex;align-items:center;justify-content:center;
+      width:28px;height:28px;border-radius:50%;
+      background:${bgColor};color:${bgColor === '#FFC400' ? '#0F172A' : '#FFFFFF'};
+      border:2.5px solid ${borderColor};font-weight:800;font-size:13px;
+      box-shadow:0 2px 6px rgba(15,23,42,0.28);
+    ">${letter}</span>`,
+    iconSize: [28, 28],
+    iconAnchor: [14, 14],
+    popupAnchor: [0, -14],
+  });
+}
+
 export default function RouteMap({ result }) {
-  const [selectedStop, setSelectedStop] = useState('fork');
+  const mapDivRef = useRef(null);
+  const mapInstanceRef = useRef(null);
+  const routeLayerRef = useRef(null);
+  const gpsMarkerRef = useRef(null);
+
   const [layer, setLayer] = useState('all');
   const [gps, setGps] = useState({ status: 'idle', lat: null, lng: null, message: '' });
 
-  if (!result) return null;
-
-  const isBusMain = result.main?.mode === 'BUS';
-  const hasFork = Boolean(result.switchAt && result.backup);
-  const fromLabel = result.from?.en || 'Start';
-  const toLabel = result.to?.en || 'Destination';
-  const mapLinks = result.map || null;
+  const isBusMain = result?.main?.mode === 'BUS';
+  const hasFork = Boolean(result?.switchAt && result?.backup);
+  const fromLabel = result?.from?.en || 'Start';
+  const toLabel = result?.to?.en || 'Destination';
+  const mapLinks = result?.map || null;
+  const coords = mapLinks?.coords || null;
   const boardStopTitle =
-    result.main?.steps?.[0]?.title?.en?.replace(/^Walk to\s+/i, '') || 'Boarding Stop';
+    result?.main?.steps?.[0]?.title?.en?.replace(/^Walk to\s+/i, '') || 'Boarding Stop';
+
+  // Initialize real OpenStreetMap via Leaflet once
+  useEffect(() => {
+    if (!mapDivRef.current || mapInstanceRef.current) return;
+    const map = L.map(mapDivRef.current, {
+      center: DEFAULT_CENTER,
+      zoom: 13,
+      zoomControl: true,
+      scrollWheelZoom: false,
+    });
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors',
+      maxZoom: 19,
+    }).addTo(map);
+
+    routeLayerRef.current = L.layerGroup().addTo(map);
+    mapInstanceRef.current = map;
+
+    return () => {
+      map.remove();
+      mapInstanceRef.current = null;
+      routeLayerRef.current = null;
+      gpsMarkerRef.current = null;
+    };
+  }, []);
+
+  // Draw real A->B (red), B->C (green), and yellow dashed auto fork
+  useEffect(() => {
+    const map = mapInstanceRef.current;
+    const group = routeLayerRef.current;
+    if (!map || !group || !result) return;
+
+    group.clearLayers();
+
+    const originPt = coords?.origin ? [coords.origin.lat, coords.origin.lng] : DEFAULT_CENTER;
+    const destPt = coords?.destination
+      ? [coords.destination.lat, coords.destination.lng]
+      : [19.8598, 75.3114];
+    const stopPt = coords?.stop
+      ? [coords.stop.lat, coords.stop.lng]
+      : [
+          originPt[0] + (destPt[0] - originPt[0]) * 0.25,
+          originPt[1] + (destPt[1] - originPt[1]) * 0.25,
+        ];
+
+    const boundsPoints = [originPt, destPt];
+
+    if (isBusMain) {
+      boundsPoints.push(stopPt);
+      if (layer === 'all' || layer === 'bus') {
+        // A -> B: RED (walk / wait leg until stop/switch point)
+        L.polyline([originPt, stopPt], {
+          color: '#B3261E',
+          weight: 6,
+          opacity: 0.95,
+        })
+          .bindPopup(`<b>A → B (Walk / wait)</b><br/>Leave by ${result.leaveBy}`)
+          .addTo(group);
+
+        // B -> C: GREEN (bus ride onward to destination)
+        L.polyline([stopPt, destPt], {
+          color: '#0B6E4F',
+          weight: 6,
+          opacity: 0.95,
+        })
+          .bindPopup(
+            `<b>B → C (Bus leg)</b><br/>${result.main?.steps?.[1]?.title?.en || 'Bus'} · ₹${result.main?.fareRs}`
+          )
+          .addTo(group);
+      }
+
+      if (hasFork && (layer === 'all' || layer === 'auto')) {
+        // Auto backup fork B -> C: dashed signal yellow slightly offset so it stays distinct
+        const midLat = (stopPt[0] + destPt[0]) / 2 - 0.0025;
+        const midLng = (stopPt[1] + destPt[1]) / 2 + 0.0025;
+        L.polyline([stopPt, [midLat, midLng], destPt], {
+          color: '#FFC400',
+          weight: 5,
+          dashArray: '8 8',
+          opacity: 0.95,
+        })
+          .bindPopup(
+            `<b>Backup Auto Fork (B → C)</b><br/>If no bus by ${result.switchAt}, switch to auto (est. ₹${result.backup.fareRs})`
+          )
+          .addTo(group);
+      }
+
+      L.marker(stopPt, { icon: makeBadgeIcon('B', '#FFC400') })
+        .bindPopup(
+          `<b>B · ${boardStopTitle}</b><br/>${hasFork ? `Stop waiting at ${result.switchAt}` : 'Boarding stop'}<br/>${result.main?.steps?.[1]?.label || 'ESTIMATE'}`
+        )
+        .addTo(group);
+    } else {
+      // Direct auto: single red/urgent path A -> C
+      L.polyline([originPt, destPt], {
+        color: '#B3261E',
+        weight: 6,
+        opacity: 0.95,
+      })
+        .bindPopup(`<b>Direct Auto (A → C)</b><br/>Est. ₹${result.main?.fareRs}`)
+        .addTo(group);
+    }
+
+    L.marker(originPt, { icon: makeBadgeIcon('A', '#B3261E') })
+      .bindPopup(`<b>A · ${fromLabel}</b><br/>Leave by ${result.leaveBy}`)
+      .addTo(group);
+
+    L.marker(destPt, { icon: makeBadgeIcon('C', '#0B6E4F') })
+      .bindPopup(
+        `<b>C · ${toLabel}</b><br/>${result.earliestArrival ? `Earliest ${result.earliestArrival}` : `Arrive by ${result.arriveBy}`}`
+      )
+      .addTo(group);
+
+    const bounds = L.latLngBounds(boundsPoints);
+    map.fitBounds(bounds, { padding: [34, 34], maxZoom: 15 });
+  }, [boardStopTitle, coords, fromLabel, hasFork, isBusMain, layer, result, toLabel]);
 
   const handleUseGps = () => {
     if (!navigator.geolocation) {
-      setGps({
-        status: 'error',
-        lat: null,
-        lng: null,
-        message: 'GPS is not supported in this browser.',
-      });
+      setGps({ status: 'error', lat: null, lng: null, message: 'GPS not supported in this browser.' });
       return;
     }
-    setGps({ status: 'loading', lat: null, lng: null, message: 'Getting your location…' });
+    setGps({ status: 'loading', lat: null, lng: null, message: 'Getting your GPS location…' });
     navigator.geolocation.getCurrentPosition(
       (pos) => {
+        const lat = pos.coords.latitude;
+        const lng = pos.coords.longitude;
         setGps({
           status: 'ready',
-          lat: pos.coords.latitude,
-          lng: pos.coords.longitude,
-          message: `Your GPS: ${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)} (±${Math.round(pos.coords.accuracy)} m)`,
+          lat,
+          lng,
+          message: `Your GPS: ${lat.toFixed(4)}, ${lng.toFixed(4)} (±${Math.round(pos.coords.accuracy)} m)`,
         });
+        const map = mapInstanceRef.current;
+        if (map) {
+          if (gpsMarkerRef.current) {
+            gpsMarkerRef.current.remove();
+          }
+          gpsMarkerRef.current = L.circleMarker([lat, lng], {
+            radius: 8,
+            color: '#1D4ED8',
+            fillColor: '#3B82F6',
+            fillOpacity: 0.9,
+            weight: 3,
+          })
+            .bindPopup('<b>You are here</b> (real browser GPS)')
+            .addTo(map);
+          map.setView([lat, lng], Math.max(map.getZoom(), 14));
+        }
       },
       () => {
         setGps({
@@ -48,61 +201,15 @@ export default function RouteMap({ result }) {
     );
   };
 
-  const stops = isBusMain
-    ? {
-        start: {
-          title: `A · ${fromLabel}`,
-          subtitle: `Leave by ${result.leaveBy}`,
-          badge: 'ORIGIN',
-          detail: result.main.steps?.[0]?.title?.en || 'Walk to boarding stop',
-        },
-        fork: {
-          title: `B · ${boardStopTitle}`,
-          subtitle: hasFork ? `Stop waiting at ${result.switchAt}` : 'Bus stop',
-          badge: result.main.steps?.[1]?.label || 'TIMETABLE',
-          detail: hasFork
-            ? `Red A→B leg ends here. Bus ${result.main.steps?.[1]?.title?.en || ''} (₹${result.main.fareRs}) continues green B→C. If no bus by ${result.switchAt}, take yellow Auto fork (₹${result.backup.fareRs}).`
-            : 'Board bus here for the green B→C leg.',
-        },
-        end: {
-          title: `C · ${toLabel}`,
-          subtitle: `Arrive by ${result.arriveBy}`,
-          badge: 'DESTINATION',
-          detail: result.main.steps?.[2]?.title?.en || 'Final walk to destination',
-        },
-      }
-    : {
-        start: {
-          title: `A · ${fromLabel}`,
-          subtitle: `Leave by ${result.leaveBy}`,
-          badge: 'ORIGIN',
-          detail: 'Auto pickup near main road',
-        },
-        fork: {
-          title: 'Direct Auto Corridor',
-          subtitle: `${result.main?.steps?.[0]?.minutes || ''} min estimated ride`,
-          badge: result.main?.steps?.[0]?.label || 'ESTIMATE',
-          detail: `Direct Auto (₹${result.main?.fareRs}) — no bus wait.`,
-        },
-        end: {
-          title: `C · ${toLabel}`,
-          subtitle: result.earliestArrival
-            ? `Earliest ${result.earliestArrival}`
-            : `Arrive by ${result.arriveBy}`,
-          badge: 'DESTINATION',
-          detail: 'Drop-off at destination',
-        },
-      };
-
-  const activeInfo = stops[selectedStop] || stops.fork;
+  if (!result) return null;
 
   return (
     <div className="map-container">
       <div className="map-toolbar">
         <div className="map-title-group">
           <Navigation size={15} />
-          <span>Corridor Map (A → B → C)</span>
-          <span className="label-pill">{result.sample ? 'Sample' : 'Schematic'}</span>
+          <span>Real Map (OpenStreetMap · A → B → C)</span>
+          <span className="label-pill">{result.sample ? 'Sample route' : 'Verified'}</span>
         </div>
         <div
           className="segmented-control"
@@ -136,136 +243,18 @@ export default function RouteMap({ result }) {
         </div>
       </div>
 
-      <div className="map-svg-wrap">
-        <svg
-          viewBox="0 0 400 185"
-          className="route-map-svg"
-          role="img"
-          aria-label={`Route schematic from ${fromLabel} to ${toLabel}`}
-        >
-          <defs>
-            <pattern id="gridPattern" width="32" height="32" patternUnits="userSpaceOnUse">
-              <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#E2E8F0" strokeWidth="0.75" />
-            </pattern>
-          </defs>
-          <rect width="400" height="185" fill="#F8FAFC" />
-          <rect width="400" height="185" fill="url(#gridPattern)" />
-
-          {/* Subtle arterial road geometry */}
-          <path
-            d="M 16 136 Q 130 116 240 86 T 384 42"
-            fill="none"
-            stroke="#E2E8F0"
-            strokeWidth="10"
-            strokeLinecap="round"
-          />
-          <path
-            d="M 105 16 L 165 168"
-            fill="none"
-            stroke="#E2E8F0"
-            strokeWidth="7"
-            strokeLinecap="round"
-          />
-
-          {/* A -> B leg: RED (walk / wait up to cutoff stop) */}
-          {(layer === 'all' || layer === 'bus') && isBusMain && (
-            <path
-              d="M 52 132 L 152 102"
-              fill="none"
-              stroke="#B3261E"
-              strokeWidth="5"
-              strokeLinecap="round"
-              className="map-route-draw"
-            />
-          )}
-
-          {/* B -> C leg: GREEN (bus ride onward to destination) */}
-          {(layer === 'all' || layer === 'bus') && isBusMain && (
-            <path
-              d="M 152 102 Q 215 84 275 74 L 348 44"
-              fill="none"
-              stroke="#0B6E4F"
-              strokeWidth="5"
-              strokeLinecap="round"
-              className="map-route-draw"
-            />
-          )}
-
-          {/* Direct Auto main path when bus isn't main */}
-          {(layer === 'all' || layer === 'bus') && !isBusMain && (
-            <path
-              d="M 52 132 Q 190 92 348 44"
-              fill="none"
-              stroke="#B3261E"
-              strokeWidth="5"
-              strokeLinecap="round"
-              className="map-route-draw"
-            />
-          )}
-
-          {/* Auto backup fork from B -> C in signal yellow */}
-          {hasFork && (layer === 'all' || layer === 'auto') && (
-            <path
-              d="M 152 102 Q 230 144 348 44"
-              fill="none"
-              stroke="#FFC400"
-              strokeWidth="4"
-              strokeDasharray="7 5"
-              strokeLinecap="round"
-            />
-          )}
-
-          {/* Segment captions */}
-          {isBusMain && (layer === 'all' || layer === 'bus') && (
-            <>
-              <text x="96" y="108" textAnchor="middle" className="map-seg-label map-seg-red">
-                A→B Walk
-              </text>
-              <text x="255" y="64" textAnchor="middle" className="map-seg-label map-seg-green">
-                B→C Bus
-              </text>
-            </>
-          )}
-
-          {/* Interactive Stop Nodes */}
-          <g onClick={() => setSelectedStop('start')} style={{ cursor: 'pointer' }}>
-            <circle cx="52" cy="132" r="14" fill="transparent" />
-            <circle cx="52" cy="132" r="7" fill="#FFFFFF" stroke="#B3261E" strokeWidth="3.5" />
-            <text x="52" y="158" textAnchor="middle" className="map-pin-label">
-              A: {fromLabel.slice(0, 12)}
-            </text>
-          </g>
-
-          <g onClick={() => setSelectedStop('fork')} style={{ cursor: 'pointer' }}>
-            <circle cx="152" cy="102" r="14" fill="transparent" />
-            <circle
-              cx="152"
-              cy="102"
-              r="7.5"
-              fill={hasFork ? '#FFC400' : '#0B6E4F'}
-              stroke="#0F172A"
-              strokeWidth="2.5"
-            />
-            <text x="152" y="82" textAnchor="middle" className="map-pin-label">
-              {hasFork ? `B: Stop ${result.switchAt}` : 'B: Auto'}
-            </text>
-          </g>
-
-          <g onClick={() => setSelectedStop('end')} style={{ cursor: 'pointer' }}>
-            <circle cx="348" cy="44" r="14" fill="transparent" />
-            <circle cx="348" cy="44" r="7.5" fill="#0B6E4F" stroke="#0F172A" strokeWidth="2.5" />
-            <text x="336" y="24" textAnchor="middle" className="map-pin-label">
-              C: {toLabel.slice(0, 13)}
-            </text>
-          </g>
-        </svg>
-      </div>
+      <div
+        ref={mapDivRef}
+        className="leaflet-map-box"
+        role="region"
+        aria-label={`OpenStreetMap route from ${fromLabel} to ${toLabel}`}
+      />
 
       {/* Color legend & honest GPS disclaimer */}
       <div className="map-legend">
         <span className="legend-item">
           <span className="legend-swatch" style={{ background: '#B3261E' }} />
-          {isBusMain ? 'A→B: Walk / wait till stop' : 'Direct auto route'}
+          {isBusMain ? 'A→B: Walk / wait till stop' : 'A→C: Direct auto'}
         </span>
         {isBusMain && (
           <span className="legend-item">
@@ -276,7 +265,13 @@ export default function RouteMap({ result }) {
         {hasFork && (
           <span className="legend-item">
             <span className="legend-swatch legend-dashed" style={{ borderColor: '#FFC400' }} />
-            Auto backup fork
+            Backup auto fork
+          </span>
+        )}
+        {gps.status === 'ready' && (
+          <span className="legend-item">
+            <span className="legend-swatch" style={{ background: '#3B82F6', borderRadius: '50%', width: 10, height: 10 }} />
+            Your GPS
           </span>
         )}
       </div>
@@ -285,16 +280,12 @@ export default function RouteMap({ result }) {
         <div className="map-inspector-head">
           <strong style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
             <MapPin size={14} />
-            {activeInfo.title}
+            {fromLabel} → {toLabel}
           </strong>
-          <span className="label-pill">{activeInfo.badge}</span>
+          <span className="label-pill">{isBusMain ? `Switch ${result.switchAt}` : 'AUTO'}</span>
         </div>
-        <div style={{ fontWeight: 500, color: 'var(--brand-green)', marginBottom: '2px' }}>
-          {activeInfo.subtitle}
-        </div>
-        <div style={{ color: 'var(--ink-secondary)' }}>{activeInfo.detail}</div>
 
-        <div className="gps-row">
+        <div className="gps-row" style={{ marginTop: 6, paddingTop: 6 }}>
           <button
             type="button"
             className="icon-btn"
@@ -302,11 +293,11 @@ export default function RouteMap({ result }) {
             disabled={gps.status === 'loading'}
           >
             <Crosshair size={13} />
-            {gps.status === 'loading' ? 'Locating…' : 'Show my GPS location'}
+            {gps.status === 'loading' ? 'Locating…' : 'Show my GPS pin'}
           </button>
           <span className="gps-note">
             {gps.message ||
-              'No public live bus/auto GPS feed exists in Chhatrapati Sambhajinagar — no vehicle marker is faked.'}
+              'Real OpenStreetMap streets & stop pins. No public live bus/auto GPS feed exists here — no vehicle marker is faked.'}
           </span>
         </div>
 

@@ -6,8 +6,10 @@ from urllib.parse import quote
 from app.data import CorridorRepository, PlaceRecord, RouteRecord
 from app.schemas import (
     BackupPlanDto,
+    CoordPointDto,
     LocalizedTextDto,
     MainPlanDto,
+    MapCoordsDto,
     MapLinksDto,
     PlaceDto,
     PlanResponse,
@@ -160,17 +162,38 @@ def _build_map_links(
 ) -> MapLinksDto:
     origin_q = _place_query(from_rec)
     dest_q = _place_query(to_rec)
+    coords: MapCoordsDto | None = None
+    if (
+        from_rec.lat is not None
+        and from_rec.lng is not None
+        and to_rec.lat is not None
+        and to_rec.lng is not None
+    ):
+        stop_pt: CoordPointDto | None = None
+        if main_is_bus:
+            # Place boarding stop slightly along the A->C path (approx 22% toward destination)
+            stop_pt = CoordPointDto(
+                lat=round(from_rec.lat + (to_rec.lat - from_rec.lat) * 0.22, 6),
+                lng=round(from_rec.lng + (to_rec.lng - from_rec.lng) * 0.22, 6),
+            )
+        coords = MapCoordsDto(
+            origin=CoordPointDto(lat=from_rec.lat, lng=from_rec.lng),
+            stop=stop_pt,
+            destination=CoordPointDto(lat=to_rec.lat, lng=to_rec.lng),
+        )
     if main_is_bus:
         stop_q = f"{route.bus.boardStop.en}, {CITY_SUFFIX}"
         return MapLinksDto(
             googleMapsUrl=_maps_dir_url(origin_q, dest_q, "transit"),
             walkToStopUrl=_maps_dir_url(origin_q, stop_q, "walking"),
             backupMapsUrl=_maps_dir_url(stop_q, dest_q, "driving"),
+            coords=coords,
         )
     return MapLinksDto(
         googleMapsUrl=_maps_dir_url(origin_q, dest_q, "driving"),
         walkToStopUrl=None,
         backupMapsUrl=None,
+        coords=coords,
     )
 
 

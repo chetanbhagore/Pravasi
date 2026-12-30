@@ -134,7 +134,7 @@ export default function PlanResult({ result, onMakeCard, makingCard, cardError }
                   <CarTaxiFront size={15} />
                   Auto Backup
                 </span>
-                <span className="mode-badge">DIRECT</span>
+                <span className="mode-badge">FASTEST</span>
               </div>
               <div className="mode-metrics tabular">
                 <span className="mode-fare">₹{result.backup.fareRs}</span>
@@ -144,6 +144,36 @@ export default function PlanResult({ result, onMakeCard, makingCard, cardError }
               </div>
             </div>
           )}
+        </div>
+
+        {/* Honest third-party fare check handoff (no scraping or invented Uber/Rapido quotes) */}
+        <div className="provider-handoff" aria-label="Check other apps directly">
+          <div className="provider-handoff-title">Check fares directly in ride apps (we never invent or scrape quotes)</div>
+          <div className="map-links-row" style={{ marginTop: 6 }}>
+            <a
+              href={
+                result.map?.coords?.destination
+                  ? `https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff[latitude]=${result.map.coords.destination.lat}&dropoff[longitude]=${result.map.coords.destination.lng}`
+                  : 'https://m.uber.com/ul/'
+              }
+              target="_blank"
+              rel="noopener noreferrer"
+              className="map-ext-link"
+            >
+              Check price in Uber
+            </a>
+            <a
+              href="https://www.rapido.bike/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="map-ext-link"
+            >
+              Check price in Rapido
+            </a>
+          </div>
+          <p className="gps-note" style={{ margin: '6px 0 0' }}>
+            Uber API terms prohibit competing price comparisons; Rapido bike-taxi permits are unsettled in Maharashtra (deadline 31 Jan 2027). Open each app above for actual fares.
+          </p>
         </div>
 
         {/* View Mode Switcher */}

@@ -85,10 +85,22 @@ class BackupPlanDto(BaseModel):
     label: StepLabel
 
 
+class CoordPointDto(BaseModel):
+    lat: float
+    lng: float
+
+
+class MapCoordsDto(BaseModel):
+    origin: CoordPointDto
+    stop: CoordPointDto | None = None
+    destination: CoordPointDto
+
+
 class MapLinksDto(BaseModel):
     googleMapsUrl: str
     walkToStopUrl: str | None = None
     backupMapsUrl: str | None = None
+    coords: MapCoordsDto | None = None
 
 
 class PlanResponse(BaseModel):

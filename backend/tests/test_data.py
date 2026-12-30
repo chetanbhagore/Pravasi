@@ -21,7 +21,9 @@ def test_loads_real_sample_corridor():
     repo = load_corridor(config.DATA_PATH)
     assert repo.sample is True
     assert repo.checked_at == "2026-12-30"
-    assert [p.id for p in repo.list_places()] == ["home", "station"]
+    place_ids = [p.id for p in repo.list_places()]
+    assert len(place_ids) >= 20
+    assert "home" in place_ids and "station" in place_ids
     assert repo.get_route("home", "station") is not None
     assert repo.get_route("station", "home") is None
 
@@ -54,6 +56,6 @@ def test_non_positive_auto_find_time_fails(tmp_path: Path):
 
 def test_unknown_place_reference_fails(tmp_path: Path):
     payload = _sample_payload()
-    payload["routes"][0]["to"] = "airport"
-    with pytest.raises(ValueError, match="unknown place 'airport'"):
+    payload["routes"][0]["to"] = "nowhere_place"
+    with pytest.raises(ValueError, match="unknown place 'nowhere_place'"):
         load_corridor(_write_json(tmp_path, payload))

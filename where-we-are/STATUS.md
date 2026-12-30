@@ -34,6 +34,8 @@
   - Removed hardcoded `12`/`08:45` ETA fallback in `PlanResult.jsx` (shows only when backend returns them).
   - Re-wired zero-AI **Voice Mode** (`VoiceBar.jsx` + `voice.js`) into Aditya's `App.jsx` & `CardPage.jsx`.
   - Verified: `vite build` clean (`2270 modules`), `pytest` **37/37 passed**, live `:5173` → `:8080` healthy.
+- [x] Added **real Leaflet + OpenStreetMap map**, **22 Chhatrapati Sambhajinagar places / 146 sample routes**, `map.coords` on `/api/plan`, and honest **Uber/Rapido direct handoff buttons** (no fake live vehicle GPS, no scraped/invented fares):
+  - Verified: `pytest` **37/37 passed**, `vite build` clean (`2274 modules`).
 
 ### Pending / Next Steps
 - [ ] **GitHub Push:** Create empty GitHub repo (or share URL) and push `main` so Aditya can clone/pull immediately.

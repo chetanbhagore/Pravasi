@@ -8,10 +8,11 @@ client = TestClient(app)
 def test_get_places_returns_contract_stub():
     resp = client.get("/api/places")
     assert resp.status_code == 200
-    assert resp.json() == [
-        {"id": "home", "en": "Home", "mr": "घर"},
-        {"id": "station", "en": "Railway Station", "mr": "रेल्वे स्टेशन"},
-    ]
+    body = resp.json()
+    assert len(body) >= 20
+    assert {"id": "home", "en": "Home", "mr": "घर"} in body
+    assert {"id": "station", "en": "Railway Station", "mr": "रेल्वे स्टेशन"} in body
+    assert all(set(item.keys()) == {"id", "en", "mr"} for item in body)
 
 
 def test_unknown_endpoint_uses_error_shape():
