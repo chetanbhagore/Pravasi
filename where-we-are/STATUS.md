@@ -37,6 +37,7 @@
 - [x] Added **real Leaflet + OpenStreetMap map**, **22 Chhatrapati Sambhajinagar places / 146 sample routes**, `map.coords` on `/api/plan`, and honest **Uber/Rapido direct handoff buttons** (no fake live vehicle GPS, no scraped/invented fares):
   - Verified: `pytest` **37/37 passed**, `vite build` clean (`2274 modules`).
 - [x] Wired free **OSRM road geometry (`router.project-osrm.org`)** into `RouteMap.jsx` with automatic graceful fallback to straight `A→B` red / `B→C` green / yellow dashed estimate lines when OSRM is unreachable. Confirmed `tile.openstreetmap.org` (`HTTP 200`) and `basemaps.cartocdn.com` (`HTTP 200`) load cleanly on this network; all **462 route pairs (`22 × 21`)** active.
+- [x] Redesigned UI to **mobile-first bottom-sheet + top Leaflet map** (desktop side-by-side responsive): floating origin/GPS pill, `"Where are you going?"` + yellow **`बोलें`** voice pill, Pickup/Drop **`⇅ Switch`** card, 4 Explore tiles, Popular places quick list, and 4 live bottom tabs (`Plan`, `Route`, `Card`, `More` — zero fake login/parcel/coins/ads). Verified: `vite build` clean (`2275 modules`), `pytest` **37/37 passed**, live `:5173` healthy.
 
 ### Pending / Next Steps
 - [ ] **GitHub Push:** Create empty GitHub repo (or share URL) and push `main` so Aditya can clone/pull immediately.

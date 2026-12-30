@@ -1,11 +1,27 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { MapPin, Navigation } from 'lucide-react';
+import {
+  AlertCircle,
+  ArrowRight,
+  ArrowUpDown,
+  Bus,
+  CarTaxiFront,
+  Clock,
+  FileText,
+  Footprints,
+  MapPin,
+  Mic,
+  MicOff,
+  Search,
+  Volume2,
+  VolumeX,
+} from 'lucide-react';
 import { getPlaces, parse, plan, card } from './api.js';
-import PlanForm from './components/PlanForm.jsx';
-import PlanResult from './components/PlanResult.jsx';
-import CardPreview from './components/CardPreview.jsx';
+import BottomNav from './components/BottomNav.jsx';
 import CardPage from './components/CardPage.jsx';
-import VoiceBar from './components/VoiceBar.jsx';
+import CardPreview from './components/CardPreview.jsx';
+import MoreTab from './components/MoreTab.jsx';
+import PlanResult from './components/PlanResult.jsx';
+import RouteMap from './components/RouteMap.jsx';
 import { buildWhatsAppShareUrl } from './copy.js';
 import {
   buildSpokenCardSummary,
@@ -27,26 +43,34 @@ const INITIAL_FORM = {
   now: '08:00',
 };
 
-const USE_MOCKS = import.meta.env.VITE_USE_MOCKS === 'true';
+const QUICK_DESTINATIONS = [
+  { id: 'station', title: 'Railway Station', sub: 'रेल्वे स्टेशन · Transit hub' },
+  { id: 'cidco', title: 'CIDCO Bus Stand', sub: 'सिडको बस स्थानक · Jalgaon Rd' },
+  { id: 'airport', title: 'Airport (IXU)', sub: 'विमानतळ · Chikalthana' },
+  { id: 'mit', title: 'MIT College', sub: 'एमआयटी कॉलेज · Beed Bypass' },
+  { id: 'kranti', title: 'Kranti Chowk', sub: 'क्रांती चौक · Central' },
+  { id: 'bibi', title: 'Bibi Ka Maqbara', sub: 'बीबी का मकबरा · Heritage' },
+];
 
 export default function App() {
   if (window.location.pathname === '/card') {
     return <CardPage />;
   }
-  return <MainApp />;
+  return <MobileFirstApp />;
 }
 
-function MainApp() {
+function MobileFirstApp() {
+  const [activeTab, setActiveTab] = useState('plan');
+
   const [places, setPlaces] = useState([]);
   const [placesLoading, setPlacesLoading] = useState(true);
   const [placesError, setPlacesError] = useState('');
 
-  const [text, setText] = useState('');
+  const [searchText, setSearchText] = useState('');
   const [parsing, setParsing] = useState(false);
   const [parseError, setParseError] = useState('');
 
   const [form, setForm] = useState(INITIAL_FORM);
-  const [activeFilter, setActiveFilter] = useState('cheapest');
   const [missingFields, setMissingFields] = useState([]);
 
   const [planning, setPlanning] = useState(false);
@@ -57,12 +81,12 @@ function MainApp() {
   const [cardError, setCardError] = useState('');
   const [cardData, setCardData] = useState(null);
 
-  // Voice Mode state (zero-AI Web Speech API)
+  // Voice Mode (zero-AI Web Speech API)
   const [voiceLang, setVoiceLang] = useState('mr-IN');
   const [listening, setListening] = useState(false);
   const [speaking, setSpeaking] = useState(false);
   const [voiceStatus, setVoiceStatus] = useState('');
-  const [voiceStatusKind, setVoiceStatusKind] = useState('info');
+  const [voiceError, setVoiceError] = useState(false);
   const recognizerRef = useRef(null);
 
   const sttSupported = isSpeechRecognitionSupported();
@@ -89,6 +113,9 @@ function MainApp() {
     };
   }, []);
 
+  const originPlace = places.find((p) => p.id === form.from);
+  const originLabel = originPlace ? `${originPlace.en} · ${originPlace.mr}` : 'Chhatrapati Sambhajinagar';
+
   const handleFormChange = (field, value) => {
     setForm((prev) => ({ ...prev, [field]: value }));
     setMissingFields((prev) => prev.filter((item) => item !== field));
@@ -96,66 +123,13 @@ function MainApp() {
   };
 
   const handleSwapPlaces = () => {
-    setForm((prev) => ({
-      ...prev,
-      from: prev.to,
-      to: prev.from,
-    }));
+    setForm((prev) => ({ ...prev, from: prev.to, to: prev.from }));
     setPlanError('');
   };
 
-  const handleApplyFilter = (filterKey) => {
-    setActiveFilter(filterKey);
-    if (filterKey === 'cheapest') {
-      setForm((prev) => ({ ...prev, lessWalking: false, maxFare: '' }));
-    } else if (filterKey === 'less_walk') {
-      setForm((prev) => ({ ...prev, lessWalking: true, maxFare: '' }));
-    } else if (filterKey === 'budget_150') {
-      setForm((prev) => ({ ...prev, lessWalking: false, maxFare: '150' }));
-    }
-  };
-
-  const handleFillDetails = useCallback(
-    async (textOverride, { fromVoice = false } = {}) => {
-      const targetText = (textOverride ?? text).trim();
-      if (!targetText) return;
-      setParsing(true);
-      setParseError('');
-      try {
-        const parsed = await parse(targetText);
-        setForm((prev) => ({
-          ...prev,
-          from: parsed.from ?? '',
-          to: parsed.to ?? '',
-          arriveBy: parsed.arriveBy ?? '',
-          lessWalking: Boolean(parsed.lessWalking),
-          maxFare: parsed.maxFare != null ? String(parsed.maxFare) : '',
-        }));
-        if (parsed.lessWalking) {
-          setActiveFilter('less_walk');
-        }
-        const missing = Array.isArray(parsed.missing) ? parsed.missing : [];
-        setMissingFields(missing);
-        if (fromVoice) {
-          const msg =
-            missing.length > 0
-              ? 'काही माहिती अपूर्ण आहे. कृपया फॉर्म तपासा.'
-              : 'माहिती भरली आहे. आता प्लॅन दाखवा म्हणा.';
-          setSpeaking(true);
-          speakText(msg, voiceLang, () => setSpeaking(false));
-        }
-      } catch (err) {
-        setParseError(err.message || 'Could not fill details.');
-      } finally {
-        setParsing(false);
-      }
-    },
-    [text, voiceLang]
-  );
-
   const buildPlanPayload = useCallback(
     (overrideForm = form) => {
-      const trimmedFare = String(overrideForm.maxFare).trim();
+      const trimmedFare = String(overrideForm.maxFare ?? '').trim();
       const parsedFare = trimmedFare === '' ? null : Number.parseInt(trimmedFare, 10);
       const payload = {
         from: overrideForm.from,
@@ -172,44 +146,98 @@ function MainApp() {
     [form]
   );
 
-  const handleShowPlan = useCallback(async () => {
-    const missing = [];
-    if (!form.from) missing.push('from');
-    if (!form.to) missing.push('to');
-    if (!form.arriveBy) missing.push('arriveBy');
+  const runPlan = useCallback(
+    async (overrideForm) => {
+      const target = overrideForm || form;
+      const missing = [];
+      if (!target.from) missing.push('from');
+      if (!target.to) missing.push('to');
+      if (!target.arriveBy) missing.push('arriveBy');
+      if (missing.length > 0) {
+        setMissingFields(missing);
+        setPlanError('Please choose origin, destination, and arrival time.');
+        setActiveTab('plan');
+        return;
+      }
 
-    if (missing.length > 0) {
-      setMissingFields(missing);
-      setPlanError('Please fill the highlighted fields.');
-      return;
-    }
+      setPlanning(true);
+      setPlanError('');
+      setCardData(null);
+      setCardError('');
+      try {
+        const res = await plan(buildPlanPayload(target));
+        setPlanResult(res);
+        setActiveTab('route');
+      } catch (err) {
+        setPlanError(err.message || 'Could not calculate route.');
+      } finally {
+        setPlanning(false);
+      }
+    },
+    [buildPlanPayload, form]
+  );
 
-    setPlanning(true);
-    setPlanError('');
-    setCardData(null);
-    setCardError('');
-    try {
-      const res = await plan(buildPlanPayload());
-      setPlanResult(res);
-    } catch (err) {
-      setPlanError(err.message || 'Could not get a plan. Try again.');
-    } finally {
-      setPlanning(false);
-    }
-  }, [buildPlanPayload, form.arriveBy, form.from, form.to]);
+  const handleMakeCard = useCallback(
+    async (overrideForm) => {
+      const target = overrideForm || form;
+      setMakingCard(true);
+      setCardError('');
+      try {
+        const res = await card(buildPlanPayload(target));
+        setCardData(res);
+        setActiveTab('card');
+      } catch (err) {
+        setCardError(err.message || 'Could not create the Marathi card.');
+      } finally {
+        setMakingCard(false);
+      }
+    },
+    [buildPlanPayload, form]
+  );
 
-  const handleMakeCard = useCallback(async () => {
-    setMakingCard(true);
-    setCardError('');
-    try {
-      const res = await card(buildPlanPayload());
-      setCardData(res);
-    } catch (err) {
-      setCardError(err.message || 'Could not make the card. Try again.');
-    } finally {
-      setMakingCard(false);
-    }
-  }, [buildPlanPayload]);
+  const handleSearchParse = useCallback(
+    async (rawOverride, { fromVoice = false, autoPlan = false } = {}) => {
+      const query = (rawOverride ?? searchText).trim();
+      if (!query) return;
+      setParsing(true);
+      setParseError('');
+      try {
+        const parsed = await parse(query);
+        const nextForm = {
+          ...form,
+          from: parsed.from || form.from,
+          to: parsed.to || form.to,
+          arriveBy: parsed.arriveBy || form.arriveBy,
+          lessWalking: Boolean(parsed.lessWalking),
+          maxFare: parsed.maxFare != null ? String(parsed.maxFare) : form.maxFare,
+        };
+        setForm(nextForm);
+        const missing = Array.isArray(parsed.missing) ? parsed.missing : [];
+        setMissingFields(missing);
+
+        if (autoPlan && nextForm.from && nextForm.to && nextForm.arriveBy) {
+          await runPlan(nextForm);
+          if (fromVoice) {
+            setVoiceStatus(`Planned ${nextForm.from} → ${nextForm.to}`);
+          }
+        } else if (fromVoice) {
+          setSpeaking(true);
+          speakText(
+            missing.length > 0
+              ? 'काही माहिती अपूर्ण आहे. कृपया तपासा.'
+              : 'माहिती भरली आहे. आता प्लॅन दाखवा.',
+            voiceLang,
+            () => setSpeaking(false)
+          );
+        }
+      } catch (err) {
+        setParseError(err.message || 'Could not understand request.');
+      } finally {
+        setParsing(false);
+      }
+    },
+    [form, runPlan, searchText, voiceLang]
+  );
 
   const handleReadAloud = useCallback(() => {
     if (speaking) {
@@ -217,13 +245,14 @@ function MainApp() {
       setSpeaking(false);
       return;
     }
-    const summary = cardData
-      ? buildSpokenCardSummary(cardData)
-      : buildSpokenPlanSummary(planResult, voiceLang);
+    const summary =
+      activeTab === 'card' && cardData
+        ? buildSpokenCardSummary(cardData)
+        : buildSpokenPlanSummary(planResult, voiceLang);
     if (!summary) return;
     setSpeaking(true);
     speakText(summary, voiceLang, () => setSpeaking(false));
-  }, [cardData, planResult, speaking, voiceLang]);
+  }, [activeTab, cardData, planResult, speaking, voiceLang]);
 
   const handleVoiceUtterance = useCallback(
     (spoken) => {
@@ -232,21 +261,17 @@ function MainApp() {
         if (res.action === 'stop') {
           stopSpeaking();
           setSpeaking(false);
-          setVoiceStatus('Stopped.');
+          setVoiceStatus('थांबलो · Stopped');
           return;
         }
         if (res.action === 'show_plan') {
-          setVoiceStatus('Running your journey plan…');
-          handleShowPlan();
+          setVoiceStatus('प्लॅन दाखवत आहे…');
+          runPlan();
           return;
         }
         if (res.action === 'make_card') {
-          if (planResult) {
-            setVoiceStatus('Generating Marathi card…');
-            handleMakeCard();
-          } else {
-            setVoiceStatus('First show a plan, then say "Make card".');
-          }
+          setVoiceStatus('कार्ड बनवत आहे…');
+          handleMakeCard();
           return;
         }
         if (res.action === 'read_aloud') {
@@ -255,26 +280,19 @@ function MainApp() {
         }
         if (res.action === 'open_maps' && planResult?.map?.googleMapsUrl) {
           window.open(planResult.map.googleMapsUrl, '_blank', 'noreferrer');
-          setVoiceStatus('Opening Google Maps…');
-          return;
-        }
-        if (res.action === 'open_backup_maps' && planResult?.map?.backupMapsUrl) {
-          window.open(planResult.map.backupMapsUrl, '_blank', 'noreferrer');
-          setVoiceStatus('Opening backup auto route in Google Maps…');
           return;
         }
         if (res.action === 'share_whatsapp' && cardData) {
           window.open(buildWhatsAppShareUrl(cardData), '_blank', 'noreferrer');
-          setVoiceStatus('Opening WhatsApp with your card…');
           return;
         }
         if (res.action === 'reset') {
-          setText('');
+          setSearchText('');
           setForm(INITIAL_FORM);
-          setMissingFields([]);
           setPlanResult(null);
           setCardData(null);
-          setVoiceStatus('Cleared. Speak or type a new trip.');
+          setActiveTab('plan');
+          setVoiceStatus('नवीन प्रवास सुरू करा.');
           return;
         }
         if (res.action === 'lang_mr') {
@@ -290,15 +308,21 @@ function MainApp() {
           return;
         }
       }
+
       const clipped = (res.text || spoken).slice(0, 300);
-      setText(clipped);
-      setVoiceStatus(`Heard: "${clipped}" — filling details…`);
-      handleFillDetails(clipped, { fromVoice: true });
+      setSearchText(clipped);
+      setVoiceStatus(`ऐकलं: "${clipped}"`);
+      handleSearchParse(clipped, { fromVoice: true, autoPlan: true });
     },
-    [cardData, handleFillDetails, handleMakeCard, handleReadAloud, handleShowPlan, planResult]
+    [cardData, handleMakeCard, handleReadAloud, handleSearchParse, planResult, runPlan]
   );
 
-  const handleToggleListen = useCallback(() => {
+  const handleToggleVoice = useCallback(() => {
+    if (!sttSupported) {
+      setVoiceError(true);
+      setVoiceStatus('Voice needs Chrome or Android Chrome. Type or tap a place below.');
+      return;
+    }
     if (listening) {
       recognizerRef.current?.stop();
       setListening(false);
@@ -307,23 +331,23 @@ function MainApp() {
     }
     stopSpeaking();
     setSpeaking(false);
-    setVoiceStatusKind('info');
-    setVoiceStatus('Listening… speak your trip or say "Show plan".');
+    setVoiceError(false);
+    setVoiceStatus('ऐकत आहे… बोला ("स्टेशनला जायचं आहे" किंवा "Show plan")');
     const rec = createRecognizer({
       lang: voiceLang,
       onResult: ({ finalText, interimText }) => {
-        if (interimText) setVoiceStatus(`Listening: "${interimText}"`);
+        if (interimText) setVoiceStatus(`ऐकत आहे: "${interimText}"`);
         if (finalText) {
-          setVoiceStatus(`Heard: "${finalText}"`);
+          setVoiceStatus(`ओळखलं: "${finalText}"`);
           handleVoiceUtterance(finalText);
         }
       },
       onError: (code) => {
-        setVoiceStatusKind('error');
+        setVoiceError(true);
         setVoiceStatus(
           code === 'not-allowed'
-            ? 'Microphone blocked. Allow mic access in browser settings.'
-            : `Voice error (${code}). Type or tap a sample chip instead.`
+            ? 'Mic permission blocked. Allow mic access in Chrome.'
+            : `Voice error (${code}). Tap again or type below.`
         );
         setListening(false);
       },
@@ -333,81 +357,336 @@ function MainApp() {
     recognizerRef.current = rec;
     setListening(true);
     rec.start();
-  }, [handleVoiceUtterance, listening, voiceLang]);
+  }, [handleVoiceUtterance, listening, sttSupported, voiceLang]);
+
+  const handleQuickDestination = (destId) => {
+    const nextFrom = form.from === destId ? (destId === 'home' ? 'mit' : 'home') : form.from || 'home';
+    const nextForm = { ...form, from: nextFrom, to: destId };
+    setForm(nextForm);
+    runPlan(nextForm);
+  };
+
+  const handleExplore = (mode) => {
+    if (mode === 'bus') {
+      const next = { ...form, lessWalking: false, now: '08:00' };
+      setForm(next);
+      runPlan(next);
+    } else if (mode === 'auto') {
+      const next = { ...form, lessWalking: true, now: '09:05' };
+      setForm(next);
+      runPlan(next);
+    } else if (mode === 'walk') {
+      const next = { ...form, lessWalking: true };
+      setForm(next);
+      runPlan(next);
+    } else if (mode === 'card') {
+      handleMakeCard();
+    }
+  };
 
   return (
-    <div>
-      <header className="topbar">
-        <div className="topbar-inner">
-          <a href="/" className="brand">
-            <span className="brand-mark" aria-hidden="true">
-              <Navigation size={16} />
-            </span>
-            <div>
-              <div className="brand-name">Pravasi · नक्की पोहोचा</div>
-              <div className="brand-sub">Stop-waiting &amp; backup transit planner</div>
-            </div>
-          </a>
-
-          <div className="topbar-meta">
-            <span className="meta-tag">
-              <MapPin size={12} />
-              Chhatrapati Sambhajinagar
-            </span>
-            <span className="meta-tag">{USE_MOCKS ? 'Sample Mode' : 'API Connected'}</span>
-          </div>
+    <div className="mobile-app">
+      {/* Slim app header */}
+      <header className="m-topbar">
+        <div className="m-brand">
+          <span className="m-brand-name">Pravasi · नक्की पोहोचा</span>
+          <span className="m-brand-sub">Chhatrapati Sambhajinagar</span>
         </div>
+        {ttsSupported && (planResult || cardData) && (
+          <button
+            type="button"
+            className="m-icon-pill"
+            onClick={handleReadAloud}
+            aria-label={speaking ? 'Stop reading' : 'Read aloud'}
+          >
+            {speaking ? <VolumeX size={16} /> : <Volume2 size={16} />}
+            <span>{speaking ? 'Stop' : 'ऐका'}</span>
+          </button>
+        )}
       </header>
 
-      <main className="page-container">
-        <VoiceBar
-          supported={sttSupported}
-          ttsSupported={ttsSupported}
-          lang={voiceLang}
-          onLangChange={setVoiceLang}
-          listening={listening}
-          speaking={speaking}
-          statusText={voiceStatus}
-          statusKind={voiceStatusKind}
-          onToggleListen={handleToggleListen}
-          onReadAloud={handleReadAloud}
-          canReadAloud={Boolean(planResult || cardData)}
-          readLabel={cardData ? 'कार्ड ऐका' : 'प्लॅन ऐका'}
-        />
-
-        <div className="workspace-grid">
-          <PlanForm
-            places={places}
-            placesLoading={placesLoading}
-            placesError={placesError}
-            onRetryPlaces={loadPlaces}
-            text={text}
-            onTextChange={setText}
-            onFillDetails={() => handleFillDetails()}
-            parsing={parsing}
-            parseError={parseError}
-            form={form}
-            onFormChange={handleFormChange}
-            onSwapPlaces={handleSwapPlaces}
-            activeFilter={activeFilter}
-            onApplyFilter={handleApplyFilter}
-            missingFields={missingFields}
-            onShowPlan={handleShowPlan}
-            planning={planning}
-            planError={planError}
-          />
-
-          <div>
-            <PlanResult
-              result={planResult}
-              onMakeCard={handleMakeCard}
-              makingCard={makingCard}
-              cardError={cardError}
-            />
-            <CardPreview cardData={cardData} onClose={() => setCardData(null)} />
+      <div className="m-layout">
+        {/* Top live map preview on mobile (right pane on desktop when on Plan tab) */}
+        {activeTab === 'plan' && (
+          <div className="m-hero-map-col">
+            <RouteMap compactHero originLabelText={originLabel} />
           </div>
-        </div>
-      </main>
+        )}
+
+        {/* Rounded bottom-sheet workspace */}
+        <main className={`m-sheet ${activeTab !== 'plan' ? 'm-sheet-full' : ''}`}>
+          <div className="sheet-handle" aria-hidden="true" />
+
+          {/* TAB 1: PLAN (Rapido-inspired search + बोलें + pickup/drop + quick list + explore) */}
+          {activeTab === 'plan' && (
+            <div className="fade-in">
+              {/* Signature Search + Yellow बोलें Pill */}
+              <form
+                className="search-bole-bar"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  handleSearchParse(searchText, { autoPlan: true });
+                }}
+              >
+                <Search size={18} className="search-bole-icon" aria-hidden="true" />
+                <input
+                  type="text"
+                  className="search-bole-input"
+                  maxLength={300}
+                  value={searchText}
+                  onChange={(e) => setSearchText(e.target.value)}
+                  placeholder="Where are you going? / कुठे जायचं?"
+                  aria-label="Search or describe your trip"
+                />
+                <button
+                  type="button"
+                  className={`bole-pill ${listening ? 'listening' : ''}`}
+                  onClick={handleToggleVoice}
+                  aria-pressed={listening}
+                >
+                  {listening ? <MicOff size={15} /> : <Mic size={15} />}
+                  <span>{listening ? 'थांबा' : 'बोलें'}</span>
+                </button>
+              </form>
+
+              {(voiceStatus || parseError || parsing) && (
+                <p
+                  className={`bole-status ${voiceError || parseError ? 'is-error' : ''}`}
+                  role="status"
+                  aria-live="polite"
+                >
+                  {parsing ? 'Understanding your request…' : parseError || voiceStatus}
+                </p>
+              )}
+
+              {/* Pickup / Drop Switch Card */}
+              <section className="pickup-drop-card" aria-label="Choose origin and destination">
+                <div className="pd-row">
+                  <span className="pd-dot pd-dot-green" aria-hidden="true" />
+                  <div className="pd-field">
+                    <span className="pd-label">Pickup · कुठून</span>
+                    <select
+                      aria-label="Origin"
+                      className={`pd-select ${missingFields.includes('from') ? 'is-missing' : ''}`}
+                      value={form.from}
+                      onChange={(e) => handleFormChange('from', e.target.value)}
+                      disabled={placesLoading}
+                    >
+                      <option value="">{placesLoading ? 'Loading…' : 'Choose origin'}</option>
+                      {places.map((p) => (
+                        <option key={p.id} value={p.id}>
+                          {p.en} ({p.mr})
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                <div className="pd-divider">
+                  <button
+                    type="button"
+                    className="pd-switch-pill"
+                    onClick={handleSwapPlaces}
+                    aria-label="Switch origin and destination"
+                  >
+                    <ArrowUpDown size={13} />
+                    Switch
+                  </button>
+                </div>
+
+                <div className="pd-row">
+                  <span className="pd-dot pd-dot-red" aria-hidden="true" />
+                  <div className="pd-field">
+                    <span className="pd-label">Drop to · कुठे</span>
+                    <select
+                      aria-label="Destination"
+                      className={`pd-select ${missingFields.includes('to') ? 'is-missing' : ''}`}
+                      value={form.to}
+                      onChange={(e) => handleFormChange('to', e.target.value)}
+                      disabled={placesLoading}
+                    >
+                      <option value="">{placesLoading ? 'Loading…' : 'Choose destination'}</option>
+                      {places.map((p) => (
+                        <option key={p.id} value={p.id}>
+                          {p.en} ({p.mr})
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                <div className="pd-footer">
+                  <label className="pd-time-chip">
+                    <Clock size={14} />
+                    <span>Arrive by</span>
+                    <input
+                      type="time"
+                      className="pd-time-input tabular"
+                      value={form.arriveBy}
+                      onChange={(e) => handleFormChange('arriveBy', e.target.value)}
+                    />
+                  </label>
+                  <button
+                    type="button"
+                    className="btn-go-plan"
+                    onClick={() => runPlan()}
+                    disabled={planning}
+                  >
+                    {planning ? 'Checking…' : 'Show plan'}
+                    <ArrowRight size={15} />
+                  </button>
+                </div>
+              </section>
+
+              {(placesError || planError) && (
+                <div className="notice notice-error" role="alert" style={{ marginBottom: 14 }}>
+                  <AlertCircle size={16} style={{ flexShrink: 0, marginTop: 2 }} />
+                  <div style={{ flex: 1 }}>
+                    <div>{planError || placesError}</div>
+                    {placesError && (
+                      <button type="button" className="icon-btn" style={{ marginTop: 6 }} onClick={loadPlaces}>
+                        Retry
+                      </button>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {/* Explore 4-Tile Strip */}
+              <div className="section-mini-head">Explore</div>
+              <div className="explore-grid">
+                <button type="button" className="explore-tile" onClick={() => handleExplore('bus')}>
+                  <span className="explore-icon bg-green-soft">
+                    <Bus size={22} color="#0B6E4F" />
+                  </span>
+                  <span className="explore-label">Bus + Backup</span>
+                </button>
+                <button type="button" className="explore-tile" onClick={() => handleExplore('auto')}>
+                  <span className="explore-icon bg-amber-soft">
+                    <CarTaxiFront size={22} color="#0F172A" />
+                  </span>
+                  <span className="explore-label">Auto Now</span>
+                </button>
+                <button type="button" className="explore-tile" onClick={() => handleExplore('walk')}>
+                  <span className="explore-icon bg-slate-soft">
+                    <Footprints size={22} color="#0F172A" />
+                  </span>
+                  <span className="explore-label">Less Walk</span>
+                </button>
+                <button type="button" className="explore-tile" onClick={() => handleExplore('card')}>
+                  <span className="explore-icon bg-green-soft">
+                    <FileText size={22} color="#0B6E4F" />
+                  </span>
+                  <span className="explore-label">Saathi Card</span>
+                </button>
+              </div>
+
+              {/* Popular Places quick list */}
+              <div className="section-mini-head" style={{ marginTop: 18 }}>
+                Popular in Chhatrapati Sambhajinagar
+              </div>
+              <ul className="quick-list">
+                {QUICK_DESTINATIONS.map((dest) => (
+                  <li key={dest.id}>
+                    <button
+                      type="button"
+                      className="quick-row"
+                      onClick={() => handleQuickDestination(dest.id)}
+                    >
+                      <span className="quick-row-icon">
+                        <MapPin size={17} />
+                      </span>
+                      <span className="quick-row-text">
+                        <span className="quick-row-title">{dest.title}</span>
+                        <span className="quick-row-sub">{dest.sub}</span>
+                      </span>
+                      <ArrowRight size={15} color="#94A3B8" />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {/* TAB 2: ROUTE (Full Pakka Plan + A->B red / B->C green Leaflet map + Uber/Rapido handoffs) */}
+          {activeTab === 'route' && (
+            <div className="fade-in">
+              <div className="tab-inline-head">
+                <button type="button" className="icon-btn" onClick={() => setActiveTab('plan')}>
+                  ← Edit trip
+                </button>
+                <button
+                  type="button"
+                  className={`bole-pill bole-pill-sm ${listening ? 'listening' : ''}`}
+                  onClick={handleToggleVoice}
+                >
+                  {listening ? <MicOff size={14} /> : <Mic size={14} />}
+                  <span>{listening ? 'थांबा' : 'बोलें'}</span>
+                </button>
+              </div>
+              <PlanResult
+                result={planResult}
+                onMakeCard={() => handleMakeCard()}
+                makingCard={makingCard}
+                cardError={cardError}
+              />
+            </div>
+          )}
+
+          {/* TAB 3: CARD (Large Marathi Saathi Card + WhatsApp share) */}
+          {activeTab === 'card' && (
+            <div className="fade-in">
+              {cardData ? (
+                <CardPreview cardData={cardData} onClose={() => setActiveTab('route')} />
+              ) : (
+                <div className="empty-state">
+                  <div className="empty-state-icon">
+                    <FileText size={20} />
+                  </div>
+                  <h2 className="empty-state-title">No Marathi card created yet</h2>
+                  <p className="empty-state-desc">
+                    Pick a route or tap below to generate a large-text Marathi Saathi card ready for WhatsApp.
+                  </p>
+                  <button
+                    type="button"
+                    className="btn btn-primary"
+                    style={{ maxWidth: 260, marginTop: 12 }}
+                    onClick={() => handleMakeCard()}
+                    disabled={makingCard}
+                  >
+                    {makingCard ? 'Generating…' : 'Create card now'}
+                  </button>
+                  {cardError && (
+                    <div className="notice notice-error" style={{ marginTop: 12 }}>
+                      {cardError}
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* TAB 4: MORE (Demo clock, max fare, less walking, voice language & data honesty) */}
+          {activeTab === 'more' && (
+            <MoreTab
+              form={form}
+              onFormChange={handleFormChange}
+              voiceLang={voiceLang}
+              onVoiceLangChange={setVoiceLang}
+              onOpenVoice={handleToggleVoice}
+              onShowPlan={() => runPlan()}
+              canShowPlan={Boolean(form.from && form.to && form.arriveBy)}
+            />
+          )}
+        </main>
+      </div>
+
+      <BottomNav
+        activeTab={activeTab}
+        onChange={setActiveTab}
+        hasRoute={Boolean(planResult)}
+        hasCard={Boolean(cardData)}
+      />
     </div>
   );
 }

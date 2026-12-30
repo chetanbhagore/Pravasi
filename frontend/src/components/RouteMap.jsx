@@ -3,7 +3,7 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { Crosshair, ExternalLink, MapPin, Navigation } from 'lucide-react';
 
-const DEFAULT_CENTER = [19.8762, 75.3433];
+const DEFAULT_CENTER = [19.8732, 75.3377];
 
 function makeBadgeIcon(letter, bgColor, borderColor = '#0F172A') {
   return L.divIcon({
@@ -31,7 +31,6 @@ async function fetchOsrmPath(profile, fromPt, toPt, signal) {
   const data = await resp.json();
   const coords = data?.routes?.[0]?.geometry?.coordinates;
   if (!Array.isArray(coords) || coords.length < 2) return null;
-  // GeoJSON uses [lng, lat]; Leaflet expects [lat, lng]
   return coords.map(([lng, lat]) => [lat, lng]);
 }
 
@@ -39,33 +38,38 @@ function offsetPathSlightly(points, latOffset = -0.00035, lngOffset = 0.00035) {
   return points.map(([lat, lng]) => [lat + latOffset, lng + lngOffset]);
 }
 
-export default function RouteMap({ result }) {
+export default function RouteMap({
+  result,
+  compactHero = false,
+  originLabelText = '',
+  onGpsLocated,
+}) {
   const mapDivRef = useRef(null);
   const mapInstanceRef = useRef(null);
   const routeLayerRef = useRef(null);
   const gpsMarkerRef = useRef(null);
 
   const [layer, setLayer] = useState('all');
-  const [roadStatus, setRoadStatus] = useState('loading'); // loading | osrm | straight
+  const [roadStatus, setRoadStatus] = useState('idle');
   const [gps, setGps] = useState({ status: 'idle', lat: null, lng: null, message: '' });
 
   const isBusMain = result?.main?.mode === 'BUS';
   const hasFork = Boolean(result?.switchAt && result?.backup);
-  const fromLabel = result?.from?.en || 'Start';
+  const fromLabel = result?.from?.en || originLabelText || 'Chhatrapati Sambhajinagar';
   const toLabel = result?.to?.en || 'Destination';
   const mapLinks = result?.map || null;
   const coords = mapLinks?.coords || null;
   const boardStopTitle =
     result?.main?.steps?.[0]?.title?.en?.replace(/^Walk to\s+/i, '') || 'Boarding Stop';
 
-  // Initialize real OpenStreetMap via Leaflet once
   useEffect(() => {
     if (!mapDivRef.current || mapInstanceRef.current) return;
     const map = L.map(mapDivRef.current, {
       center: DEFAULT_CENTER,
       zoom: 13,
-      zoomControl: true,
+      zoomControl: !compactHero,
       scrollWheelZoom: false,
+      attributionControl: !compactHero,
     });
 
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -82,13 +86,26 @@ export default function RouteMap({ result }) {
       routeLayerRef.current = null;
       gpsMarkerRef.current = null;
     };
-  }, []);
+  }, [compactHero]);
 
-  // Draw real OSRM street paths: A->B red, B->C green, yellow dashed auto fork
+  useEffect(() => {
+    const map = mapInstanceRef.current;
+    if (map) {
+      setTimeout(() => map.invalidateSize(), 120);
+    }
+  }, [result, compactHero]);
+
   useEffect(() => {
     const map = mapInstanceRef.current;
     const group = routeLayerRef.current;
-    if (!map || !group || !result) return;
+    if (!map || !group) return;
+
+    if (!result) {
+      group.clearLayers();
+      setRoadStatus('idle');
+      map.setView(DEFAULT_CENTER, 13);
+      return;
+    }
 
     const controller = new AbortController();
     let cancelled = false;
@@ -113,21 +130,11 @@ export default function RouteMap({ result }) {
       if (isBusMain) {
         boundsPoints.push(stopPt);
         if (layer === 'all' || layer === 'bus') {
-          // A -> B: RED (walk / wait leg until stop/switch point)
-          L.polyline(abPoints, {
-            color: '#B3261E',
-            weight: 6,
-            opacity: 0.95,
-          })
+          L.polyline(abPoints, { color: '#B3261E', weight: 6, opacity: 0.95 })
             .bindPopup(`<b>A → B (Walk / wait)</b><br/>Leave by ${result.leaveBy}`)
             .addTo(group);
 
-          // B -> C: GREEN (bus ride onward to destination)
-          L.polyline(bcPoints, {
-            color: '#0B6E4F',
-            weight: 6,
-            opacity: 0.95,
-          })
+          L.polyline(bcPoints, { color: '#0B6E4F', weight: 6, opacity: 0.95 })
             .bindPopup(
               `<b>B → C (Bus leg)</b><br/>${result.main?.steps?.[1]?.title?.en || 'Bus'} · ₹${result.main?.fareRs}`
             )
@@ -135,7 +142,6 @@ export default function RouteMap({ result }) {
         }
 
         if (hasFork && (layer === 'all' || layer === 'auto')) {
-          // Auto backup fork B -> C: dashed signal yellow slightly offset for visibility
           L.polyline(offsetPathSlightly(autoPoints), {
             color: '#FFC400',
             weight: 4.5,
@@ -143,23 +149,18 @@ export default function RouteMap({ result }) {
             opacity: 0.95,
           })
             .bindPopup(
-              `<b>Backup Auto Fork (B → C)</b><br/>If no bus by ${result.switchAt}, switch to auto (est. ₹${result.backup.fareRs})`
+              `<b>Backup Auto Fork (B → C)</b><br/>Switch at ${result.switchAt} (est. ₹${result.backup.fareRs})`
             )
             .addTo(group);
         }
 
         L.marker(stopPt, { icon: makeBadgeIcon('B', '#FFC400') })
           .bindPopup(
-            `<b>B · ${boardStopTitle}</b><br/>${hasFork ? `Stop waiting at ${result.switchAt}` : 'Boarding stop'}<br/>${result.main?.steps?.[1]?.label || 'ESTIMATE'}`
+            `<b>B · ${boardStopTitle}</b><br/>${hasFork ? `Stop waiting at ${result.switchAt}` : 'Boarding stop'}`
           )
           .addTo(group);
       } else {
-        // Direct auto: single red road path A -> C
-        L.polyline(bcPoints, {
-          color: '#B3261E',
-          weight: 6,
-          opacity: 0.95,
-        })
+        L.polyline(bcPoints, { color: '#B3261E', weight: 6, opacity: 0.95 })
           .bindPopup(`<b>Direct Auto (A → C)</b><br/>Est. ₹${result.main?.fareRs}`)
           .addTo(group);
       }
@@ -175,12 +176,13 @@ export default function RouteMap({ result }) {
         .addTo(group);
 
       if (fitNow) {
-        const allPts = [...boundsPoints, ...abPoints, ...bcPoints];
-        map.fitBounds(L.latLngBounds(allPts), { padding: [34, 34], maxZoom: 16 });
+        map.fitBounds(L.latLngBounds([...boundsPoints, ...abPoints, ...bcPoints]), {
+          padding: [34, 34],
+          maxZoom: 16,
+        });
       }
     };
 
-    // Draw instant fallback straight line first, then upgrade to real OSRM road geometry
     const straightAB = [originPt, stopPt];
     const straightBC = isBusMain ? [stopPt, destPt] : [originPt, destPt];
     setRoadStatus('loading');
@@ -193,11 +195,9 @@ export default function RouteMap({ result }) {
             fetchOsrmPath('driving', originPt, stopPt, controller.signal),
             fetchOsrmPath('driving', stopPt, destPt, controller.signal),
           ]);
-          const finalAB = abRoad || straightAB;
-          const finalBC = bcRoad || straightBC;
           if (!cancelled) {
             setRoadStatus(abRoad && bcRoad ? 'osrm' : 'straight');
-            renderRoutes(finalAB, finalBC, finalBC, true);
+            renderRoutes(abRoad || straightAB, bcRoad || straightBC, bcRoad || straightBC, true);
           }
         } else {
           const directRoad = await fetchOsrmPath('driving', originPt, destPt, controller.signal);
@@ -207,9 +207,7 @@ export default function RouteMap({ result }) {
           }
         }
       } catch {
-        if (!cancelled) {
-          setRoadStatus('straight');
-        }
+        if (!cancelled) setRoadStatus('straight');
       }
     };
 
@@ -223,10 +221,10 @@ export default function RouteMap({ result }) {
 
   const handleUseGps = () => {
     if (!navigator.geolocation) {
-      setGps({ status: 'error', lat: null, lng: null, message: 'GPS not supported in this browser.' });
+      setGps({ status: 'error', lat: null, lng: null, message: 'GPS not supported.' });
       return;
     }
-    setGps({ status: 'loading', lat: null, lng: null, message: 'Getting your GPS location…' });
+    setGps({ status: 'loading', lat: null, lng: null, message: 'Locating…' });
     navigator.geolocation.getCurrentPosition(
       (pos) => {
         const lat = pos.coords.latitude;
@@ -235,36 +233,52 @@ export default function RouteMap({ result }) {
           status: 'ready',
           lat,
           lng,
-          message: `Your GPS: ${lat.toFixed(4)}, ${lng.toFixed(4)} (±${Math.round(pos.coords.accuracy)} m)`,
+          message: `GPS: ${lat.toFixed(4)}, ${lng.toFixed(4)}`,
         });
+        onGpsLocated?.({ lat, lng });
         const map = mapInstanceRef.current;
         if (map) {
-          if (gpsMarkerRef.current) {
-            gpsMarkerRef.current.remove();
-          }
+          if (gpsMarkerRef.current) gpsMarkerRef.current.remove();
           gpsMarkerRef.current = L.circleMarker([lat, lng], {
             radius: 8,
             color: '#1D4ED8',
             fillColor: '#3B82F6',
-            fillOpacity: 0.9,
+            fillOpacity: 0.92,
             weight: 3,
           })
-            .bindPopup('<b>You are here</b> (real browser GPS)')
+            .bindPopup('<b>You are here</b> (real GPS)')
             .addTo(map);
           map.setView([lat, lng], Math.max(map.getZoom(), 14));
         }
       },
       () => {
-        setGps({
-          status: 'error',
-          lat: null,
-          lng: null,
-          message: 'Location permission denied or unavailable.',
-        });
+        setGps({ status: 'error', lat: null, lng: null, message: 'Location denied.' });
       },
       { enableHighAccuracy: true, timeout: 8000 }
     );
   };
+
+  if (compactHero) {
+    return (
+      <div className="hero-map-wrap">
+        <div ref={mapDivRef} className="hero-leaflet-map" />
+        <button
+          type="button"
+          className="hero-origin-pill"
+          onClick={handleUseGps}
+          title="Tap to center map on your real GPS location"
+        >
+          <span className="pill-dot-green" aria-hidden="true" />
+          <span className="hero-origin-text">
+            {gps.status === 'ready'
+              ? `You · ${gps.lat.toFixed(3)}, ${gps.lng.toFixed(3)}`
+              : originLabelText || 'Chhatrapati Sambhajinagar'}
+          </span>
+          <Crosshair size={14} color="#0B6E4F" />
+        </button>
+      </div>
+    );
+  }
 
   if (!result) return null;
 
@@ -273,12 +287,12 @@ export default function RouteMap({ result }) {
       <div className="map-toolbar">
         <div className="map-title-group">
           <Navigation size={15} />
-          <span>Real Street Map (OSRM · A → B → C)</span>
+          <span>Map · A → B → C</span>
           <span className="label-pill">
             {roadStatus === 'osrm'
               ? 'Road path'
               : roadStatus === 'loading'
-                ? 'Loading roads…'
+                ? 'Loading…'
                 : 'Estimate line'}
           </span>
         </div>
@@ -288,68 +302,44 @@ export default function RouteMap({ result }) {
           role="group"
           aria-label="Map layers"
         >
-          <button
-            type="button"
-            className={`seg-btn ${layer === 'all' ? 'active' : ''}`}
-            onClick={() => setLayer('all')}
-          >
+          <button type="button" className={`seg-btn ${layer === 'all' ? 'active' : ''}`} onClick={() => setLayer('all')}>
             All
           </button>
-          <button
-            type="button"
-            className={`seg-btn ${layer === 'bus' ? 'active' : ''}`}
-            onClick={() => setLayer('bus')}
-          >
+          <button type="button" className={`seg-btn ${layer === 'bus' ? 'active' : ''}`} onClick={() => setLayer('bus')}>
             A→B→C
           </button>
           {hasFork && (
-            <button
-              type="button"
-              className={`seg-btn ${layer === 'auto' ? 'active' : ''}`}
-              onClick={() => setLayer('auto')}
-            >
-              Auto fork
+            <button type="button" className={`seg-btn ${layer === 'auto' ? 'active' : ''}`} onClick={() => setLayer('auto')}>
+              Auto
             </button>
           )}
         </div>
       </div>
 
-      <div
-        ref={mapDivRef}
-        className="leaflet-map-box"
-        role="region"
-        aria-label={`OpenStreetMap road route from ${fromLabel} to ${toLabel}`}
-      />
+      <div ref={mapDivRef} className="leaflet-map-box" role="region" aria-label={`Route map from ${fromLabel} to ${toLabel}`} />
 
-      {/* Color legend & honest GPS disclaimer */}
       <div className="map-legend">
         <span className="legend-item">
           <span className="legend-swatch" style={{ background: '#B3261E' }} />
-          {isBusMain ? 'A→B: Walk / wait till stop' : 'A→C: Direct auto'}
+          {isBusMain ? 'A→B Walk' : 'A→C Auto'}
         </span>
         {isBusMain && (
           <span className="legend-item">
             <span className="legend-swatch" style={{ background: '#0B6E4F' }} />
-            B→C: Bus road
+            B→C Bus
           </span>
         )}
         {hasFork && (
           <span className="legend-item">
             <span className="legend-swatch legend-dashed" style={{ borderColor: '#FFC400' }} />
-            Backup auto fork
-          </span>
-        )}
-        {gps.status === 'ready' && (
-          <span className="legend-item">
-            <span className="legend-swatch" style={{ background: '#3B82F6', borderRadius: '50%', width: 10, height: 10 }} />
-            Your GPS
+            Auto fork
           </span>
         )}
       </div>
 
       <div className="map-inspector">
         <div className="map-inspector-head">
-          <strong style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+          <strong style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
             <MapPin size={14} />
             {fromLabel} → {toLabel}
           </strong>
@@ -357,65 +347,33 @@ export default function RouteMap({ result }) {
         </div>
 
         <div className="gps-row" style={{ marginTop: 6, paddingTop: 6 }}>
-          <button
-            type="button"
-            className="icon-btn"
-            onClick={handleUseGps}
-            disabled={gps.status === 'loading'}
-          >
+          <button type="button" className="icon-btn" onClick={handleUseGps} disabled={gps.status === 'loading'}>
             <Crosshair size={13} />
-            {gps.status === 'loading' ? 'Locating…' : 'Show my GPS pin'}
+            {gps.status === 'loading' ? 'Locating…' : 'My GPS pin'}
           </button>
           <span className="gps-note">
-            {gps.message ||
-              'Paths trace real OpenStreetMap roads via OSRM. No public live bus/auto GPS feed exists here — no vehicle marker is faked.'}
+            {gps.message || 'OpenStreetMap streets. No public live bus/auto GPS feed here.'}
           </span>
         </div>
 
-        {(mapLinks?.googleMapsUrl || mapLinks?.walkToStopUrl || mapLinks?.backupMapsUrl || gps.status === 'ready') && (
-          <div className="map-links-row" aria-label="Google Maps navigation links">
+        {(mapLinks?.googleMapsUrl || mapLinks?.walkToStopUrl || mapLinks?.backupMapsUrl) && (
+          <div className="map-links-row">
             {mapLinks?.googleMapsUrl && (
-              <a
-                href={mapLinks.googleMapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="map-ext-link"
-              >
+              <a href={mapLinks.googleMapsUrl} target="_blank" rel="noopener noreferrer" className="map-ext-link">
                 <ExternalLink size={13} />
-                {isBusMain ? 'Bus route (Google Maps)' : 'Auto route (Google Maps)'}
+                {isBusMain ? 'Bus (Google Maps)' : 'Auto (Google Maps)'}
               </a>
             )}
             {mapLinks?.walkToStopUrl && (
-              <a
-                href={mapLinks.walkToStopUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="map-ext-link"
-              >
+              <a href={mapLinks.walkToStopUrl} target="_blank" rel="noopener noreferrer" className="map-ext-link">
                 <ExternalLink size={13} />
-                Walk A→B to stop
+                Walk A→B
               </a>
             )}
             {mapLinks?.backupMapsUrl && (
-              <a
-                href={mapLinks.backupMapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="map-ext-link"
-              >
+              <a href={mapLinks.backupMapsUrl} target="_blank" rel="noopener noreferrer" className="map-ext-link">
                 <ExternalLink size={13} />
-                Backup auto B→C
-              </a>
-            )}
-            {gps.status === 'ready' && (
-              <a
-                href={`https://www.google.com/maps/search/?api=1&query=${gps.lat},${gps.lng}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="map-ext-link"
-              >
-                <ExternalLink size={13} />
-                Open my GPS pin
+                Auto B→C
               </a>
             )}
           </div>
