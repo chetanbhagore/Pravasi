@@ -2931,3 +2931,78 @@ html.a11y-high-contrast {
   object-fit: contain;
   background: #FFFFFF;
 }
+
+.lang-pill-group {
+  display: inline-flex;
+  align-items: center;
+  background: #F1F5F9;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.lang-pill-btn {
+  border: 0;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.lang-pill-btn.active {
+  background: #0B6E4F;
+  color: #FFFFFF;
+}
+
+.pd-dot-orange {
+  background: #EA580C;
+  box-shadow: 0 0 0 3px #FFEDD5;
+}
+
+.plan-stop-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.plan-stop-input {
+  flex: 1 1 160px;
+  min-width: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 13px;
+  color: var(--ink);
+  background: #FFFFFF;
+}
+
+.plan-stop-area {
+  flex: 0 1 150px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-size: 12px;
+  color: var(--ink);
+  background: #F8FAFC;
+}
+
+.preset-btn.is-active-chip {
+  background: #EA580C;
+  color: #FFFFFF;
+  border-color: #EA580C;
+}
+
+.ask-ai-bullets {
+  margin: 8px 0 4px;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--ink);
+}

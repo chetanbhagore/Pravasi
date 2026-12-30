@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Bus, Send, Sparkles } from 'lucide-react';
+import { Bus, Send, Sparkles, Volume2 } from 'lucide-react';
 import { ask } from '../api.js';
+import { speakText } from '../voice.js';
 
 const SUGGESTIONS_PLAN = [
   'Which bus goes to Waluj after 6 PM?',
@@ -113,9 +114,27 @@ export default function AskTimetable({ planResult = null, onSelectRoute = null }
             <span className={`barrier-pill ${reply.source === 'gemini' ? 'VERIFIED' : ''}`}>
               {reply.source === 'gemini' ? 'GEMINI AI' : 'TIMETABLE SEARCH'}
             </span>
-            <span className="gps-note">Grounded in 19-route timetable ({reply.timetableDate})</span>
+            <span className="gps-note">19-route timetable ({reply.timetableDate})</span>
+            <button
+              type="button"
+              className="compare-act-btn"
+              style={{ marginLeft: 'auto', display: 'inline-flex', alignItems: 'center', gap: 4 }}
+              onClick={() => speakText(reply.answer, 'en-IN')}
+            >
+              <Volume2 size={12} />
+              Listen
+            </button>
           </div>
-          <p className="ask-ai-answer">{reply.answer}</p>
+          <ul className="ask-ai-bullets">
+            {reply.answer
+              .replace(/\s+(?=Route\s+\d+)/g, '\n')
+              .split(/\n+|(?<=[.।])\s+/)
+              .map((line) => line.trim())
+              .filter(Boolean)
+              .map((line, i) => (
+                <li key={i}>{line}</li>
+              ))}
+          </ul>
           {reply.matchedRoutes?.length > 0 && (
             <div className="ask-route-chips">
               {reply.matchedRoutes.map((rno) => (

@@ -135,6 +135,8 @@ function MobileFirstApp() {
   const [voiceError, setVoiceError] = useState(false);
   const [parseSource, setParseSource] = useState('');
   const [pendingErrand, setPendingErrand] = useState(null);
+  const [planStopNeed, setPlanStopNeed] = useState('');
+  const [planStopArea, setPlanStopArea] = useState('');
   const [voiceGuideOpen, setVoiceGuideOpen] = useState(false);
   const [interimTranscript, setInterimTranscript] = useState('');
   const recognizerRef = useRef(null);
@@ -325,6 +327,13 @@ function MobileFirstApp() {
         return;
       }
 
+      if (planStopNeed.trim()) {
+        setPendingErrand({
+          need: planStopNeed.trim(),
+          area: planStopArea || null,
+          ts: Date.now(),
+        });
+      }
       setPlanning(true);
       setPlanError('');
       setCardData(null);
@@ -371,6 +380,8 @@ function MobileFirstApp() {
       customDestLabel,
       form,
       notifyHearing,
+      planStopArea,
+      planStopNeed,
       tripDate,
       tripMode,
       voiceLang,
@@ -670,17 +681,36 @@ function MobileFirstApp() {
             <span className="m-brand-sub">Chhatrapati Sambhajinagar</span>
           </div>
         </div>
-        {ttsSupported && (planResult || cardData) && (
-          <button
-            type="button"
-            className="m-icon-pill"
-            onClick={handleReadAloud}
-            aria-label={speaking ? 'Stop reading' : 'Read aloud'}
-          >
-            {speaking ? <VolumeX size={16} /> : <Volume2 size={16} />}
-            <span>{speaking ? 'Stop' : 'ऐका'}</span>
-          </button>
-        )}
+        <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+          <div className="lang-pill-group" role="group" aria-label="Language">
+            {[
+              ['en-IN', 'EN'],
+              ['mr-IN', 'मर'],
+              ['hi-IN', 'हिं'],
+            ].map(([code, label]) => (
+              <button
+                key={code}
+                type="button"
+                className={`lang-pill-btn ${voiceLang === code ? 'active' : ''}`}
+                onClick={() => setVoiceLang(code)}
+                aria-pressed={voiceLang === code}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          {ttsSupported && (planResult || cardData) && (
+            <button
+              type="button"
+              className="m-icon-pill"
+              onClick={handleReadAloud}
+              aria-label={speaking ? 'Stop reading' : 'Read aloud'}
+            >
+              {speaking ? <VolumeX size={16} /> : <Volume2 size={16} />}
+              <span>{speaking ? 'Stop' : voiceLang === 'en-IN' ? 'Listen' : 'ऐका'}</span>
+            </button>
+          )}
+        </div>
       </header>
 
       {hearingAlert && (
@@ -859,6 +889,54 @@ function MobileFirstApp() {
                         </option>
                       ))}
                     </select>
+                  </div>
+                </div>
+
+                <div className="pd-divider" aria-hidden="true" />
+
+                <div className="pd-row">
+                  <span className="pd-dot pd-dot-orange" aria-hidden="true" />
+                  <div className="pd-field" style={{ gap: 6 }}>
+                    <span className="pd-label">Add stop / need on the way (optional) · वाटेत थांबा</span>
+                    <div className="plan-stop-row">
+                      <input
+                        type="text"
+                        className="plan-stop-input"
+                        value={planStopNeed}
+                        onChange={(e) => setPlanStopNeed(e.target.value)}
+                        placeholder="e.g. food, cake, pharmacy, ATM, Monginis…"
+                        aria-label="Optional stop or item to buy on the way"
+                      />
+                      <select
+                        aria-label="Preferred area for midway stop"
+                        className="plan-stop-area"
+                        value={planStopArea}
+                        onChange={(e) => setPlanStopArea(e.target.value)}
+                      >
+                        <option value="">Anywhere on route</option>
+                        {places.map((p) => (
+                          <option key={p.id} value={p.id}>
+                            Near {p.en}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    <div className="presets-row">
+                      {['Food', 'Cake', 'Pharmacy', 'ATM'].map((chip) => (
+                        <button
+                          key={chip}
+                          type="button"
+                          className={`preset-btn ${planStopNeed.toLowerCase() === chip.toLowerCase() ? 'is-active-chip' : ''}`}
+                          onClick={() =>
+                            setPlanStopNeed((prev) =>
+                              prev.toLowerCase() === chip.toLowerCase() ? '' : chip
+                            )
+                          }
+                        >
+                          + {chip}
+                        </button>
+                      ))}
+                    </div>
                   </div>
                 </div>
 
