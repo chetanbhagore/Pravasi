@@ -1839,3 +1839,353 @@ body {
     box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
   }
 }
+
+/* =====================================================================
+   Inclusive Mobility Engine — Accessibility Sheet, Modes & Barrier Panel
+   ===================================================================== */
+
+html.a11y-large-text {
+  font-size: 18px;
+}
+
+html.a11y-large-text .pd-select,
+html.a11y-large-text .search-bole-input,
+html.a11y-large-text .btn,
+html.a11y-large-text .timeline-title {
+  font-size: 1.05em;
+}
+
+html.a11y-high-contrast {
+  --bg-canvas: #FFFFFF;
+  --bg-surface: #FFFFFF;
+  --bg-muted: #F3F4F6;
+  --ink-primary: #000000;
+  --ink-secondary: #111827;
+  --ink-muted: #1F2937;
+  --border-subtle: #111827;
+  --border-strong: #000000;
+}
+
+.a11y-trigger-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 12px;
+  background: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.a11y-trigger-btn.has-active {
+  background: #ECFDF5;
+  border-color: #0B6E4F;
+}
+
+.a11y-trigger-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.a11y-count-pill {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--ink-primary);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.a11y-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(15, 23, 42, 0.55);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+}
+
+@media (min-width: 720px) {
+  .a11y-backdrop {
+    align-items: center;
+    padding: 20px;
+  }
+}
+
+.a11y-sheet {
+  width: 100%;
+  max-width: 680px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #FFFFFF;
+  border-radius: 22px 22px 0 0;
+  padding: 18px 18px 24px;
+  box-shadow: 0 -10px 30px rgba(15, 23, 42, 0.25);
+}
+
+@media (min-width: 720px) {
+  .a11y-sheet {
+    border-radius: 20px;
+  }
+}
+
+.a11y-sheet-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.a11y-eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #0B6E4F;
+}
+
+.a11y-title {
+  margin: 2px 0 4px;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.a11y-sub {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+
+.a11y-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+@media (min-width: 600px) {
+  .a11y-cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.a11y-mode-card {
+  text-align: left;
+  padding: 12px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 14px;
+  background: #FFFFFF;
+  color: var(--ink-primary);
+  cursor: pointer;
+}
+
+.a11y-mode-card.active {
+  border-color: #0B6E4F;
+  background: #ECFDF5;
+  box-shadow: 0 0 0 2px rgba(11, 110, 79, 0.2);
+}
+
+.a11y-mode-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.a11y-mode-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--bg-muted);
+}
+
+.a11y-mode-card.active .a11y-mode-icon {
+  background: #0B6E4F;
+  color: #FFFFFF;
+}
+
+.a11y-mode-title {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.a11y-check {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--bg-muted);
+  color: var(--ink-secondary);
+}
+
+.a11y-mode-card.active .a11y-check {
+  background: #0B6E4F;
+  color: #FFFFFF;
+}
+
+.a11y-mode-desc {
+  margin: 0 0 6px;
+  font-size: 12px;
+  color: var(--ink-secondary);
+  line-height: 1.35;
+}
+
+.a11y-mode-list {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.a11y-toggles-box {
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.a11y-toggle-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.a11y-toggle-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: #FFFFFF;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.a11y-actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+@media (min-width: 520px) {
+  .a11y-actions {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Hearing visual alert banner */
+.hearing-toast {
+  position: sticky;
+  top: 62px;
+  z-index: 25;
+  margin: 0 12px 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #0F172A;
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border: 2px solid #FFC400;
+}
+
+/* Barrier & Walking Check Panel in PlanResult */
+.a11y-report-box {
+  margin-bottom: 14px;
+  padding: 12px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 12px;
+  background: var(--bg-canvas);
+}
+
+.a11y-report-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.a11y-metrics-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 13px;
+  color: var(--ink-secondary);
+  margin-bottom: 10px;
+}
+
+.barrier-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+@media (min-width: 480px) {
+  .barrier-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.barrier-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 5px 8px;
+  background: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.barrier-pill {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  padding: 2px 6px;
+  border-radius: 5px;
+  border: 1px solid var(--border-strong);
+  background: #F1F5F9;
+  color: #334155;
+}
+
+.barrier-pill.VERIFIED {
+  background: #ECFDF5;
+  border-color: #0B6E4F;
+  color: #0B6E4F;
+}
+
+.barrier-pill.REPORTED {
+  background: #FFFBEB;
+  border-color: #B45309;
+  color: #92400E;
+}
+
+.barrier-pill.INACCESSIBLE {
+  background: #FEF2F2;
+  border-color: #B3261E;
+  color: #B3261E;
+}

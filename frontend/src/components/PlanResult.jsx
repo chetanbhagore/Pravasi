@@ -244,6 +244,48 @@ export default function PlanResult({ result, onMakeCard, makingCard, cardError }
           </div>
         )}
 
+        {result.accessibilityNote && (
+          <div className="notice notice-warning" role="note" style={{ marginBottom: 14 }}>
+            <AlertTriangle size={16} style={{ flexShrink: 0, marginTop: '2px' }} />
+            <span>{result.accessibilityNote}</span>
+          </div>
+        )}
+
+        {result.accessibility && (
+          <div className="a11y-report-box" aria-label="Walking and physical barrier details">
+            <div className="a11y-report-head">
+              <strong>Barrier &amp; Walking Check</strong>
+              <span className={`barrier-pill ${result.accessibility.overallStatus}`}>
+                {result.accessibility.overallStatus}
+              </span>
+            </div>
+            <div className="a11y-metrics-row tabular">
+              <span>Total walk: <strong>{result.totalWalkMinutes ?? 0} min</strong></span>
+              <span>Transfers: <strong>{result.transfers ?? 0}</strong></span>
+              <span>Checked: <strong>{result.checkedAt}</strong></span>
+            </div>
+            <div className="barrier-grid">
+              {[
+                ['Step-free', result.accessibility.stepFree],
+                ['Stairs', result.accessibility.stairs],
+                ['Ramp', result.accessibility.ramp],
+                ['Slope', result.accessibility.slope],
+                ['Boarding', result.accessibility.boarding],
+                ['Crossings', result.accessibility.crossing],
+                ['Surface', result.accessibility.surface],
+              ].map(([label, val]) => (
+                <div key={label} className="barrier-item">
+                  <span>{label}</span>
+                  <span className={`barrier-pill ${val}`}>{val}</span>
+                </div>
+              ))}
+            </div>
+            <p className="gps-note" style={{ margin: '8px 0 0' }}>
+              {result.accessibility.note}
+            </p>
+          </div>
+        )}
+
         {result.warnings && result.warnings.length > 0 && (
           <div className="notice notice-warning" role="alert">
             <AlertTriangle size={16} style={{ flexShrink: 0, marginTop: '2px' }} />

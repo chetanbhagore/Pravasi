@@ -25,6 +25,11 @@ def test_fallback_marathi_contract_example():
         "maxFare": None,
         "missing": [],
         "source": "fallback",
+        "wheelchairMode": False,
+        "avoidStairs": False,
+        "fewerTransfers": False,
+        "visualAssistance": False,
+        "hearingAssistance": False,
     }
 
 
@@ -144,3 +149,27 @@ def test_api_parse_works_without_key():
     assert data["to"] == "station"
     assert data["arriveBy"] == "10:00"
     assert data["lessWalking"] is True
+
+
+def test_parse_extracts_multilingual_accessibility_preferences():
+    r_en = parse_trip_text(
+        "Show me a wheelchair route with fewer transfers",
+        _repo(),
+        gemini_fn=lambda **_: None,
+    )
+    assert r_en.wheelchairMode is True
+    assert r_en.fewerTransfers is True
+
+    r_hi = parse_trip_text(
+        "मुझे सीढ़ियों से बचने वाला रास्ता चाहिए",
+        _repo(),
+        gemini_fn=lambda **_: None,
+    )
+    assert r_hi.avoidStairs is True
+
+    r_mr = parse_trip_text(
+        "मला कमी चालावं लागेल असा मार्ग दाखवा",
+        _repo(),
+        gemini_fn=lambda **_: None,
+    )
+    assert r_mr.lessWalking is True

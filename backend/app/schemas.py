@@ -48,6 +48,11 @@ class ParseResponse(BaseModel):
     maxFare: int | None = None
     missing: list[str] = Field(default_factory=list)
     source: Literal["gemini", "fallback"]
+    wheelchairMode: bool = False
+    avoidStairs: bool = False
+    fewerTransfers: bool = False
+    visualAssistance: bool = False
+    hearingAssistance: bool = False
 
     model_config = {"populate_by_name": True}
 
@@ -59,8 +64,28 @@ class PlanRequest(BaseModel):
     now: str | None = None
     lessWalking: bool = False
     maxFare: int | None = None
+    wheelchairMode: bool = False
+    avoidStairs: bool = False
+    fewerTransfers: bool = False
+    visualAssistance: bool = False
+    hearingAssistance: bool = False
 
     model_config = {"populate_by_name": True}
+
+
+BarrierStatus = Literal["VERIFIED", "REPORTED", "UNKNOWN", "INACCESSIBLE"]
+
+
+class AccessibilityReportDto(BaseModel):
+    overallStatus: BarrierStatus = "UNKNOWN"
+    stepFree: BarrierStatus = "UNKNOWN"
+    stairs: BarrierStatus = "UNKNOWN"
+    ramp: BarrierStatus = "UNKNOWN"
+    slope: BarrierStatus = "UNKNOWN"
+    boarding: BarrierStatus = "UNKNOWN"
+    crossing: BarrierStatus = "UNKNOWN"
+    surface: BarrierStatus = "UNKNOWN"
+    note: str
 
 
 class PlanStepDto(BaseModel):
@@ -117,6 +142,10 @@ class PlanResponse(BaseModel):
     backup: BackupPlanDto | None = None
     warnings: list[WarningCode] = Field(default_factory=list)
     map: MapLinksDto | None = None
+    totalWalkMinutes: int = 0
+    transfers: int = 0
+    accessibility: AccessibilityReportDto | None = None
+    accessibilityNote: str | None = None
 
     model_config = {"populate_by_name": True}
 

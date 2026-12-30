@@ -70,6 +70,11 @@ def _run_plan(req: PlanRequest, corridor: CorridorRepository):
             now=now_value,
             less_walking=req.lessWalking,
             max_fare=req.maxFare,
+            wheelchair_mode=req.wheelchairMode,
+            avoid_stairs=req.avoidStairs,
+            fewer_transfers=req.fewerTransfers,
+            visual_assistance=req.visualAssistance,
+            hearing_assistance=req.hearingAssistance,
         )
     except LookupError as exc:
         if str(exc) == "UNKNOWN_PLACE":

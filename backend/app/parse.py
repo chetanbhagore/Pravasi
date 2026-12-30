@@ -87,6 +87,64 @@ EXPLICIT_TIME_CUE_WORDS = (
 )
 
 
+WHEELCHAIR_PATTERNS: tuple[str, ...] = (
+    "wheelchair",
+    "step-free",
+    "step free",
+    "ramp",
+    "व्हीलचेअर",
+    "व्हीलचेयर",
+)
+
+AVOID_STAIRS_PATTERNS: tuple[str, ...] = (
+    "avoid stairs",
+    "no stairs",
+    "stairs",
+    "पायऱ्या",
+    "सीढ़ियों",
+    "सीढ़ी",
+)
+
+FEWER_TRANSFERS_PATTERNS: tuple[str, ...] = (
+    "fewer transfer",
+    "no transfer",
+    "direct",
+    "less transfer",
+    "कमी बदल",
+    "थेट",
+    "सीधा",
+)
+
+VISUAL_ASSIST_PATTERNS: tuple[str, ...] = (
+    "visual",
+    "blind",
+    "low vision",
+    "screen reader",
+    "read aloud",
+    "दृष्टी",
+    "बोलून सांगा",
+)
+
+HEARING_ASSIST_PATTERNS: tuple[str, ...] = (
+    "hearing",
+    "deaf",
+    "visual alert",
+    "vibration",
+    "कर्णबधिर",
+    "ऐकू",
+)
+
+
+def _extract_a11y_flags(lower_text: str) -> dict[str, bool]:
+    return {
+        "wheelchairMode": any(p in lower_text for p in WHEELCHAIR_PATTERNS),
+        "avoidStairs": any(p in lower_text for p in AVOID_STAIRS_PATTERNS),
+        "fewerTransfers": any(p in lower_text for p in FEWER_TRANSFERS_PATTERNS),
+        "visualAssistance": any(p in lower_text for p in VISUAL_ASSIST_PATTERNS),
+        "hearingAssistance": any(p in lower_text for p in HEARING_ASSIST_PATTERNS),
+    }
+
+
 def _build_system_prompt(corridor: CorridorRepository) -> str:
     place_lines = []
     for place in corridor.list_places():
@@ -298,6 +356,7 @@ def parse_fallback(text: str, corridor: CorridorRepository) -> ParseResponse:
     arrive_by = _extract_time(norm_text, budget_spans)
     from_id, to_id = _extract_places(norm_text, corridor)
     less_walking = any(pattern in lower_text for pattern in LESS_WALKING_PATTERNS)
+    flags = _extract_a11y_flags(lower_text)
 
     return ParseResponse(
         from_id=from_id,
@@ -307,6 +366,7 @@ def parse_fallback(text: str, corridor: CorridorRepository) -> ParseResponse:
         maxFare=max_fare,
         missing=_compute_missing(from_id, to_id, arrive_by),
         source="fallback",
+        **flags,
     )
 
 
@@ -331,6 +391,7 @@ def parse_trip_text(
     if raw is not None:
         validated = _validate_gemini_result(raw, corridor)
         if validated is not None:
-            return validated
+            flags = _extract_a11y_flags(cleaned.lower())
+            return validated.model_copy(update=flags)
 
     return parse_fallback(cleaned, corridor)

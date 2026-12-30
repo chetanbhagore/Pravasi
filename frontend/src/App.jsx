@@ -1,11 +1,14 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
+  Accessibility,
   AlertCircle,
   ArrowRight,
   ArrowUpDown,
   Bus,
   CarTaxiFront,
+  ChevronRight,
   Clock,
+  Ear,
   FileText,
   Footprints,
   MapPin,
@@ -14,8 +17,19 @@ import {
   Search,
   Volume2,
   VolumeX,
+  X,
 } from 'lucide-react';
 import { getPlaces, parse, plan, card } from './api.js';
+import {
+  applyVisualPrefsToDom,
+  clearSavedPrefs,
+  countActivePrefs,
+  loadSavedPrefs,
+  savePrefsToDevice,
+  toPlanA11yPayload,
+  triggerVibrationAlert,
+} from './accessibility.js';
+import AccessibilitySheet from './components/AccessibilitySheet.jsx';
 import BottomNav from './components/BottomNav.jsx';
 import CardPage from './components/CardPage.jsx';
 import CardPreview from './components/CardPreview.jsx';
@@ -81,6 +95,12 @@ function MobileFirstApp() {
   const [cardError, setCardError] = useState('');
   const [cardData, setCardData] = useState(null);
 
+  // Inclusive Mobility preferences (saved locally on device only — optional, no login)
+  const [a11yPrefs, setA11yPrefs] = useState(() => loadSavedPrefs().prefs);
+  const [a11ySaved, setA11ySaved] = useState(() => loadSavedPrefs().saved);
+  const [a11yOpen, setA11yOpen] = useState(false);
+  const [hearingAlert, setHearingAlert] = useState('');
+
   // Voice Mode (zero-AI Web Speech API)
   const [voiceLang, setVoiceLang] = useState('mr-IN');
   const [listening, setListening] = useState(false);
@@ -106,12 +126,28 @@ function MobileFirstApp() {
   };
 
   useEffect(() => {
+    applyVisualPrefsToDom(a11yPrefs);
+  }, [a11yPrefs]);
+
+  useEffect(() => {
     loadPlaces();
     return () => {
       recognizerRef.current?.stop();
       stopSpeaking();
     };
   }, []);
+
+  const notifyHearing = useCallback(
+    (msg) => {
+      if (a11yPrefs.hearingAssistance || a11yPrefs.visualAlerts) {
+        const vibrated = triggerVibrationAlert();
+        setHearingAlert(vibrated ? `${msg} (vibrated)` : msg);
+      }
+    },
+    [a11yPrefs.hearingAssistance, a11yPrefs.visualAlerts]
+  );
+
+  const a11yActiveCount = countActivePrefs(a11yPrefs);
 
   const originPlace = places.find((p) => p.id === form.from);
   const originLabel = originPlace ? `${originPlace.en} · ${originPlace.mr}` : 'Chhatrapati Sambhajinagar';
@@ -128,22 +164,24 @@ function MobileFirstApp() {
   };
 
   const buildPlanPayload = useCallback(
-    (overrideForm = form) => {
+    (overrideForm = form, overrideA11y = a11yPrefs) => {
       const trimmedFare = String(overrideForm.maxFare ?? '').trim();
       const parsedFare = trimmedFare === '' ? null : Number.parseInt(trimmedFare, 10);
+      const a11yPayload = toPlanA11yPayload(overrideA11y);
       const payload = {
         from: overrideForm.from,
         to: overrideForm.to,
         arriveBy: overrideForm.arriveBy,
-        lessWalking: Boolean(overrideForm.lessWalking),
         maxFare: Number.isNaN(parsedFare) ? null : parsedFare,
+        ...a11yPayload,
+        lessWalking: Boolean(overrideForm.lessWalking || a11yPayload.lessWalking),
       };
       if (overrideForm.now && overrideForm.now.trim() !== '') {
         payload.now = overrideForm.now.trim();
       }
       return payload;
     },
-    [form]
+    [a11yPrefs, form]
   );
 
   const runPlan = useCallback(
@@ -168,13 +206,22 @@ function MobileFirstApp() {
         const res = await plan(buildPlanPayload(target));
         setPlanResult(res);
         setActiveTab('route');
+        notifyHearing(
+          res.switchAt
+            ? `Route ready: stop waiting at ${res.switchAt}`
+            : `Route ready: ${res.status}`
+        );
+        if (a11yPrefs.visualAssistance || a11yPrefs.voiceGuidance) {
+          setSpeaking(true);
+          speakText(buildSpokenPlanSummary(res, voiceLang), voiceLang, () => setSpeaking(false));
+        }
       } catch (err) {
         setPlanError(err.message || 'Could not calculate route.');
       } finally {
         setPlanning(false);
       }
     },
-    [buildPlanPayload, form]
+    [a11yPrefs.visualAssistance, a11yPrefs.voiceGuidance, buildPlanPayload, form, notifyHearing, voiceLang]
   );
 
   const handleMakeCard = useCallback(
@@ -212,6 +259,23 @@ function MobileFirstApp() {
           maxFare: parsed.maxFare != null ? String(parsed.maxFare) : form.maxFare,
         };
         setForm(nextForm);
+        if (
+          parsed.wheelchairMode ||
+          parsed.avoidStairs ||
+          parsed.fewerTransfers ||
+          parsed.visualAssistance ||
+          parsed.hearingAssistance
+        ) {
+          setA11yPrefs((prev) => ({
+            ...prev,
+            wheelchairMode: Boolean(prev.wheelchairMode || parsed.wheelchairMode),
+            avoidStairs: Boolean(prev.avoidStairs || parsed.avoidStairs),
+            fewerTransfers: Boolean(prev.fewerTransfers || parsed.fewerTransfers),
+            visualAssistance: Boolean(prev.visualAssistance || parsed.visualAssistance),
+            hearingAssistance: Boolean(prev.hearingAssistance || parsed.hearingAssistance),
+            lessWalking: Boolean(prev.lessWalking || parsed.lessWalking),
+          }));
+        }
         const missing = Array.isArray(parsed.missing) ? parsed.missing : [];
         setMissingFields(missing);
 
@@ -405,6 +469,23 @@ function MobileFirstApp() {
         )}
       </header>
 
+      {hearingAlert && (
+        <div className="hearing-toast" role="status" aria-live="assertive">
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+            <Ear size={18} color="#FFC400" />
+            {hearingAlert}
+          </span>
+          <button
+            type="button"
+            aria-label="Dismiss visual alert"
+            onClick={() => setHearingAlert('')}
+            style={{ background: 'transparent', border: 0, color: '#FFFFFF', cursor: 'pointer' }}
+          >
+            <X size={16} />
+          </button>
+        </div>
+      )}
+
       <div className="m-layout">
         {/* Top live map preview on mobile (right pane on desktop when on Plan tab) */}
         {activeTab === 'plan' && (
@@ -458,6 +539,24 @@ function MobileFirstApp() {
                   {parsing ? 'Understanding your request…' : parseError || voiceStatus}
                 </p>
               )}
+
+              {/* Prominent Inclusive Mobility trigger */}
+              <button
+                type="button"
+                className={`a11y-trigger-btn ${a11yActiveCount > 0 ? 'has-active' : ''}`}
+                onClick={() => setA11yOpen(true)}
+              >
+                <span className="a11y-trigger-left">
+                  <Accessibility size={18} />
+                  <span>Accessibility &amp; Mobility Preferences</span>
+                </span>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                  {a11yActiveCount > 0 && (
+                    <span className="a11y-count-pill">{a11yActiveCount} ON</span>
+                  )}
+                  <ChevronRight size={16} />
+                </span>
+              </button>
 
               {/* Pickup / Drop Switch Card */}
               <section className="pickup-drop-card" aria-label="Choose origin and destination">
@@ -676,10 +775,39 @@ function MobileFirstApp() {
               onOpenVoice={handleToggleVoice}
               onShowPlan={() => runPlan()}
               canShowPlan={Boolean(form.from && form.to && form.arriveBy)}
+              a11yCount={a11yActiveCount}
+              onOpenA11y={() => setA11yOpen(true)}
             />
           )}
         </main>
       </div>
+
+      <AccessibilitySheet
+        open={a11yOpen}
+        prefs={a11yPrefs}
+        isSaved={a11ySaved}
+        onChange={(next) => {
+          setA11yPrefs(next);
+          handleFormChange('lessWalking', Boolean(next.lessWalking || next.wheelchairMode));
+        }}
+        onClose={() => setA11yOpen(false)}
+        onApplyTemp={() => {
+          setA11yOpen(false);
+          notifyHearing('Accessibility preferences applied for this trip.');
+        }}
+        onSaveDevice={() => {
+          const ok = savePrefsToDevice(a11yPrefs);
+          setA11ySaved(ok);
+          setA11yOpen(false);
+          notifyHearing(ok ? 'Preferences saved on this device.' : 'Applied for this session.');
+        }}
+        onClear={(emptyPrefs) => {
+          clearSavedPrefs();
+          setA11ySaved(false);
+          setA11yPrefs(emptyPrefs);
+          setA11yOpen(false);
+        }}
+      />
 
       <BottomNav
         activeTab={activeTab}

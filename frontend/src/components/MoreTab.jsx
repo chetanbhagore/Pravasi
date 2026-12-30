@@ -1,5 +1,5 @@
 import React from 'react';
-import { ChevronRight, Clock, Footprints, Info, Mic, Wallet } from 'lucide-react';
+import { Accessibility, ChevronRight, Clock, Footprints, Info, Mic, Wallet } from 'lucide-react';
 import { VOICE_LANGUAGES } from '../voice.js';
 
 export default function MoreTab({
@@ -10,12 +10,29 @@ export default function MoreTab({
   onOpenVoice,
   onShowPlan,
   canShowPlan,
+  a11yCount,
+  onOpenA11y,
 }) {
   return (
     <section className="more-section fade-in" aria-label="Settings and trip preferences">
       <h2 className="sheet-title">Preferences &amp; Help</h2>
 
       <div className="settings-card">
+        <button type="button" className="settings-row settings-row-btn" onClick={onOpenA11y}>
+          <div className="settings-row-left">
+            <Accessibility size={19} className="settings-icon" />
+            <div>
+              <div className="settings-label">Accessibility &amp; Mobility Preferences</div>
+              <div className="settings-sub">
+                {a11yCount > 0
+                  ? `${a11yCount} preference(s) active — Wheelchair, Visual, Hearing`
+                  : 'Wheelchair, Visual & Hearing modes (optional)'}
+              </div>
+            </div>
+          </div>
+          <ChevronRight size={18} color="#64748B" />
+        </button>
+
         <div className="settings-row">
           <div className="settings-row-left">
             <Clock size={19} className="settings-icon" />

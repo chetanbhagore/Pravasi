@@ -5,6 +5,7 @@ from urllib.parse import quote
 
 from app.data import CorridorRepository, PlaceRecord, RouteRecord
 from app.schemas import (
+    AccessibilityReportDto,
     BackupPlanDto,
     CoordPointDto,
     LocalizedTextDto,
@@ -206,6 +207,11 @@ def compute_plan(
     now: str,
     less_walking: bool = False,
     max_fare: int | None = None,
+    wheelchair_mode: bool = False,
+    avoid_stairs: bool = False,
+    fewer_transfers: bool = False,
+    visual_assistance: bool = False,
+    hearing_assistance: bool = False,
 ) -> tuple[PlanResponse, RouteRecord]:
     from_rec = corridor.get_place(from_id)
     to_rec = corridor.get_place(to_id)
@@ -230,7 +236,10 @@ def compute_plan(
     auto_total_min = auto.findMin + auto.rideMin
 
     warnings: list[WarningCode] = []
-    force_auto = less_walking and (bus.walkToStopMin + bus.walkFromStopMin > LESS_WALKING_THRESHOLD_MIN)
+    barrier_requested = wheelchair_mode or avoid_stairs or fewer_transfers
+    force_auto = barrier_requested or (
+        less_walking and (bus.walkToStopMin + bus.walkFromStopMin > LESS_WALKING_THRESHOLD_MIN)
+    )
 
     status: PlanStatus
     main_is_bus = False
@@ -271,11 +280,45 @@ def compute_plan(
         )
         switch_at_str: str | None = format_hhmm(switch_at_min)
         leave_by_str = format_hhmm(leave_by_min)
+        total_walk_min = bus.walkToStopMin + bus.walkFromStopMin
+        transfers = 1
     else:
         main = MainPlanDto(mode="AUTO", fareRs=auto.fareRs, steps=_build_auto_steps(route))
         backup = None
         switch_at_str = None
         leave_by_str = format_hhmm(now_min)
+        total_walk_min = 0
+        transfers = 0
+
+    accessibility_notes: list[str] = []
+    if barrier_requested:
+        accessibility_notes.append(
+            "No verified step-free bus audit exists for this corridor (status: UNKNOWN). "
+            "Showing direct auto as the closest zero-transfer, lower-walking option — confirm boarding before travelling."
+        )
+    if visual_assistance:
+        accessibility_notes.append(
+            "Visual assistance active: use spoken guidance and high-contrast large text. Stop-level audio crossing cues are UNKNOWN (not verified)."
+        )
+    if hearing_assistance:
+        accessibility_notes.append(
+            "Hearing assistance active: text alerts and device vibration (where supported) enabled. Live operator announcements are unavailable."
+        )
+
+    accessibility = AccessibilityReportDto(
+        overallStatus="UNKNOWN",
+        stepFree="UNKNOWN",
+        stairs="UNKNOWN",
+        ramp="UNKNOWN",
+        slope="UNKNOWN",
+        boarding="UNKNOWN",
+        crossing="UNKNOWN",
+        surface="UNKNOWN",
+        note=(
+            "Physical barrier checks are UNKNOWN for this corridor until field-audited. "
+            "Unknown must never be treated as verified."
+        ),
+    )
 
     response = PlanResponse(
         status=status,
@@ -291,5 +334,9 @@ def compute_plan(
         backup=backup,
         warnings=warnings,
         map=_build_map_links(from_rec, to_rec, route, main_is_bus=main_is_bus),
+        totalWalkMinutes=total_walk_min,
+        transfers=transfers,
+        accessibility=accessibility,
+        accessibilityNote=" ".join(accessibility_notes) if accessibility_notes else None,
     )
     return response, route

@@ -30,6 +30,12 @@ def test_matches_plan_ok_mock_field_for_field():
     )
     actual = plan.model_dump(by_alias=True)
     map_links = actual.pop("map")
+    accessibility = actual.pop("accessibility")
+    assert actual.pop("totalWalkMinutes") == 12
+    assert actual.pop("transfers") == 1
+    assert actual.pop("accessibilityNote") is None
+    assert accessibility["overallStatus"] == "UNKNOWN"
+    assert accessibility["stepFree"] == "UNKNOWN"
     assert actual == expected
     assert map_links["googleMapsUrl"].startswith("https://www.google.com/maps/dir/?api=1&")
     assert "travelmode=transit" in map_links["googleMapsUrl"]
@@ -50,6 +56,11 @@ def test_matches_plan_too_late_mock_field_for_field():
     )
     actual = plan.model_dump(by_alias=True)
     map_links = actual.pop("map")
+    accessibility = actual.pop("accessibility")
+    assert actual.pop("totalWalkMinutes") == 0
+    assert actual.pop("transfers") == 0
+    assert actual.pop("accessibilityNote") is None
+    assert accessibility["overallStatus"] == "UNKNOWN"
     assert actual == expected
     assert map_links["googleMapsUrl"].startswith("https://www.google.com/maps/dir/?api=1&")
     assert "travelmode=driving" in map_links["googleMapsUrl"]
@@ -220,3 +231,28 @@ def test_map_links_use_coordinates_when_present(tmp_path: Path):
     assert plan.map is not None
     assert "19.8762%2C75.3433" in plan.map.googleMapsUrl
     assert "19.8602%2C75.3118" in plan.map.googleMapsUrl
+
+
+def test_wheelchair_and_avoid_stairs_choose_zero_transfer_auto_honestly():
+    plan, _ = compute_plan(
+        _repo(),
+        from_id="home",
+        to_id="station",
+        arrive_by="10:00",
+        now="08:00",
+        wheelchair_mode=True,
+        avoid_stairs=True,
+        fewer_transfers=True,
+        visual_assistance=True,
+        hearing_assistance=True,
+    )
+    assert plan.main.mode == "AUTO"
+    assert plan.transfers == 0
+    assert plan.totalWalkMinutes == 0
+    assert plan.accessibility is not None
+    assert plan.accessibility.stepFree == "UNKNOWN"
+    assert plan.accessibility.overallStatus == "UNKNOWN"
+    assert plan.accessibilityNote is not None
+    assert "UNKNOWN" in plan.accessibilityNote
+    assert "Visual assistance" in plan.accessibilityNote
+    assert "Hearing assistance" in plan.accessibilityNote
