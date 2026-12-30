@@ -45,6 +45,7 @@ import {
   buildSpokenPlanSummary,
   classifyVoiceUtterance,
   createRecognizer,
+  hasVoiceForLang,
   isSpeechRecognitionSupported,
   isSpeechSynthesisSupported,
   speakText,
@@ -461,13 +462,20 @@ function MobileFirstApp() {
       setSpeaking(false);
       return;
     }
+    const useLang =
+      activeTab === 'card'
+        ? voiceLang
+        : hasVoiceForLang(voiceLang)
+          ? voiceLang
+          : 'en-IN';
     const summary =
       activeTab === 'card' && cardData
         ? buildSpokenCardSummary(cardData)
-        : buildSpokenPlanSummary(planResult, voiceLang);
+        : buildSpokenPlanSummary(planResult, useLang);
     if (!summary) return;
+    setVoiceStatus(summary);
     setSpeaking(true);
-    speakText(summary, voiceLang, () => setSpeaking(false));
+    speakText(summary, useLang, () => setSpeaking(false));
   }, [activeTab, cardData, planResult, speaking, voiceLang]);
 
   const handleVoiceUtterance = useCallback(

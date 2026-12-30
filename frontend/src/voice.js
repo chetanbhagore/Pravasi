@@ -53,6 +53,14 @@ export function stopSpeaking() {
   }
 }
 
+export function hasVoiceForLang(lang = 'mr-IN') {
+  if (!isSpeechSynthesisSupported()) return false;
+  const voices = window.speechSynthesis.getVoices() || [];
+  if (voices.length === 0) return true; // Voices not loaded yet; let browser try requested lang
+  const code = lang.slice(0, 2).toLowerCase();
+  return voices.some((v) => v.lang.toLowerCase().startsWith(code));
+}
+
 export function speakText(text, lang = 'mr-IN', onEnd) {
   if (!isSpeechSynthesisSupported() || !text) {
     onEnd?.();
@@ -145,40 +153,42 @@ export function buildSpokenPlanSummary(plan, lang = 'mr-IN') {
   const fromMr = plan.from?.mr || fromEn;
   const toMr = plan.to?.mr || toEn;
   const steps = plan.main?.steps || [];
+  const totalMin = steps.reduce((sum, s) => sum + (s.minutes || 0), 0);
+  const mainFare = plan.main?.fareRs;
 
   if (lang === 'en-IN') {
-    const header = `Trip from ${fromEn} to ${toEn}, to reach by ${plan.arriveBy}. `;
+    const header = `Going from ${fromEn} to ${toEn}, to reach by ${plan.arriveBy}. `;
     if (plan.status === 'TOO_LATE') {
-      return `${header}Too late to reach by ${plan.arriveBy}. Earliest estimated arrival by auto is ${plan.earliestArrival}.`;
+      return `${header}Too late by bus for ${plan.arriveBy}. Fastest option is Direct Auto, estimated fare ${plan.backup?.fareRs || mainFare} rupees, earliest arrival ${plan.earliestArrival}.`;
     }
     if (plan.status === 'OK') {
-      const stepSummary = steps
-        .map((s, i) => `Step ${i + 1}: ${s.title?.en || s.type} (${s.minutes} min)`)
-        .join('. ');
+      const how = steps.map((s) => `${s.title?.en || s.type} (${s.minutes} min)`).join(', then ');
+      const priceTime = `Total time ${totalMin} minutes. Fare ${mainFare} rupees. Leave by ${plan.leaveBy}.`;
       const switchPart =
         plan.switchAt && plan.backup
-          ? ` Stop waiting for the bus at ${plan.switchAt} and take an auto for estimated rupees ${plan.backup.fareRs}.`
+          ? ` Stop waiting for the bus at ${plan.switchAt} and switch to an auto for estimated ${plan.backup.fareRs} rupees.`
           : '';
-      return `${header}Leave by ${plan.leaveBy}. ${stepSummary}.${switchPart}${plan.sample ? ' This is sample data.' : ''}`;
+      return `${header}${priceTime} Plan: ${how}.${switchPart}`;
     }
-    return `${header}Take an auto now. Estimated fare is rupees ${plan.main?.fareRs}.`;
+    return `${header}Take a direct auto now. Total time ${totalMin || 25} minutes, estimated fare ${mainFare} rupees.`;
   }
 
-  const headerMr = `${fromMr} पासून ${toMr} पर्यंत, ${plan.arriveBy} वाजेपर्यंत पोहोचण्याचा प्रवास प्लॅन. `;
+  const headerMr = `${fromMr} पासून ${toMr} पर्यंत, ${plan.arriveBy} वाजेपर्यंत पोहोचायचे आहे. `;
   if (plan.status === 'TOO_LATE') {
-    return `${headerMr}दिलेल्या वेळेत पोहोचणे शक्य नाही. रिक्षाने सर्वात लवकर ${plan.earliestArrival} वाजता पोहोचाल.`;
+    return `${headerMr}बसने वेळेत पोहोचणे शक्य नाही. थेट रिक्षा घ्या — अंदाजे भाडे ${plan.backup?.fareRs || mainFare} रुपये, सर्वात लवकर ${plan.earliestArrival} वाजता पोहोचाल.`;
   }
   if (plan.status === 'OK') {
-    const stepSummaryMr = steps
-      .map((s, i) => `टप्पा ${i + 1}: ${s.title?.mr || s.title?.en || s.type} (${s.minutes} मिनिटे)`)
-      .join('. ');
+    const howMr = steps
+      .map((s) => `${s.title?.mr || s.title?.en || s.type} (${s.minutes} मिनिटे)`)
+      .join(', नंतर ');
+    const priceTimeMr = `एकूण वेळ ${totalMin} मिनिटे, भाडे ${mainFare} रुपये. ${plan.leaveBy} वाजता निघा.`;
     const switchMr =
       plan.switchAt && plan.backup
         ? ` ${plan.switchAt} पर्यंत बस आली नाही, तर रिक्षा घ्या — अंदाजे भाडे ${plan.backup.fareRs} रुपये.`
         : '';
-    return `${headerMr}${plan.leaveBy} वाजता निघा. ${stepSummaryMr}.${switchMr}${plan.sample ? ' ही नमुना माहिती आहे.' : ''}`;
+    return `${headerMr}${priceTimeMr} मार्ग: ${howMr}.${switchMr}`;
   }
-  return `${headerMr}आत्ताच रिक्षा घ्या. अंदाजे भाडे ${plan.main?.fareRs} रुपये.`;
+  return `${headerMr}आत्ताच थेट रिक्षा घ्या. एकूण वेळ ${totalMin || 25} मिनिटे, अंदाजे भाडे ${mainFare} रुपये.`;
 }
 
 export function buildSpokenCardSummary(card) {
