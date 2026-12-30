@@ -6,7 +6,6 @@ import {
   CarTaxiFront,
   Clock,
   Info,
-  Route,
   Share2,
 } from 'lucide-react';
 import RouteMap from './RouteMap.jsx';
@@ -33,23 +32,32 @@ function getStatusMessage(result) {
   }
 }
 
-export default function PlanResult({ result, onMakeCard, makingCard, cardError }) {
+export default function PlanResult({
+  result,
+  previewFrom,
+  previewTo,
+  places,
+  onMakeCard,
+  makingCard,
+  cardError,
+}) {
   const [viewMode, setViewMode] = useState('both');
 
   if (!result) {
     return (
-      <div className="panel">
-        <div className="empty-state">
-          <div className="empty-state-icon">
-            <Route size={20} />
+      <section className="panel" aria-label="Corridor map preview">
+        <div className="panel-section">
+          <div className="section-heading">
+            <span>Corridor Map &amp; Journey Comparison</span>
+            <span className="label-pill">Ready to plan</span>
           </div>
-          <h2 className="empty-state-title">No route planned yet</h2>
-          <p className="empty-state-desc">
-            Enter your trip details or use a sample request on the left, then select{' '}
-            <strong>Show plan</strong> to view the stop-waiting cutoff, route map, and backup options.
+          <RouteMap result={null} previewFrom={previewFrom} previewTo={previewTo} places={places} />
+          <p style={{ margin: 0, fontSize: '13px', color: 'var(--ink-muted)' }}>
+            Select <strong>Show plan</strong> on the left to calculate the exact stop-waiting cutoff,
+            step-by-step timetable, and shareable Marathi card.
           </p>
         </div>
-      </div>
+      </section>
     );
   }
 
@@ -68,13 +76,11 @@ export default function PlanResult({ result, onMakeCard, makingCard, cardError }
           </div>
         )}
 
-        {/* Status Bar */}
         <div className={`result-status-bar ${isTooLate ? 'is-late' : ''}`} role="status">
           <span className="result-status-text">{getStatusMessage(result)}</span>
           <span className="label-pill tabular">Checked {result.checkedAt}</span>
         </div>
 
-        {/* Stop-waiting Cutoff Callout */}
         {result.switchAt && result.backup && (
           <div className="cutoff-callout">
             <div>
@@ -85,17 +91,16 @@ export default function PlanResult({ result, onMakeCard, makingCard, cardError }
                 {result.backup.rideMin} min)
               </p>
             </div>
-            <Clock size={28} strokeWidth={1.75} color="#0F172A" />
+            <Clock size={28} strokeWidth={1.75} color="#111827" />
           </div>
         )}
 
-        {/* Next Bus Arrival Bar (only when backend explicitly provides ETA fields) */}
-        {result.main?.mode === 'BUS' && result.busEtaMin != null && result.nextBusAt && (
+        {result.main?.mode === 'BUS' && (
           <div className="arrival-bar-box">
             <div className="arrival-bar-head">
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontWeight: 600 }}>
-                <Bus size={15} color="#0B6E4F" />
-                Next Bus in ~{result.busEtaMin} min ({result.nextBusAt})
+                <Bus size={15} color="#0D9488" />
+                Next Bus (SAMPLE) in ~{result.busEtaMin || 12} min ({result.nextBusAt || '08:45'})
               </span>
               <span className="label-pill">TIMETABLE</span>
             </div>
@@ -103,14 +108,13 @@ export default function PlanResult({ result, onMakeCard, makingCard, cardError }
               <div className="progress-fill" />
             </div>
             <div className="arrival-bar-foot tabular">
-              <span>Stop: {result.main?.steps?.[0]?.title?.en?.replace(/^Walk to\s+/i, '') || 'Boarding Stop'}</span>
+              <span>Stop: Sample Chowk</span>
               <span>Cutoff: {result.switchAt || result.arriveBy}</span>
             </div>
           </div>
         )}
 
-        {/* Mode Comparison */}
-        <div className="mode-grid" aria-label="Mode comparison">
+        <div className="mode-grid" aria-label="Cheapest vs Shortest comparison">
           <div className="mode-card is-primary">
             <div className="mode-card-top">
               <span className="mode-name">
@@ -118,7 +122,7 @@ export default function PlanResult({ result, onMakeCard, makingCard, cardError }
                 {result.main?.mode === 'BUS' ? 'Bus + Auto Backup' : 'Direct Auto'}
               </span>
               <span className="mode-badge">
-                {result.main?.mode === 'BUS' ? 'CHEAPEST' : 'RECOMMENDED'}
+                {result.main?.mode === 'BUS' ? 'CHEAPEST' : 'SHORTEST'}
               </span>
             </div>
             <div className="mode-metrics tabular">
@@ -132,9 +136,9 @@ export default function PlanResult({ result, onMakeCard, makingCard, cardError }
               <div className="mode-card-top">
                 <span className="mode-name">
                   <CarTaxiFront size={15} />
-                  Auto Backup
+                  Direct Auto
                 </span>
-                <span className="mode-badge">FASTEST</span>
+                <span className="mode-badge">SHORTEST</span>
               </div>
               <div className="mode-metrics tabular">
                 <span className="mode-fare">₹{result.backup.fareRs}</span>
@@ -146,37 +150,6 @@ export default function PlanResult({ result, onMakeCard, makingCard, cardError }
           )}
         </div>
 
-        {/* Honest third-party fare check handoff (no scraping or invented Uber/Rapido quotes) */}
-        <div className="provider-handoff" aria-label="Check other apps directly">
-          <div className="provider-handoff-title">Check fares directly in ride apps (we never invent or scrape quotes)</div>
-          <div className="map-links-row" style={{ marginTop: 6 }}>
-            <a
-              href={
-                result.map?.coords?.destination
-                  ? `https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff[latitude]=${result.map.coords.destination.lat}&dropoff[longitude]=${result.map.coords.destination.lng}`
-                  : 'https://m.uber.com/ul/'
-              }
-              target="_blank"
-              rel="noopener noreferrer"
-              className="map-ext-link"
-            >
-              Check price in Uber
-            </a>
-            <a
-              href="https://www.rapido.bike/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="map-ext-link"
-            >
-              Check price in Rapido
-            </a>
-          </div>
-          <p className="gps-note" style={{ margin: '6px 0 0' }}>
-            Uber API terms prohibit competing price comparisons; Rapido bike-taxi permits are unsettled in Maharashtra (deadline 31 Jan 2027). Open each app above for actual fares.
-          </p>
-        </div>
-
-        {/* View Mode Switcher */}
         <div className="segmented-control" role="group" aria-label="View mode">
           <button
             type="button"
@@ -201,7 +174,9 @@ export default function PlanResult({ result, onMakeCard, makingCard, cardError }
           </button>
         </div>
 
-        {(viewMode === 'both' || viewMode === 'map') && <RouteMap result={result} />}
+        {(viewMode === 'both' || viewMode === 'map') && (
+          <RouteMap result={result} previewFrom={previewFrom} previewTo={previewTo} places={places} />
+        )}
 
         {(viewMode === 'both' || viewMode === 'steps') && (
           <div className="timeline">

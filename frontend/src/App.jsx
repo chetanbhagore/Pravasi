@@ -400,6 +400,9 @@ function MainApp() {
           <div>
             <PlanResult
               result={planResult}
+              previewFrom={form.from}
+              previewTo={form.to}
+              places={places}
               onMakeCard={handleMakeCard}
               makingCard={makingCard}
               cardError={cardError}
