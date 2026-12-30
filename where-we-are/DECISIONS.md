@@ -1,0 +1,15 @@
+# Decisions Log
+
+**Last updated:** 2026-12-30
+
+| # | Decision | Reason | Impact |
+| :--- | :--- | :--- | :--- |
+| D1 | Build the sharp **"Reach for sure" (*नक्की पोहोचा*)** companion, NOT an all-in-one booking/fare-comparison aggregator. | Google Maps (*Ask Maps*), Uber (*Connected Journeys* + *Uber for Seniors*), Chalo, Majhi Smart Bus, and Tummoc already cover tracking, booking, and chat. | Booking, payment, fare comparison, bike taxis, login, DB, live tracking, and rider reports are **cut**. |
+| D2 | **API contract (`docs/API_CONTRACT.md` v1) is frozen.** | Prevents frontend/backend integration breakage during the 6-hour build. | Chetan edits only `backend/`, Aditya edits only `frontend/`. Contract changes require both to agree. |
+| D3 | **No database for `/card` delivery.** | Eliminates DB setup/hosting time. | Card JSON goes in URL fragment (`/card#<encodeURIComponent(JSON)>`), never `btoa()`. `shareText` carries full backup text in WhatsApp. |
+| D4 | **No AI math — planner is 100% pure Java.** | LLMs must not invent times, fares, or routes. | `PlannerService` computes `leaveBy`, `switchAt`, `status`, `warnings`. Java substitutes every number into Marathi templates. |
+| D5 | **Zero-AI / no-key mode is a first-class path.** | Avoids 4-hour AI debugging risk and rate-limit failures. | Backend MUST start and pass every flow without `GEMINI_API_KEY` (`source: "fallback"` / `"template"`). Gemini is optional/progressive enhancement for natural-language extraction & wording. |
+| D6 | **Voice input = browser Web Speech API (`mr-IN`/`hi-IN`/`en-IN`), stretch only.** | Zero backend work, zero API key, ~15–20 min build instead of hours. | Lives purely in `frontend/` filling the same text input for `/api/parse`. Always paired with preset chips in case noisy mic fails. |
+| D7 | **Never say `"guaranteed"`, `"live"`, or `"accessible"`.** | Data honesty rules from all three docs. | Every step shows `TIMETABLE`, `ESTIMATE`, or `UNKNOWN` + `checkedAt`. Sample data always shows a visible sample notice. |
+| D8 | **Keep original `Starter pack/` out of git via `.gitignore`.** | Contains duplicate loose files and `.zip` archives (~110 KB). | Clean repo root (`AGENTS.md`, `docs/`, `backend/`, `frontend/`, `where-we-are/`) pushed to GitHub. |
+| D9 | **Mirror `ADITYA_CONTEXT.md` locally in `Starter pack/`.** | Chetan mentioned Aditya has the starter pack folder. | Canonical copy is tracked at `frontend/ADITYA_CONTEXT.md`; local copy also placed in `Starter pack/ADITYA_CONTEXT.md`. |

@@ -1,0 +1,16 @@
+{
+  "status": "TOO_LATE",
+  "sample": true,
+  "checkedAt": "2026-12-30",
+  "from": {"id": "home", "en": "Home", "mr": "घर"},
+  "to": {"id": "station", "en": "Railway Station", "mr": "रेल्वे स्टेशन"},
+  "arriveBy": "10:00",
+  "leaveBy": "09:40",
+  "switchAt": null,
+  "earliestArrival": "10:10",
+  "main": {"mode": "AUTO", "fareRs": 150, "steps": [
+    {"type": "AUTO", "minutes": 30, "label": "ESTIMATE", "title": {"en": "Take an auto now", "mr": "आत्ताच रिक्षा घ्या"}, "note": null}
+  ]},
+  "backup": null,
+  "warnings": []
+}

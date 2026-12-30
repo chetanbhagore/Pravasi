@@ -1,0 +1,22 @@
+{
+  "status": "OK",
+  "sample": true,
+  "checkedAt": "2026-12-30",
+  "from": {"id": "home", "en": "Home", "mr": "घर"},
+  "to": {"id": "station", "en": "Railway Station", "mr": "रेल्वे स्टेशन"},
+  "arriveBy": "10:00",
+  "leaveBy": "08:33",
+  "switchAt": "09:10",
+  "earliestArrival": null,
+  "main": {
+    "mode": "BUS",
+    "fareRs": 20,
+    "steps": [
+      {"type": "WALK", "minutes": 7, "label": "ESTIMATE", "title": {"en": "Walk to Sample Chowk", "mr": "नमुना चौकापर्यंत चालत जा"}, "note": {"en": "Opposite the medical shop", "mr": "मेडिकल दुकानासमोर"}},
+      {"type": "BUS", "minutes": 35, "label": "TIMETABLE", "title": {"en": "Bus SAMPLE, about every 30 minutes", "mr": "बस SAMPLE, साधारण दर ३० मिनिटांनी"}, "note": {"en": "Get down at Station stop", "mr": "स्टेशन थांब्यावर उतरा"}},
+      {"type": "WALK", "minutes": 5, "label": "ESTIMATE", "title": {"en": "Walk to the station", "mr": "स्टेशनपर्यंत चालत जा"}, "note": null}
+    ]
+  },
+  "backup": {"mode": "AUTO", "fareRs": 150, "findMin": 5, "rideMin": 25, "label": "ESTIMATE"},
+  "warnings": []
+}

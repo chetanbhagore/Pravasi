@@ -1,0 +1,27 @@
+{
+  "sample": true,
+  "checkedAt": "2026-12-30",
+  "places": [
+    {"id": "home", "en": "Home", "mr": "घर", "aliases": ["home", "घर", "घरून"]},
+    {"id": "station", "en": "Railway Station", "mr": "रेल्वे स्टेशन", "aliases": ["station", "railway station", "स्टेशन"]}
+  ],
+  "routes": [
+    {
+      "from": "home",
+      "to": "station",
+      "bus": {
+        "routeNo": "SAMPLE",
+        "headwayMin": 30,
+        "walkToStopMin": 7,
+        "rideMin": 35,
+        "walkFromStopMin": 5,
+        "fareRs": 20,
+        "boardStop": {"en": "Sample Chowk", "mr": "नमुना चौक"},
+        "landmark": {"en": "opposite the medical shop", "mr": "मेडिकल दुकानासमोर"},
+        "alightStop": {"en": "Station stop", "mr": "स्टेशन थांबा"},
+        "label": "TIMETABLE"
+      },
+      "auto": {"findMin": 5, "rideMin": 25, "fareRs": 150, "label": "ESTIMATE"}
+    }
+  ]
+}
