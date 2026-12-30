@@ -6,7 +6,7 @@
 
 ---
 
-## Current Phase: Backend B1 Done (FastAPI `:8080`) — Ready for B2 Data
+## Current Phase: Backend B2 Done — Ready for B3 Planner
 
 ### Completed Till Now
 - [x] Reviewed all 3 product/research documents (`Final Plan`, `Improved Idea Document`, `Complete Solution Blueprint`).
@@ -19,6 +19,7 @@
 - [x] Pushed initial repo to GitHub (`https://github.com/chetanbhagore/Pravasi.git`, branch `main`).
 - [x] Pivoted backend stack from Java/Spring Boot → **Python 3.11 + FastAPI** (port `:8080`, zero API contract changes for Aditya).
 - [x] Completed **B1 Setup** (`backend/app/{main,config,schemas}.py`, `requirements.txt`, `pytest.ini`, `tests/test_api.py`): `pytest` 2/2 passed (1.14 s) and live `GET /api/places` returned exact UTF-8 JSON.
+- [x] Completed **B2 Data** (`backend/app/data.py`, `tests/test_data.py`, wired `/api/places`): validates `corridor.json` at startup (`utf-8-sig`), rejects missing fields, non-positive times, and unknown places with readable errors. `pytest` 8/8 passed.
 
 ### Pending / Next Steps
 - [ ] **GitHub Push:** Create empty GitHub repo (or share URL) and push `main` so Aditya can clone/pull immediately.
@@ -35,7 +36,7 @@
 | Track | Step | Owner | Status | Notes |
 | :--- | :--- | :--- | :--- | :--- |
 | Backend | B1 Setup (FastAPI + `/api/places` + error handler) | Chetan | Done | `pytest` 2/2 passed, live `:8080` verified |
-| Backend | B2 Data (`app/data.py` + `corridor.json` validation) | Chetan | Pending | Next up |
+| Backend | B2 Data (`app/data.py` + `corridor.json` validation) | Chetan | Done | `pytest` 8/8 passed; broken file stops startup cleanly |
 | Backend | B3 Planner (`app/planner.py` + pytest + `/api/plan`) | Chetan | Pending | Pure Python; matches `plan-ok.json` |
 | Backend | B4 Parse (`/api/parse` + keyword fallback) | Chetan | Pending | Works with or without Gemini key |
 | Backend | B5 Card (`/api/card` + template + digit check) | Chetan | Pending | Devanagari substitution in Python |
