@@ -67,7 +67,7 @@ function getStatusMessage(result) {
 
 export default function PlanResult({ result, onMakeCard, makingCard, cardError }) {
   const [viewMode, setViewMode] = useState('both');
-  const [selectedMode, setSelectedMode] = useState('main'); // 'main' | 'backup'
+  const [selectedMode, setSelectedMode] = useState('main'); // 'main' | 'auto_bus' | 'backup'
   const routeKey = `${result?.from?.id || ''}->${result?.to?.id || ''}`;
   const [reportOpen, setReportOpen] = useState(false);
   const [reportField, setReportField] = useState('ramp');
@@ -121,6 +121,18 @@ export default function PlanResult({ result, onMakeCard, makingCard, cardError }
 
   const isTooLate = result.status === 'TOO_LATE';
   const showBackupChosen = selectedMode === 'backup' && Boolean(result.backup);
+  const showAutoBusChosen = selectedMode === 'auto_bus' && result.main?.mode === 'BUS';
+  const busWalkFirst = result.main?.steps?.[0]?.minutes || 6;
+  const autoToStopFare = 30;
+  const autoBusFare = (result.main?.fareRs || 0) + autoToStopFare;
+  const autoBusMinutes = Math.max(
+    1,
+    (result.main?.steps || []).reduce((sum, s) => sum + (s.minutes || 0), 0) - Math.max(0, busWalkFirst - 3)
+  );
+  const directAutoRefFare = result.backup ? result.backup.fareRs : result.main?.fareRs || 0;
+  const cabLowEst = Math.round((directAutoRefFare * 1.25) / 10) * 10;
+  const cabHighEst = Math.round((directAutoRefFare * 1.55) / 10) * 10;
+
   const steps = showBackupChosen
     ? [
         {
@@ -137,7 +149,24 @@ export default function PlanResult({ result, onMakeCard, makingCard, cardError }
           },
         },
       ]
-    : result.main?.steps || [];
+    : showAutoBusChosen
+      ? [
+          {
+            type: 'AUTO',
+            minutes: Math.max(3, Math.round(busWalkFirst / 2)),
+            label: 'ESTIMATE',
+            title: {
+              en: `Auto to ${result.main?.steps?.[0]?.title?.en?.replace(/^Walk to\s+/i, '') || 'bus stop'}`,
+              mr: `${result.main?.steps?.[0]?.title?.mr || 'थांब्यापर्यंत'} रिक्षा घ्या`,
+            },
+            note: {
+              en: `Estimated ₹${autoToStopFare} short hop (sample)`,
+              mr: `अंदाजे ₹${autoToStopFare} (नमुना अंदाज)`,
+            },
+          },
+          ...(result.main?.steps || []).slice(1),
+        ]
+      : result.main?.steps || [];
   const busStepIndex = steps.findIndex((s) => s.type === 'BUS');
   const totalMainMinutes = (result.main?.steps || []).reduce((sum, s) => sum + (s.minutes || 0), 0);
   const effectiveMapResult = showBackupChosen
@@ -210,19 +239,19 @@ export default function PlanResult({ result, onMakeCard, makingCard, cardError }
           </div>
         )}
 
-        {/* Interactive Mode Comparison */}
-        <div className="mode-grid" aria-label="Mode comparison">
+        {/* Interactive 3-Plan Multimodal Comparison */}
+        <div className="mode-grid mode-grid-3" aria-label="Multimodal journey options">
           <button
             type="button"
-            className={`mode-card ${!showBackupChosen ? 'is-primary' : ''}`}
+            className={`mode-card ${selectedMode === 'main' ? 'is-primary' : ''}`}
             style={{ textAlign: 'left', cursor: 'pointer', font: 'inherit' }}
-            aria-pressed={!showBackupChosen}
+            aria-pressed={selectedMode === 'main'}
             onClick={() => setSelectedMode('main')}
           >
             <div className="mode-card-top">
               <span className="mode-name">
                 {result.main?.mode === 'BUS' ? <Bus size={15} /> : <CarTaxiFront size={15} />}
-                {result.main?.mode === 'BUS' ? 'Bus + Auto Backup' : 'Direct Auto'}
+                {result.main?.mode === 'BUS' ? 'Walk + Bus' : 'Direct Auto'}
               </span>
               <span className="mode-badge">
                 {result.main?.mode === 'BUS' ? 'CHEAPEST' : 'RECOMMENDED'}
@@ -233,6 +262,28 @@ export default function PlanResult({ result, onMakeCard, makingCard, cardError }
               <span className="mode-duration">{totalMainMinutes} min</span>
             </div>
           </button>
+
+          {result.main?.mode === 'BUS' && (
+            <button
+              type="button"
+              className={`mode-card ${showAutoBusChosen ? 'is-primary' : ''}`}
+              style={{ textAlign: 'left', cursor: 'pointer', font: 'inherit' }}
+              aria-pressed={showAutoBusChosen}
+              onClick={() => setSelectedMode('auto_bus')}
+            >
+              <div className="mode-card-top">
+                <span className="mode-name">
+                  <CarTaxiFront size={15} />
+                  Auto + Bus
+                </span>
+                <span className="mode-badge">LESS WALK</span>
+              </div>
+              <div className="mode-metrics tabular">
+                <span className="mode-fare">₹{autoBusFare}</span>
+                <span className="mode-duration">{autoBusMinutes} min</span>
+              </div>
+            </button>
+          )}
 
           {result.backup && (
             <button
@@ -245,7 +296,7 @@ export default function PlanResult({ result, onMakeCard, makingCard, cardError }
               <div className="mode-card-top">
                 <span className="mode-name">
                   <CarTaxiFront size={15} />
-                  Auto Backup
+                  Direct Auto
                 </span>
                 <span className="mode-badge">FASTEST</span>
               </div>
@@ -259,9 +310,16 @@ export default function PlanResult({ result, onMakeCard, makingCard, cardError }
           )}
         </div>
 
-        {/* Honest third-party fare check handoff (no scraping or invented Uber/Rapido quotes) */}
-        <div className="provider-handoff" aria-label="Check other apps directly">
-          <div className="provider-handoff-title">Check fares directly in ride apps (we never invent or scrape quotes)</div>
+        {/* Honest illustrative range summary + official app handoff */}
+        <div className="provider-handoff" aria-label="Illustrative fare range and ride apps">
+          <div className="provider-handoff-title">
+            Illustrative mode estimate (NOT a live Uber / Rapido quote)
+          </div>
+          <div className="est-compare-row tabular">
+            <span>Bus: <strong>₹{result.main?.mode === 'BUS' ? result.main.fareRs : 20}</strong></span>
+            <span>Auto: <strong>₹{directAutoRefFare}</strong></span>
+            <span>Cab (sample range): <strong>₹{cabLowEst}–₹{cabHighEst}</strong></span>
+          </div>
           <div className="map-links-row" style={{ marginTop: 6 }}>
             <a
               href={
@@ -273,7 +331,7 @@ export default function PlanResult({ result, onMakeCard, makingCard, cardError }
               rel="noopener noreferrer"
               className="map-ext-link"
             >
-              Check price in Uber
+              Check live fare in Uber
             </a>
             <a
               href="https://m.rapido.bike/"
@@ -281,7 +339,7 @@ export default function PlanResult({ result, onMakeCard, makingCard, cardError }
               rel="noopener noreferrer"
               className="map-ext-link"
             >
-              Check price in Rapido
+              Check live fare in Rapido
             </a>
             <button
               type="button"
@@ -295,9 +353,6 @@ export default function PlanResult({ result, onMakeCard, makingCard, cardError }
               Copy trip for Rapido
             </button>
           </div>
-          <p className="gps-note" style={{ margin: '6px 0 0' }}>
-            Uber API terms prohibit competing price comparisons; Rapido bike-taxi permits are unsettled in Maharashtra (deadline 31 Jan 2027). Open each app above for actual fares.
-          </p>
         </div>
 
         {/* View Mode Switcher */}

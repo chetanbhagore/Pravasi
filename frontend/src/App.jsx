@@ -131,6 +131,7 @@ function MobileFirstApp() {
   const [voiceStatus, setVoiceStatus] = useState('');
   const [voiceError, setVoiceError] = useState(false);
   const [parseSource, setParseSource] = useState('');
+  const [voiceGuideOpen, setVoiceGuideOpen] = useState(false);
   const recognizerRef = useRef(null);
 
   const sttSupported = isSpeechRecognitionSupported();
@@ -173,6 +174,16 @@ function MobileFirstApp() {
       controller.abort();
     };
   }, [searchText]);
+
+  // Auto-dismiss non-listening voice toast so it never stays stuck over the map
+  useEffect(() => {
+    if (listening || parsing || !voiceStatus) return undefined;
+    const t = setTimeout(() => {
+      setVoiceStatus('');
+      setVoiceError(false);
+    }, 5000);
+    return () => clearTimeout(t);
+  }, [listening, parsing, voiceStatus]);
 
   useEffect(() => {
     applyVisualPrefsToDom(a11yPrefs);
@@ -509,26 +520,30 @@ function MobileFirstApp() {
 
   const handleToggleVoice = useCallback(() => {
     if (!sttSupported) {
+      setVoiceGuideOpen(true);
       setVoiceError(true);
-      setVoiceStatus('Voice needs Chrome or Android Chrome. Type or tap a place below.');
+      setVoiceStatus('Voice needs Chrome or Android Chrome. Tap a sample phrase below.');
       return;
     }
     if (listening) {
       recognizerRef.current?.stop();
       setListening(false);
+      setVoiceGuideOpen(false);
       setVoiceStatus('Stopped listening.');
       return;
     }
     stopSpeaking();
     setSpeaking(false);
     setVoiceError(false);
-    setVoiceStatus('ऐकत आहे… बोला ("स्टेशनला जायचं आहे" किंवा "Show plan")');
+    setVoiceGuideOpen(true);
+    setVoiceStatus('ऐकत आहे… खालीलप्रमाणे बोला:');
     const rec = createRecognizer({
       lang: voiceLang,
       onResult: ({ finalText, interimText }) => {
         if (interimText) setVoiceStatus(`ऐकत आहे: "${interimText}"`);
         if (finalText) {
           setVoiceStatus(`ओळखलं: "${finalText}"`);
+          setVoiceGuideOpen(false);
           handleVoiceUtterance(finalText);
         }
       },
@@ -536,8 +551,10 @@ function MobileFirstApp() {
         setVoiceError(true);
         setVoiceStatus(
           code === 'not-allowed'
-            ? 'Mic permission blocked. Allow mic access in Chrome.'
-            : `Voice error (${code}). Tap again or type below.`
+            ? 'Mic blocked — allow microphone access in Chrome.'
+            : code === 'no-speech'
+              ? 'आवाज ऐकू आला नाही. खालील उदाहरणाप्रमाणे पुन्हा बोला किंवा टॅप करा.'
+              : `Voice error (${code}). Tap an example below.`
         );
         setListening(false);
       },
@@ -1103,10 +1120,10 @@ function MobileFirstApp() {
         onMicClick={handleToggleVoice}
       />
 
-      {/* Floating voice status pill above the big center mic button */}
-      {(listening || parsing || voiceStatus) && (
+      {/* Top compact toast (never covers the map or bottom bar) */}
+      {(parsing || (!voiceGuideOpen && voiceStatus)) && (
         <div
-          className={`voice-float-pill no-print ${listening ? 'is-listening' : ''} ${voiceError ? 'is-error' : ''}`}
+          className={`voice-top-toast no-print ${voiceError ? 'is-error' : ''}`}
           role="status"
           aria-live="polite"
         >
@@ -1114,17 +1131,17 @@ function MobileFirstApp() {
             {parsing
               ? `Finding route (${parseSource === 'gemini' ? 'Gemini AI' : 'parser'})…`
               : voiceStatus}
-            {parseSource && !listening && !parsing && (
+            {parseSource && !parsing && (
               <span className="voice-source-tag">
-                {parseSource === 'gemini' ? 'Gemini AI' : 'Fallback parser'}
+                {parseSource === 'gemini' ? 'Gemini AI' : 'Parser'}
               </span>
             )}
           </div>
-          {!listening && !parsing && (
+          {!parsing && (
             <button
               type="button"
               className="voice-float-close"
-              aria-label="Dismiss voice banner"
+              aria-label="Dismiss voice message"
               onClick={() => {
                 setVoiceStatus('');
                 setVoiceError(false);
@@ -1133,6 +1150,78 @@ function MobileFirstApp() {
               <X size={14} />
             </button>
           )}
+        </div>
+      )}
+
+      {/* Guided Marathi/Hindi/English Voice Sheet showing exact speaking format */}
+      {voiceGuideOpen && (
+        <div className="a11y-backdrop" role="dialog" aria-modal="true" aria-label="Voice trip assistant">
+          <div className="voice-guide-sheet fade-in">
+            <div className="a11y-sheet-head" style={{ marginBottom: 10 }}>
+              <div>
+                <div className="a11y-eyebrow">बोलून प्रवास ठरवा · Voice Assistant</div>
+                <h2 className="a11y-title" style={{ fontSize: 20 }}>
+                  {listening ? 'ऐकत आहे… बोला!' : 'या फॉरमॅटमध्ये बोला'}
+                </h2>
+              </div>
+              <button
+                type="button"
+                className="icon-btn"
+                onClick={() => {
+                  recognizerRef.current?.stop();
+                  setListening(false);
+                  setVoiceGuideOpen(false);
+                }}
+              >
+                <X size={15} /> Close
+              </button>
+            </div>
+
+            <div className="voice-format-card">
+              <strong>कुठून → कुठे → कधी पर्यंत</strong>
+              <span>From → To → Arrive by time</span>
+            </div>
+
+            {voiceStatus && (
+              <p className={`bole-status ${voiceError ? 'is-error' : ''}`} style={{ marginLeft: 0 }}>
+                {voiceStatus}
+              </p>
+            )}
+
+            <div className="voice-example-list">
+              {[
+                'घरून रेल्वे स्टेशनला ५ वाजेपर्यंत जायचं आहे',
+                'सिडको पासून गुलमंडीला ४ वाजेपर्यंत',
+                'From MIT to station by 5 pm',
+                'घर से रेलवे स्टेशन 5 बजे तक',
+              ].map((ex) => (
+                <button
+                  key={ex}
+                  type="button"
+                  className="voice-example-btn"
+                  onClick={() => {
+                    recognizerRef.current?.stop();
+                    setListening(false);
+                    setVoiceGuideOpen(false);
+                    setSearchText(ex);
+                    handleSearchParse(ex, { autoPlan: true });
+                  }}
+                >
+                  “{ex}”
+                </button>
+              ))}
+            </div>
+
+            <div style={{ display: 'flex', gap: 8, marginTop: 12 }}>
+              <button
+                type="button"
+                className={`btn ${listening ? 'btn-secondary' : 'btn-primary'}`}
+                onClick={handleToggleVoice}
+              >
+                {listening ? 'थांबा · Stop' : 'पुन्हा बोला · Speak again'}
+              </button>
+            </div>
+          </div>
         </div>
       )}
     </div>

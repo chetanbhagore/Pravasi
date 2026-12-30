@@ -60,7 +60,7 @@ HHMM_RE = re.compile(
 
 HOUR_WITH_CUE_RE = re.compile(
     r"(?:(सकाळी|दुपारी|संध्याकाळी|रात्री|morning|afternoon|evening|night)\s*)?"
-    r"(?<!\d)(\d{1,2})\s*(am|pm|वाजता|पर्यंत|बजे|तक)?(?!\d)",
+    r"(?<!\d)(\d{1,2})\s*(am|pm|वाजेपर्यंत|वाजता|पर्यंत|बजे|तक)?(?!\d)",
     re.IGNORECASE,
 )
 
@@ -207,6 +207,39 @@ def _validate_gemini_result(raw: dict[str, Any], corridor: CorridorRepository) -
     )
 
 
+MARATHI_HOUR_WORDS: dict[str, str] = {
+    "एक": "1",
+    "दोन": "2",
+    "तीन": "3",
+    "चार": "4",
+    "पाच": "5",
+    "सहा": "6",
+    "सात": "7",
+    "आठ": "8",
+    "नऊ": "9",
+    "दहा": "10",
+    "अकरा": "11",
+    "बारा": "12",
+}
+
+
+def _normalize_spoken_hours(text: str) -> str:
+    out = text
+    for word, digit in MARATHI_HOUR_WORDS.items():
+        out = re.sub(rf"(?<!\S){word}(?=\s*(?:वाजता|वाजेपर्यंत|पर्यंत|बजे|तक|am|pm))", digit, out)
+    return out
+
+
+def _role_hint_helper(prefix: str, suffix: str, alias_text: str) -> str | None:
+    if alias_text.endswith("ून") or suffix.startswith(("ून", "पासून", " पासून")):
+        return "from"
+    if re.search(r"\bfrom\s*$", prefix) or re.search(r"से\s*$", prefix):
+        return "from"
+    if re.search(r"\bto\s*$", prefix) or suffix.startswith(("ला", "पर्यंत", "कडे")):
+        return "to"
+    return None
+
+
 def _extract_max_fare(norm_text: str) -> tuple[int | None, list[tuple[int, int]]]:
     match = BUDGET_RE.search(norm_text)
     if not match:
@@ -313,14 +346,8 @@ def _extract_places(norm_text: str, corridor: CorridorRepository) -> tuple[str |
 
     def _role_hint(start: int, end: int, alias_text: str) -> str | None:
         prefix = lower_text[max(0, start - 8) : start]
-        suffix = lower_text[end : min(len(lower_text), end + 6)]
-        if alias_text.endswith("ून") or suffix.startswith("ून"):
-            return "from"
-        if re.search(r"\bfrom\s*$", prefix) or re.search(r"से\s*$", prefix):
-            return "from"
-        if re.search(r"\bto\s*$", prefix) or suffix.startswith(("ला", "पर्यंत", "कडे")):
-            return "to"
-        return None
+        suffix = lower_text[end : min(len(lower_text), end + 10)]
+        return _role_hint_helper(prefix, suffix, alias_text)
 
     if len(distinct_hits) == 1:
         s, e, pid, al = distinct_hits[0]
@@ -349,7 +376,7 @@ def _extract_places(norm_text: str, corridor: CorridorRepository) -> tuple[str |
 
 
 def parse_fallback(text: str, corridor: CorridorRepository) -> ParseResponse:
-    norm_text = to_ascii_digits(text.strip())
+    norm_text = _normalize_spoken_hours(to_ascii_digits(text.strip()))
     lower_text = norm_text.lower()
 
     max_fare, budget_spans = _extract_max_fare(norm_text)

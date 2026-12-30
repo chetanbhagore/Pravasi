@@ -173,3 +173,15 @@ def test_parse_extracts_multilingual_accessibility_preferences():
         gemini_fn=lambda **_: None,
     )
     assert r_mr.lessWalking is True
+
+
+def test_parse_marathi_pasun_and_word_hour():
+    res = parse_trip_text(
+        "सिडको पासून गुलमंडीला पाच वाजेपर्यंत",
+        _repo(),
+        gemini_fn=lambda **_: None,
+    )
+    assert res.from_id == "cidco"
+    assert res.to_id == "gulmandi"
+    assert res.arriveBy == "05:00"
+    assert res.missing == []
