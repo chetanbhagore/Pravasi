@@ -21,6 +21,24 @@ function makeBadgeIcon(letter, bgColor, borderColor = '#0F172A') {
   });
 }
 
+async function fetchOsrmPath(profile, fromPt, toPt, signal) {
+  const url =
+    `https://router.project-osrm.org/route/v1/${profile}/` +
+    `${fromPt[1]},${fromPt[0]};${toPt[1]},${toPt[0]}` +
+    '?overview=full&geometries=geojson';
+  const resp = await fetch(url, { signal });
+  if (!resp.ok) return null;
+  const data = await resp.json();
+  const coords = data?.routes?.[0]?.geometry?.coordinates;
+  if (!Array.isArray(coords) || coords.length < 2) return null;
+  // GeoJSON uses [lng, lat]; Leaflet expects [lat, lng]
+  return coords.map(([lng, lat]) => [lat, lng]);
+}
+
+function offsetPathSlightly(points, latOffset = -0.00035, lngOffset = 0.00035) {
+  return points.map(([lat, lng]) => [lat + latOffset, lng + lngOffset]);
+}
+
 export default function RouteMap({ result }) {
   const mapDivRef = useRef(null);
   const mapInstanceRef = useRef(null);
@@ -28,6 +46,7 @@ export default function RouteMap({ result }) {
   const gpsMarkerRef = useRef(null);
 
   const [layer, setLayer] = useState('all');
+  const [roadStatus, setRoadStatus] = useState('loading'); // loading | osrm | straight
   const [gps, setGps] = useState({ status: 'idle', lat: null, lng: null, message: '' });
 
   const isBusMain = result?.main?.mode === 'BUS';
@@ -65,13 +84,14 @@ export default function RouteMap({ result }) {
     };
   }, []);
 
-  // Draw real A->B (red), B->C (green), and yellow dashed auto fork
+  // Draw real OSRM street paths: A->B red, B->C green, yellow dashed auto fork
   useEffect(() => {
     const map = mapInstanceRef.current;
     const group = routeLayerRef.current;
     if (!map || !group || !result) return;
 
-    group.clearLayers();
+    const controller = new AbortController();
+    let cancelled = false;
 
     const originPt = coords?.origin ? [coords.origin.lat, coords.origin.lng] : DEFAULT_CENTER;
     const destPt = coords?.destination
@@ -84,76 +104,121 @@ export default function RouteMap({ result }) {
           originPt[1] + (destPt[1] - originPt[1]) * 0.25,
         ];
 
-    const boundsPoints = [originPt, destPt];
+    const renderRoutes = (abPoints, bcPoints, autoPoints, fitNow) => {
+      if (cancelled || !mapInstanceRef.current || !routeLayerRef.current) return;
+      group.clearLayers();
 
-    if (isBusMain) {
-      boundsPoints.push(stopPt);
-      if (layer === 'all' || layer === 'bus') {
-        // A -> B: RED (walk / wait leg until stop/switch point)
-        L.polyline([originPt, stopPt], {
+      const boundsPoints = [originPt, destPt];
+
+      if (isBusMain) {
+        boundsPoints.push(stopPt);
+        if (layer === 'all' || layer === 'bus') {
+          // A -> B: RED (walk / wait leg until stop/switch point)
+          L.polyline(abPoints, {
+            color: '#B3261E',
+            weight: 6,
+            opacity: 0.95,
+          })
+            .bindPopup(`<b>A → B (Walk / wait)</b><br/>Leave by ${result.leaveBy}`)
+            .addTo(group);
+
+          // B -> C: GREEN (bus ride onward to destination)
+          L.polyline(bcPoints, {
+            color: '#0B6E4F',
+            weight: 6,
+            opacity: 0.95,
+          })
+            .bindPopup(
+              `<b>B → C (Bus leg)</b><br/>${result.main?.steps?.[1]?.title?.en || 'Bus'} · ₹${result.main?.fareRs}`
+            )
+            .addTo(group);
+        }
+
+        if (hasFork && (layer === 'all' || layer === 'auto')) {
+          // Auto backup fork B -> C: dashed signal yellow slightly offset for visibility
+          L.polyline(offsetPathSlightly(autoPoints), {
+            color: '#FFC400',
+            weight: 4.5,
+            dashArray: '8 9',
+            opacity: 0.95,
+          })
+            .bindPopup(
+              `<b>Backup Auto Fork (B → C)</b><br/>If no bus by ${result.switchAt}, switch to auto (est. ₹${result.backup.fareRs})`
+            )
+            .addTo(group);
+        }
+
+        L.marker(stopPt, { icon: makeBadgeIcon('B', '#FFC400') })
+          .bindPopup(
+            `<b>B · ${boardStopTitle}</b><br/>${hasFork ? `Stop waiting at ${result.switchAt}` : 'Boarding stop'}<br/>${result.main?.steps?.[1]?.label || 'ESTIMATE'}`
+          )
+          .addTo(group);
+      } else {
+        // Direct auto: single red road path A -> C
+        L.polyline(bcPoints, {
           color: '#B3261E',
           weight: 6,
           opacity: 0.95,
         })
-          .bindPopup(`<b>A → B (Walk / wait)</b><br/>Leave by ${result.leaveBy}`)
-          .addTo(group);
-
-        // B -> C: GREEN (bus ride onward to destination)
-        L.polyline([stopPt, destPt], {
-          color: '#0B6E4F',
-          weight: 6,
-          opacity: 0.95,
-        })
-          .bindPopup(
-            `<b>B → C (Bus leg)</b><br/>${result.main?.steps?.[1]?.title?.en || 'Bus'} · ₹${result.main?.fareRs}`
-          )
+          .bindPopup(`<b>Direct Auto (A → C)</b><br/>Est. ₹${result.main?.fareRs}`)
           .addTo(group);
       }
 
-      if (hasFork && (layer === 'all' || layer === 'auto')) {
-        // Auto backup fork B -> C: dashed signal yellow slightly offset so it stays distinct
-        const midLat = (stopPt[0] + destPt[0]) / 2 - 0.0025;
-        const midLng = (stopPt[1] + destPt[1]) / 2 + 0.0025;
-        L.polyline([stopPt, [midLat, midLng], destPt], {
-          color: '#FFC400',
-          weight: 5,
-          dashArray: '8 8',
-          opacity: 0.95,
-        })
-          .bindPopup(
-            `<b>Backup Auto Fork (B → C)</b><br/>If no bus by ${result.switchAt}, switch to auto (est. ₹${result.backup.fareRs})`
-          )
-          .addTo(group);
-      }
+      L.marker(originPt, { icon: makeBadgeIcon('A', '#B3261E') })
+        .bindPopup(`<b>A · ${fromLabel}</b><br/>Leave by ${result.leaveBy}`)
+        .addTo(group);
 
-      L.marker(stopPt, { icon: makeBadgeIcon('B', '#FFC400') })
+      L.marker(destPt, { icon: makeBadgeIcon('C', '#0B6E4F') })
         .bindPopup(
-          `<b>B · ${boardStopTitle}</b><br/>${hasFork ? `Stop waiting at ${result.switchAt}` : 'Boarding stop'}<br/>${result.main?.steps?.[1]?.label || 'ESTIMATE'}`
+          `<b>C · ${toLabel}</b><br/>${result.earliestArrival ? `Earliest ${result.earliestArrival}` : `Arrive by ${result.arriveBy}`}`
         )
         .addTo(group);
-    } else {
-      // Direct auto: single red/urgent path A -> C
-      L.polyline([originPt, destPt], {
-        color: '#B3261E',
-        weight: 6,
-        opacity: 0.95,
-      })
-        .bindPopup(`<b>Direct Auto (A → C)</b><br/>Est. ₹${result.main?.fareRs}`)
-        .addTo(group);
-    }
 
-    L.marker(originPt, { icon: makeBadgeIcon('A', '#B3261E') })
-      .bindPopup(`<b>A · ${fromLabel}</b><br/>Leave by ${result.leaveBy}`)
-      .addTo(group);
+      if (fitNow) {
+        const allPts = [...boundsPoints, ...abPoints, ...bcPoints];
+        map.fitBounds(L.latLngBounds(allPts), { padding: [34, 34], maxZoom: 16 });
+      }
+    };
 
-    L.marker(destPt, { icon: makeBadgeIcon('C', '#0B6E4F') })
-      .bindPopup(
-        `<b>C · ${toLabel}</b><br/>${result.earliestArrival ? `Earliest ${result.earliestArrival}` : `Arrive by ${result.arriveBy}`}`
-      )
-      .addTo(group);
+    // Draw instant fallback straight line first, then upgrade to real OSRM road geometry
+    const straightAB = [originPt, stopPt];
+    const straightBC = isBusMain ? [stopPt, destPt] : [originPt, destPt];
+    setRoadStatus('loading');
+    renderRoutes(straightAB, straightBC, straightBC, true);
 
-    const bounds = L.latLngBounds(boundsPoints);
-    map.fitBounds(bounds, { padding: [34, 34], maxZoom: 15 });
+    const loadRoads = async () => {
+      try {
+        if (isBusMain) {
+          const [abRoad, bcRoad] = await Promise.all([
+            fetchOsrmPath('driving', originPt, stopPt, controller.signal),
+            fetchOsrmPath('driving', stopPt, destPt, controller.signal),
+          ]);
+          const finalAB = abRoad || straightAB;
+          const finalBC = bcRoad || straightBC;
+          if (!cancelled) {
+            setRoadStatus(abRoad && bcRoad ? 'osrm' : 'straight');
+            renderRoutes(finalAB, finalBC, finalBC, true);
+          }
+        } else {
+          const directRoad = await fetchOsrmPath('driving', originPt, destPt, controller.signal);
+          if (!cancelled) {
+            setRoadStatus(directRoad ? 'osrm' : 'straight');
+            renderRoutes([], directRoad || straightBC, directRoad || straightBC, true);
+          }
+        }
+      } catch {
+        if (!cancelled) {
+          setRoadStatus('straight');
+        }
+      }
+    };
+
+    loadRoads();
+
+    return () => {
+      cancelled = true;
+      controller.abort();
+    };
   }, [boardStopTitle, coords, fromLabel, hasFork, isBusMain, layer, result, toLabel]);
 
   const handleUseGps = () => {
@@ -208,8 +273,14 @@ export default function RouteMap({ result }) {
       <div className="map-toolbar">
         <div className="map-title-group">
           <Navigation size={15} />
-          <span>Real Map (OpenStreetMap · A → B → C)</span>
-          <span className="label-pill">{result.sample ? 'Sample route' : 'Verified'}</span>
+          <span>Real Street Map (OSRM · A → B → C)</span>
+          <span className="label-pill">
+            {roadStatus === 'osrm'
+              ? 'Road path'
+              : roadStatus === 'loading'
+                ? 'Loading roads…'
+                : 'Estimate line'}
+          </span>
         </div>
         <div
           className="segmented-control"
@@ -247,7 +318,7 @@ export default function RouteMap({ result }) {
         ref={mapDivRef}
         className="leaflet-map-box"
         role="region"
-        aria-label={`OpenStreetMap route from ${fromLabel} to ${toLabel}`}
+        aria-label={`OpenStreetMap road route from ${fromLabel} to ${toLabel}`}
       />
 
       {/* Color legend & honest GPS disclaimer */}
@@ -259,7 +330,7 @@ export default function RouteMap({ result }) {
         {isBusMain && (
           <span className="legend-item">
             <span className="legend-swatch" style={{ background: '#0B6E4F' }} />
-            B→C: Bus leg
+            B→C: Bus road
           </span>
         )}
         {hasFork && (
@@ -297,7 +368,7 @@ export default function RouteMap({ result }) {
           </button>
           <span className="gps-note">
             {gps.message ||
-              'Real OpenStreetMap streets & stop pins. No public live bus/auto GPS feed exists here — no vehicle marker is faked.'}
+              'Paths trace real OpenStreetMap roads via OSRM. No public live bus/auto GPS feed exists here — no vehicle marker is faked.'}
           </span>
         </div>
 
