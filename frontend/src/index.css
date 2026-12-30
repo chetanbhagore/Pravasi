@@ -2459,3 +2459,32 @@ html.a11y-high-contrast {
 .a11y-report-summary::-webkit-details-marker {
   display: none;
 }
+
+/* Clean permanent place-name pill tooltips on Leaflet map */
+.map-label-pill {
+  background: #FFFFFF;
+  color: #0F172A;
+  border: 1.5px solid #0F172A;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 800;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);
+  white-space: nowrap;
+}
+
+.map-label-pill::before {
+  display: none;
+}
+
+.map-label-amber {
+  background: #FFC400;
+  color: #0F172A;
+  border-color: #0F172A;
+}
+
+.map-label-green {
+  background: #0B6E4F;
+  color: #FFFFFF;
+  border-color: #064E3B;
+}

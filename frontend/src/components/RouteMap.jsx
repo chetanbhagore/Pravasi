@@ -5,25 +5,34 @@ import { Crosshair, ExternalLink, MapPin, Navigation } from 'lucide-react';
 
 const DEFAULT_CENTER = [19.8732, 75.3377];
 
-function makeBadgeIcon(letter, bgColor, borderColor = '#0F172A') {
+function makePinIcon(bgColor, borderColor = '#0F172A') {
   return L.divIcon({
     className: 'custom-map-pin',
     html: `<span style="
-      display:inline-flex;align-items:center;justify-content:center;
-      width:28px;height:28px;border-radius:50%;
-      background:${bgColor};color:${bgColor === '#FFC400' ? '#0F172A' : '#FFFFFF'};
-      border:2.5px solid ${borderColor};font-weight:800;font-size:13px;
-      box-shadow:0 2px 6px rgba(15,23,42,0.28);
-    ">${letter}</span>`,
-    iconSize: [28, 28],
-    iconAnchor: [14, 14],
-    popupAnchor: [0, -14],
+      display:block;width:16px;height:16px;border-radius:50%;
+      background:${bgColor};border:3px solid ${borderColor};
+      box-shadow:0 2px 6px rgba(15,23,42,0.32);
+    "></span>`,
+    iconSize: [16, 16],
+    iconAnchor: [8, 8],
+    popupAnchor: [0, -10],
   });
 }
 
-async function fetchOsrmPath(profile, fromPt, toPt, signal) {
+function haversineKm(a, b) {
+  const toRad = (deg) => (deg * Math.PI) / 180;
+  const R = 6371;
+  const dLat = toRad(b[0] - a[0]);
+  const dLng = toRad(b[1] - a[1]);
+  const h =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(toRad(a[0])) * Math.cos(toRad(b[0])) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+
+async function fetchOsrmPath(fromPt, toPt, signal) {
   const url =
-    `https://router.project-osrm.org/route/v1/${profile}/` +
+    `https://router.project-osrm.org/route/v1/driving/` +
     `${fromPt[1]},${fromPt[0]};${toPt[1]},${toPt[0]}` +
     '?overview=full&geometries=geojson';
   const resp = await fetch(url, { signal });
@@ -36,6 +45,11 @@ async function fetchOsrmPath(profile, fromPt, toPt, signal) {
 
 function offsetPathSlightly(points, latOffset = -0.00035, lngOffset = 0.00035) {
   return points.map(([lat, lng]) => [lat + latOffset, lng + lngOffset]);
+}
+
+function cleanStopName(raw, fallback) {
+  const text = (raw || fallback || '').replace(/\s*\(sample\)\s*/gi, '').trim();
+  return text || fallback;
 }
 
 export default function RouteMap({
@@ -55,16 +69,35 @@ export default function RouteMap({
 
   const isBusMain = result?.main?.mode === 'BUS';
   const hasFork = Boolean(result?.switchAt && result?.backup);
-  const fromLabel = result?.from?.en || originLabelText || 'Chhatrapati Sambhajinagar';
-  const toLabel = result?.to?.en || 'Destination';
+  const fromName = cleanStopName(result?.from?.en || originLabelText, 'Origin');
+  const toName = cleanStopName(result?.to?.en, 'Destination');
+  const boardStopName = cleanStopName(
+    result?.main?.steps?.[0]?.title?.en?.replace(/^Walk to\s+/i, ''),
+    'Bus Stop'
+  );
+  const busStepTitle = result?.main?.steps?.[1]?.title?.en || 'Bus';
+  const busShortName = busStepTitle.split(',')[0].trim();
   const mapLinks = result?.map || null;
   const coords = mapLinks?.coords || null;
-  const boardStopTitle =
-    result?.main?.steps?.[0]?.title?.en?.replace(/^Walk to\s+/i, '') || 'Boarding Stop';
 
+  const originPt = coords?.origin ? [coords.origin.lat, coords.origin.lng] : DEFAULT_CENTER;
+  const destPt = coords?.destination
+    ? [coords.destination.lat, coords.destination.lng]
+    : [19.8598, 75.3114];
+  const stopPt = coords?.stop
+    ? [coords.stop.lat, coords.stop.lng]
+    : [
+        originPt[0] + (destPt[0] - originPt[0]) * 0.25,
+        originPt[1] + (destPt[1] - originPt[1]) * 0.25,
+      ];
+  const roadApproxKm = result ? Math.max(0.5, haversineKm(originPt, destPt) * 1.25).toFixed(1) : null;
+
+  // Initialize Leaflet once and keep tiles properly sized on tab transitions
   useEffect(() => {
-    if (!mapDivRef.current || mapInstanceRef.current) return;
-    const map = L.map(mapDivRef.current, {
+    const el = mapDivRef.current;
+    if (!el || mapInstanceRef.current) return undefined;
+
+    const map = L.map(el, {
       center: DEFAULT_CENTER,
       zoom: 13,
       zoomControl: !compactHero,
@@ -80,7 +113,22 @@ export default function RouteMap({
     routeLayerRef.current = L.layerGroup().addTo(map);
     mapInstanceRef.current = map;
 
+    const resize = () => map.invalidateSize();
+    const t1 = setTimeout(resize, 60);
+    const t2 = setTimeout(resize, 260);
+    const t3 = setTimeout(resize, 600);
+
+    let observer = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(resize);
+      observer.observe(el);
+    }
+
     return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+      clearTimeout(t3);
+      observer?.disconnect();
       map.remove();
       mapInstanceRef.current = null;
       routeLayerRef.current = null;
@@ -88,40 +136,23 @@ export default function RouteMap({
     };
   }, [compactHero]);
 
-  useEffect(() => {
-    const map = mapInstanceRef.current;
-    if (map) {
-      setTimeout(() => map.invalidateSize(), 120);
-    }
-  }, [result, compactHero]);
-
+  // Draw route lines + real place name labels (no A/B/C placeholders)
   useEffect(() => {
     const map = mapInstanceRef.current;
     const group = routeLayerRef.current;
-    if (!map || !group) return;
+    if (!map || !group) return undefined;
 
     if (!result) {
       group.clearLayers();
       setRoadStatus('idle');
       map.setView(DEFAULT_CENTER, 13);
-      return;
+      return undefined;
     }
 
     const controller = new AbortController();
     let cancelled = false;
 
-    const originPt = coords?.origin ? [coords.origin.lat, coords.origin.lng] : DEFAULT_CENTER;
-    const destPt = coords?.destination
-      ? [coords.destination.lat, coords.destination.lng]
-      : [19.8598, 75.3114];
-    const stopPt = coords?.stop
-      ? [coords.stop.lat, coords.stop.lng]
-      : [
-          originPt[0] + (destPt[0] - originPt[0]) * 0.25,
-          originPt[1] + (destPt[1] - originPt[1]) * 0.25,
-        ];
-
-    const renderRoutes = (abPoints, bcPoints, autoPoints, fitNow) => {
+    const renderRoutes = (walkPoints, busPoints, autoPoints) => {
       if (cancelled || !mapInstanceRef.current || !routeLayerRef.current) return;
       group.clearLayers();
 
@@ -130,14 +161,12 @@ export default function RouteMap({
       if (isBusMain) {
         boundsPoints.push(stopPt);
         if (layer === 'all' || layer === 'bus') {
-          L.polyline(abPoints, { color: '#B3261E', weight: 6, opacity: 0.95 })
-            .bindPopup(`<b>A → B (Walk / wait)</b><br/>Leave by ${result.leaveBy}`)
+          L.polyline(walkPoints, { color: '#B3261E', weight: 6, opacity: 0.95 })
+            .bindPopup(`<b>Walk to ${boardStopName}</b><br/>Leave by ${result.leaveBy}`)
             .addTo(group);
 
-          L.polyline(bcPoints, { color: '#0B6E4F', weight: 6, opacity: 0.95 })
-            .bindPopup(
-              `<b>B → C (Bus leg)</b><br/>${result.main?.steps?.[1]?.title?.en || 'Bus'} · ₹${result.main?.fareRs}`
-            )
+          L.polyline(busPoints, { color: '#0B6E4F', weight: 6, opacity: 0.95 })
+            .bindPopup(`<b>${busShortName} to ${toName}</b><br/>Fare est. ₹${result.main?.fareRs}`)
             .addTo(group);
         }
 
@@ -149,61 +178,76 @@ export default function RouteMap({
             opacity: 0.95,
           })
             .bindPopup(
-              `<b>Backup Auto Fork (B → C)</b><br/>Switch at ${result.switchAt} (est. ₹${result.backup.fareRs})`
+              `<b>Auto backup to ${toName}</b><br/>Switch at ${result.switchAt} · Est. ₹${result.backup.fareRs}`
             )
             .addTo(group);
         }
 
-        L.marker(stopPt, { icon: makeBadgeIcon('B', '#FFC400') })
+        L.marker(stopPt, { icon: makePinIcon('#FFC400') })
+          .bindTooltip(
+            hasFork ? `${boardStopName} · Switch ${result.switchAt}` : boardStopName,
+            { permanent: true, direction: 'top', offset: [0, -10], className: 'map-label-pill map-label-amber' }
+          )
           .bindPopup(
-            `<b>B · ${boardStopTitle}</b><br/>${hasFork ? `Stop waiting at ${result.switchAt}` : 'Boarding stop'}`
+            `<b>${boardStopName}</b><br/>${hasFork ? `Stop waiting at ${result.switchAt}` : 'Boarding stop'}<br/>${busStepTitle}`
           )
           .addTo(group);
       } else {
-        L.polyline(bcPoints, { color: '#B3261E', weight: 6, opacity: 0.95 })
-          .bindPopup(`<b>Direct Auto (A → C)</b><br/>Est. ₹${result.main?.fareRs}`)
+        L.polyline(busPoints, { color: '#B3261E', weight: 6, opacity: 0.95 })
+          .bindPopup(`<b>Direct Auto: ${fromName} → ${toName}</b><br/>Est. ₹${result.main?.fareRs}`)
           .addTo(group);
       }
 
-      L.marker(originPt, { icon: makeBadgeIcon('A', '#B3261E') })
-        .bindPopup(`<b>A · ${fromLabel}</b><br/>Leave by ${result.leaveBy}`)
+      L.marker(originPt, { icon: makePinIcon('#B3261E') })
+        .bindTooltip(fromName, {
+          permanent: true,
+          direction: 'bottom',
+          offset: [0, 10],
+          className: 'map-label-pill',
+        })
+        .bindPopup(`<b>${fromName}</b><br/>Leave by ${result.leaveBy}`)
         .addTo(group);
 
-      L.marker(destPt, { icon: makeBadgeIcon('C', '#0B6E4F') })
+      L.marker(destPt, { icon: makePinIcon('#0B6E4F') })
+        .bindTooltip(toName, {
+          permanent: true,
+          direction: 'bottom',
+          offset: [0, 10],
+          className: 'map-label-pill map-label-green',
+        })
         .bindPopup(
-          `<b>C · ${toLabel}</b><br/>${result.earliestArrival ? `Earliest ${result.earliestArrival}` : `Arrive by ${result.arriveBy}`}`
+          `<b>${toName}</b><br/>${result.earliestArrival ? `Earliest ${result.earliestArrival}` : `Arrive by ${result.arriveBy}`}`
         )
         .addTo(group);
 
-      if (fitNow) {
-        map.fitBounds(L.latLngBounds([...boundsPoints, ...abPoints, ...bcPoints]), {
-          padding: [34, 34],
-          maxZoom: 16,
-        });
-      }
+      map.invalidateSize();
+      map.fitBounds(L.latLngBounds([...boundsPoints, ...walkPoints, ...busPoints]), {
+        padding: [48, 48],
+        maxZoom: 16,
+      });
     };
 
-    const straightAB = [originPt, stopPt];
-    const straightBC = isBusMain ? [stopPt, destPt] : [originPt, destPt];
+    const straightWalk = [originPt, stopPt];
+    const straightBus = isBusMain ? [stopPt, destPt] : [originPt, destPt];
     setRoadStatus('loading');
-    renderRoutes(straightAB, straightBC, straightBC, true);
+    renderRoutes(straightWalk, straightBus, straightBus);
 
     const loadRoads = async () => {
       try {
         if (isBusMain) {
-          const [abRoad, bcRoad] = await Promise.all([
-            fetchOsrmPath('driving', originPt, stopPt, controller.signal),
-            fetchOsrmPath('driving', stopPt, destPt, controller.signal),
+          const [walkRoad, busRoad] = await Promise.all([
+            fetchOsrmPath(originPt, stopPt, controller.signal),
+            fetchOsrmPath(stopPt, destPt, controller.signal),
           ]);
           if (!cancelled) {
-            setRoadStatus(abRoad && bcRoad ? 'osrm' : 'straight');
-            renderRoutes(abRoad || straightAB, bcRoad || straightBC, bcRoad || straightBC, true);
+            setRoadStatus(walkRoad && busRoad ? 'osrm' : 'straight');
+            renderRoutes(walkRoad || straightWalk, busRoad || straightBus, busRoad || straightBus);
           }
         } else {
-          const directRoad = await fetchOsrmPath('driving', originPt, destPt, controller.signal);
+          const directRoad = await fetchOsrmPath(originPt, destPt, controller.signal);
           if (!cancelled) {
             setRoadStatus(directRoad ? 'osrm' : 'straight');
-            renderRoutes([], directRoad || straightBC, directRoad || straightBC, true);
+            renderRoutes([], directRoad || straightBus, directRoad || straightBus);
           }
         }
       } catch {
@@ -217,14 +261,30 @@ export default function RouteMap({
       cancelled = true;
       controller.abort();
     };
-  }, [boardStopTitle, coords, fromLabel, hasFork, isBusMain, layer, result, toLabel]);
+  }, [
+    boardStopName,
+    busShortName,
+    busStepTitle,
+    fromName,
+    hasFork,
+    isBusMain,
+    layer,
+    originPt[0],
+    originPt[1],
+    stopPt[0],
+    stopPt[1],
+    destPt[0],
+    destPt[1],
+    result,
+    toName,
+  ]);
 
   const handleUseGps = () => {
     if (!navigator.geolocation) {
       setGps({ status: 'error', lat: null, lng: null, message: 'GPS not supported.' });
       return;
     }
-    setGps({ status: 'loading', lat: null, lng: null, message: 'Locating…' });
+    setGps({ status: 'loading', lat: null, lng: null, message: 'Getting your GPS location…' });
     navigator.geolocation.getCurrentPosition(
       (pos) => {
         const lat = pos.coords.latitude;
@@ -233,7 +293,7 @@ export default function RouteMap({
           status: 'ready',
           lat,
           lng,
-          message: `GPS: ${lat.toFixed(4)}, ${lng.toFixed(4)}`,
+          message: `Your GPS: ${lat.toFixed(4)}, ${lng.toFixed(4)}`,
         });
         onGpsLocated?.({ lat, lng });
         const map = mapInstanceRef.current;
@@ -246,13 +306,18 @@ export default function RouteMap({
             fillOpacity: 0.92,
             weight: 3,
           })
-            .bindPopup('<b>You are here</b> (real GPS)')
+            .bindTooltip('You are here', {
+              permanent: true,
+              direction: 'right',
+              offset: [10, 0],
+              className: 'map-label-pill',
+            })
             .addTo(map);
           map.setView([lat, lng], Math.max(map.getZoom(), 14));
         }
       },
       () => {
-        setGps({ status: 'error', lat: null, lng: null, message: 'Location denied.' });
+        setGps({ status: 'error', lat: null, lng: null, message: 'Location permission denied.' });
       },
       { enableHighAccuracy: true, timeout: 8000 }
     );
@@ -287,13 +352,15 @@ export default function RouteMap({
       <div className="map-toolbar">
         <div className="map-title-group">
           <Navigation size={15} />
-          <span>Map · A → B → C</span>
+          <span>
+            {fromName} → {toName}
+          </span>
           <span className="label-pill">
             {roadStatus === 'osrm'
-              ? 'Road path'
+              ? `Road path · ~${roadApproxKm} km`
               : roadStatus === 'loading'
-                ? 'Loading…'
-                : 'Estimate line'}
+                ? 'Loading map…'
+                : `~${roadApproxKm} km`}
           </span>
         </div>
         <div
@@ -306,7 +373,7 @@ export default function RouteMap({
             All
           </button>
           <button type="button" className={`seg-btn ${layer === 'bus' ? 'active' : ''}`} onClick={() => setLayer('bus')}>
-            A→B→C
+            Bus
           </button>
           {hasFork && (
             <button type="button" className={`seg-btn ${layer === 'auto' ? 'active' : ''}`} onClick={() => setLayer('auto')}>
@@ -316,23 +383,28 @@ export default function RouteMap({
         </div>
       </div>
 
-      <div ref={mapDivRef} className="leaflet-map-box" role="region" aria-label={`Route map from ${fromLabel} to ${toLabel}`} />
+      <div
+        ref={mapDivRef}
+        className="leaflet-map-box"
+        role="region"
+        aria-label={`Map showing route from ${fromName} to ${toName}`}
+      />
 
       <div className="map-legend">
         <span className="legend-item">
           <span className="legend-swatch" style={{ background: '#B3261E' }} />
-          {isBusMain ? 'A→B Walk' : 'A→C Auto'}
+          {isBusMain ? `Walk to ${boardStopName}` : `Direct auto to ${toName}`}
         </span>
         {isBusMain && (
           <span className="legend-item">
             <span className="legend-swatch" style={{ background: '#0B6E4F' }} />
-            B→C Bus
+            {busShortName} to {toName}
           </span>
         )}
         {hasFork && (
           <span className="legend-item">
             <span className="legend-swatch legend-dashed" style={{ borderColor: '#FFC400' }} />
-            Auto fork
+            Auto backup (₹{result.backup.fareRs} est.)
           </span>
         )}
       </div>
@@ -341,9 +413,10 @@ export default function RouteMap({
         <div className="map-inspector-head">
           <strong style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
             <MapPin size={14} />
-            {fromLabel} → {toLabel}
+            {fromName} → {isBusMain ? `${boardStopName} → ` : ''}
+            {toName}
           </strong>
-          <span className="label-pill">{isBusMain ? `Switch ${result.switchAt}` : 'AUTO'}</span>
+          <span className="label-pill">{isBusMain ? `Switch ${result.switchAt}` : `₹${result.main?.fareRs} est.`}</span>
         </div>
 
         <div className="gps-row" style={{ marginTop: 6, paddingTop: 6 }}>
@@ -352,7 +425,7 @@ export default function RouteMap({
             {gps.status === 'loading' ? 'Locating…' : 'My GPS pin'}
           </button>
           <span className="gps-note">
-            {gps.message || 'OpenStreetMap streets. No public live bus/auto GPS feed here.'}
+            {gps.message || 'OpenStreetMap streets with real stop coordinates.'}
           </span>
         </div>
 
@@ -361,19 +434,19 @@ export default function RouteMap({
             {mapLinks?.googleMapsUrl && (
               <a href={mapLinks.googleMapsUrl} target="_blank" rel="noopener noreferrer" className="map-ext-link">
                 <ExternalLink size={13} />
-                {isBusMain ? 'Bus (Google Maps)' : 'Auto (Google Maps)'}
+                {isBusMain ? 'Open bus route (Google Maps)' : 'Open auto route (Google Maps)'}
               </a>
             )}
             {mapLinks?.walkToStopUrl && (
               <a href={mapLinks.walkToStopUrl} target="_blank" rel="noopener noreferrer" className="map-ext-link">
                 <ExternalLink size={13} />
-                Walk A→B
+                Walk to {boardStopName}
               </a>
             )}
             {mapLinks?.backupMapsUrl && (
               <a href={mapLinks.backupMapsUrl} target="_blank" rel="noopener noreferrer" className="map-ext-link">
                 <ExternalLink size={13} />
-                Auto B→C
+                Auto to {toName}
               </a>
             )}
           </div>
