@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   AlertCircle,
   AlertTriangle,
@@ -35,6 +35,11 @@ function getStatusMessage(result) {
 
 export default function PlanResult({ result, onMakeCard, makingCard, cardError }) {
   const [viewMode, setViewMode] = useState('both');
+  const [selectedMode, setSelectedMode] = useState('main'); // 'main' | 'backup'
+
+  useEffect(() => {
+    setSelectedMode('main');
+  }, [result?.from?.id, result?.to?.id, result?.status, result?.arriveBy]);
 
   if (!result) {
     return (
@@ -54,9 +59,34 @@ export default function PlanResult({ result, onMakeCard, makingCard, cardError }
   }
 
   const isTooLate = result.status === 'TOO_LATE';
-  const steps = result.main?.steps || [];
+  const showBackupChosen = selectedMode === 'backup' && Boolean(result.backup);
+  const steps = showBackupChosen
+    ? [
+        {
+          type: 'AUTO',
+          minutes: (result.backup.findMin || 0) + (result.backup.rideMin || 0),
+          label: result.backup.label || 'ESTIMATE',
+          title: {
+            en: `Direct Auto to ${result.to?.en || 'destination'}`,
+            mr: `${result.to?.mr || ''} येथे थेट रिक्षा घ्या`,
+          },
+          note: {
+            en: `~${result.backup.findMin} min to find + ~${result.backup.rideMin} min ride`,
+            mr: `रिक्षा मिळण्यास ~${result.backup.findMin} मि. + प्रवास ~${result.backup.rideMin} मि.`,
+          },
+        },
+      ]
+    : result.main?.steps || [];
   const busStepIndex = steps.findIndex((s) => s.type === 'BUS');
-  const totalMainMinutes = steps.reduce((sum, s) => sum + (s.minutes || 0), 0);
+  const totalMainMinutes = (result.main?.steps || []).reduce((sum, s) => sum + (s.minutes || 0), 0);
+  const effectiveMapResult = showBackupChosen
+    ? {
+        ...result,
+        switchAt: null,
+        backup: null,
+        main: { mode: 'AUTO', fareRs: result.backup.fareRs, steps },
+      }
+    : result;
 
   return (
     <section className="panel fade-in" aria-label="Journey plan">
@@ -85,7 +115,7 @@ export default function PlanResult({ result, onMakeCard, makingCard, cardError }
         </div>
 
         {/* Stop-waiting Cutoff Callout */}
-        {result.switchAt && result.backup && (
+        {!showBackupChosen && result.switchAt && result.backup && (
           <div className="cutoff-callout">
             <div>
               <div className="cutoff-kicker">Stop waiting for the bus at</div>
@@ -119,9 +149,15 @@ export default function PlanResult({ result, onMakeCard, makingCard, cardError }
           </div>
         )}
 
-        {/* Mode Comparison */}
+        {/* Interactive Mode Comparison */}
         <div className="mode-grid" aria-label="Mode comparison">
-          <div className="mode-card is-primary">
+          <button
+            type="button"
+            className={`mode-card ${!showBackupChosen ? 'is-primary' : ''}`}
+            style={{ textAlign: 'left', cursor: 'pointer', font: 'inherit' }}
+            aria-pressed={!showBackupChosen}
+            onClick={() => setSelectedMode('main')}
+          >
             <div className="mode-card-top">
               <span className="mode-name">
                 {result.main?.mode === 'BUS' ? <Bus size={15} /> : <CarTaxiFront size={15} />}
@@ -135,10 +171,16 @@ export default function PlanResult({ result, onMakeCard, makingCard, cardError }
               <span className="mode-fare">₹{result.main?.fareRs}</span>
               <span className="mode-duration">{totalMainMinutes} min</span>
             </div>
-          </div>
+          </button>
 
           {result.backup && (
-            <div className="mode-card">
+            <button
+              type="button"
+              className={`mode-card ${showBackupChosen ? 'is-primary' : ''}`}
+              style={{ textAlign: 'left', cursor: 'pointer', font: 'inherit' }}
+              aria-pressed={showBackupChosen}
+              onClick={() => setSelectedMode('backup')}
+            >
               <div className="mode-card-top">
                 <span className="mode-name">
                   <CarTaxiFront size={15} />
@@ -152,7 +194,7 @@ export default function PlanResult({ result, onMakeCard, makingCard, cardError }
                   {result.backup.findMin + result.backup.rideMin} min
                 </span>
               </div>
-            </div>
+            </button>
           )}
         </div>
 
@@ -222,7 +264,7 @@ export default function PlanResult({ result, onMakeCard, makingCard, cardError }
           </button>
         </div>
 
-        {(viewMode === 'both' || viewMode === 'map') && <RouteMap result={result} />}
+        {(viewMode === 'both' || viewMode === 'map') && <RouteMap result={effectiveMapResult} />}
 
         {(viewMode === 'both' || viewMode === 'steps') && (
           <div className="timeline">
@@ -246,7 +288,7 @@ export default function PlanResult({ result, onMakeCard, makingCard, cardError }
                   </div>
                 </div>
 
-                {result.switchAt && result.backup && idx === busStepIndex && (
+                {!showBackupChosen && result.switchAt && result.backup && idx === busStepIndex && (
                   <div className="timeline-fork">
                     <span className="timeline-fork-dot" aria-hidden="true" />
                     <div className="timeline-title tabular">
